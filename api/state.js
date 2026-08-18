@@ -124,32 +124,43 @@ function authoriseSave(existingState, incomingState, memberCode) {
 }
 
 export default async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-  if (req.method === 'OPTIONS') return res.status(200).end();
+  // CORS: use configured whitelist (see api/_shared.js). Do not allow wildcard with credentials.
+  // This also handles OPTIONS preflight.
+  const { setCorsHeaders, extractMemberCode } = await import('./_shared.js');
+  if (setCorsHeaders(req, res)) return;
 
   try {
     if (req.method === 'GET') {
       const code = normaliseCode(req.query.code);
-      const memberCode = normaliseCode(req.query.memberCode);
+    const { memberCode, deprecatedQuery } = extractMemberCode(req);
       if (!code) return res.status(400).json({ error: 'Project code required' });
-      if (!memberCode) return res.status(401).json({ error: 'memberCode required to load project state' });
 
-      const raw = await redis(['GET', `project:${code}`]);
-      if (!raw) return res.status(404).json({ error: 'Project not found' });
+    // Do not accept member codes in URLs — require Authorization header (Bearer) or POST body.
+    if (deprecatedQuery) {
+      return res.status(400).json({ error: 'memberCode must not be sent in URL. Use Authorization: Bearer <code> or POST body' });
+    }
 
-      const state = JSON.parse(raw);
-      if (!findAuthMember(state, memberCode)) {
-        return res.status(401).json({ error: 'Invalid member code' });
-      }
+    if (!memberCode) return res.status(401).json({ error: 'memberCode required to load project state (provide as Authorization: Bearer <code>)' });
 
-      return res.status(200).json({ state });
+    const raw = await redis(['GET', `project:${code}`]);
+    if (!raw) return res.status(404).json({ error: 'Project not found' });
+
+    const state = JSON.parse(raw);
+    if (!findAuthMember(state, memberCode)) {
+      return res.status(401).json({ error: 'Invalid member code' });
+    }
+
+    return res.status(200).json({ state });
     }
 
     if (req.method === 'POST') {
-      const { code, state, memberCode } = readBody(req);
+      const { code, state } = readBody(req);
+      // memberCode should be supplied in Authorization header (Bearer) or in JSON body.
+      const { memberCode, deprecatedQuery } = extractMemberCode(req);
       if (!code || !state) return res.status(400).json({ error: 'code and state required' });
+      if (deprecatedQuery) {
+        return res.status(400).json({ error: 'memberCode must not be sent in URL. Use Authorization: Bearer <code> or include memberCode in JSON body' });
+      }
 
       const projectCode = normaliseCode(code);
       const stateCode = normaliseCode(state?.project?.code || projectCode);
