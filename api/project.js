@@ -131,23 +131,15 @@ function authoriseSave(existingState, incomingState, memberCode) {
 }
 
 export default async function handler(req, res) {
-  const { setCorsHeaders, extractMemberCode } = await import('./_shared.js');
-  if (setCorsHeaders(req, res)) return;
-
   if (!redisUrl || !redisToken) {
     return res.status(500).json({ error: "Redis not configured" });
   }
 
   try {
     if (req.method === "GET") {
-      const { projectCode } = req.query;
-      const { memberCode, deprecatedQuery } = extractMemberCode(req);
+      const { projectCode, memberCode } = req.query;
       if (!projectCode) return res.status(400).json({ error: "projectCode required" });
-
-      if (deprecatedQuery) {
-        return res.status(400).json({ error: 'memberCode must not be sent in URL. Use Authorization: Bearer <code> or POST body' });
-      }
-      if (!memberCode) return res.status(401).json({ error: "memberCode required (provide as Authorization: Bearer <code>)" });
+      if (!memberCode) return res.status(401).json({ error: "memberCode required" });
 
       const key = projectKey(projectCode);
       const raw = await redisGet(key);
@@ -160,13 +152,9 @@ export default async function handler(req, res) {
     }
 
     if (req.method === "POST") {
-      const { projectCode, state } = readBody(req);
-      const { memberCode, deprecatedQuery } = extractMemberCode(req);
+      const { projectCode, state, memberCode } = readBody(req);
       if (!projectCode || !state) {
         return res.status(400).json({ error: "projectCode and state required" });
-      }
-      if (deprecatedQuery) {
-        return res.status(400).json({ error: 'memberCode must not be sent in URL. Use Authorization: Bearer <code> or include memberCode in JSON body' });
       }
 
       const code = normaliseCode(projectCode);

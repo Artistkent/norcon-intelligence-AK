@@ -530,9 +530,8 @@ DOCUMENT:
       const si    = clean.indexOf("{");
       if(si === -1) throw new Error("No JSON in response: " + raw.slice(0, 300));
 
-      // Attempt to parse JSON. If the model response was truncated we may try
-      // trimming, but do NOT accept silently malformed output — validate required
-      // fields after parsing and fail if they're missing.
+      // FIX: Walk backwards from last } until JSON.parse succeeds.
+      // Handles mid-response truncation from max_tokens hitting the limit.
       let parsed = null;
       let srch = clean.slice(si);
       for (let i = 0; i < 10 && !parsed; i++) {
@@ -541,25 +540,7 @@ DOCUMENT:
         try { parsed = JSON.parse(srch.slice(0, ci + 1)); }
         catch { srch = srch.slice(0, ci); }
       }
-      if (!parsed){
-        console.error('Raw AI response (could not parse JSON):', raw);
-        throw new Error("Could not parse AI response as JSON. Try pasting a shorter section of the document.");
-      }
-
-      // Validate expected fields — elements must be a non-empty array and each
-      // element must contain at least a type and a name/description.
-      const _validParsed = (p) => {
-        if (!p || !Array.isArray(p.elements) || p.elements.length === 0) return false;
-        for (const el of p.elements){
-          if (!el || !el.type || !(el.name || el.description)) return false;
-        }
-        return true;
-      };
-
-      if (!_validParsed(parsed)){
-        console.error('AI response missing required fields:', parsed);
-        throw new Error('AI returned incomplete data (missing required fields). Retry or shorten the input.');
-      }
+      if (!parsed) throw new Error("Could not parse AI response as JSON. Try pasting a shorter section of the document.");
 
       const els = (parsed.elements || []).map(el => ({ ...el, _state: "pending" }));
       setCharter(parsed.charter || null);
