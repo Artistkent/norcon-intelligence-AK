@@ -1,0 +1,222 @@
+From 39a18d338d53383592170727fd94edfd0975d9bf Mon Sep 17 00:00:00 2001
+From: Artistkent <collins.ose5@gmail.com>
+Date: Tue, 18 Aug 2026 22:34:31 +0100
+Subject: [PATCH] security: restrict CORS, require member codes in
+ headers/body, validate AI output; add shared helpers
+
+- Use configured CORS whitelist and preflight handling\n- Reject memberCode in URL, accept via Authorization: Bearer or JSON body\n- Add shared api/_shared.js for cors and member extraction\n- Tighten project/state endpoints to use shared helpers\n- Validate AI JSON output and required fields in DocumentIntelligenceLayer.jsx\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+---
+ api/_shared.js                    | 47 +++++++++++++++++++++++++++++++
+ api/project.js                    | 18 ++++++++++--
+ api/state.js                      | 39 ++++++++++++++++---------
+ src/DocumentIntelligenceLayer.jsx | 25 ++++++++++++++--
+ 4 files changed, 109 insertions(+), 20 deletions(-)
+ create mode 100644 api/_shared.js
+
+diff --git a/api/_shared.js b/api/_shared.js
+new file mode 100644
+index 0000000..89d65f8
+--- /dev/null
++++ b/api/_shared.js
+@@ -0,0 +1,47 @@
++export function getAllowedOrigins(){
++  const fromEnv = process.env.FRONTEND_ORIGINS || '';
++  const defaults = ['http://localhost:5173','http://localhost:3000','http://127.0.0.1:5173','https://app.norcon.example'];
++  const envList = fromEnv.split(',').map(s => s.trim()).filter(Boolean);
++  return envList.length ? envList : defaults;
++}
++
++export function setCorsHeaders(req, res){
++  const allowed = getAllowedOrigins();
++  const origin = req.headers && (req.headers.origin || req.headers.Origin);
++  if (origin && allowed.includes(origin)){
++    res.setHeader('Access-Control-Allow-Origin', origin);
++    // Only set allow-credentials when a specific origin is returned
++    res.setHeader('Access-Control-Allow-Credentials', 'true');
++  } else {
++    // Don't use wildcard when credentials are allowed; set to null for disallowed origins
++    res.setHeader('Access-Control-Allow-Origin', 'null');
++  }
++  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
++  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
++
++  // Preflight short-circuit. Return true if response was ended.
++  if (req.method === 'OPTIONS'){
++    res.status(200).end();
++    return true;
++  }
++  return false;
++}
++
++// Extract member code from Authorization header or POST body. Do NOT accept query params.
++// Returns { memberCode } or { deprecatedQuery } when a query param was used (caller should reject)
++export function extractMemberCode(req){
++  const auth = req.headers && (req.headers.authorization || req.headers.Authorization || '');
++  if (auth && auth.toLowerCase().startsWith('bearer ')){
++    return { memberCode: auth.slice(7).trim() };
++  }
++
++  // If body already parsed by framework, prefer it
++  const body = req.body || {};
++  if (body && typeof body === 'object' && body.memberCode) return { memberCode: String(body.memberCode).trim() };
++
++  // If someone passed memberCode in query params, flag as deprecated so caller can reject
++  const qp = (req.query && (req.query.memberCode || req.query.membercode || req.query.code));
++  if (qp) return { deprecatedQuery: String(qp).trim() };
++
++  return { memberCode: null };
++}
+diff --git a/api/project.js b/api/project.js
+index 0c30937..2dd769a 100644
+--- a/api/project.js
++++ b/api/project.js
+@@ -131,15 +131,23 @@ function authoriseSave(existingState, incomingState, memberCode) {
+ }
+ 
+ export default async function handler(req, res) {
++  const { setCorsHeaders, extractMemberCode } = await import('./_shared.js');
++  if (setCorsHeaders(req, res)) return;
++
+   if (!redisUrl || !redisToken) {
+     return res.status(500).json({ error: "Redis not configured" });
+   }
+ 
+   try {
+     if (req.method === "GET") {
+-      const { projectCode, memberCode } = req.query;
++      const { projectCode } = req.query;
++      const { memberCode, deprecatedQuery } = extractMemberCode(req);
+       if (!projectCode) return res.status(400).json({ error: "projectCode required" });
+-      if (!memberCode) return res.status(401).json({ error: "memberCode required" });
++
++      if (deprecatedQuery) {
++        return res.status(400).json({ error: 'memberCode must not be sent in URL. Use Authorization: Bearer <code> or POST body' });
++      }
++      if (!memberCode) return res.status(401).json({ error: "memberCode required (provide as Authorization: Bearer <code>)" });
+ 
+       const key = projectKey(projectCode);
+       const raw = await redisGet(key);
+@@ -152,10 +160,14 @@ export default async function handler(req, res) {
+     }
+ 
+     if (req.method === "POST") {
+-      const { projectCode, state, memberCode } = readBody(req);
++      const { projectCode, state } = readBody(req);
++      const { memberCode, deprecatedQuery } = extractMemberCode(req);
+       if (!projectCode || !state) {
+         return res.status(400).json({ error: "projectCode and state required" });
+       }
++      if (deprecatedQuery) {
++        return res.status(400).json({ error: 'memberCode must not be sent in URL. Use Authorization: Bearer <code> or include memberCode in JSON body' });
++      }
+ 
+       const code = normaliseCode(projectCode);
+       const stateCode = normaliseCode(state?.project?.code || code);
+diff --git a/api/state.js b/api/state.js
+index d43c6b8..c69c0d6 100644
+--- a/api/state.js
++++ b/api/state.js
+@@ -124,32 +124,43 @@ function authoriseSave(existingState, incomingState, memberCode) {
+ }
+ 
+ export default async function handler(req, res) {
+-  res.setHeader('Access-Control-Allow-Origin', '*');
+-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+-  if (req.method === 'OPTIONS') return res.status(200).end();
++  // CORS: use configured whitelist (see api/_shared.js). Do not allow wildcard with credentials.
++  // This also handles OPTIONS preflight.
++  const { setCorsHeaders, extractMemberCode } = await import('./_shared.js');
++  if (setCorsHeaders(req, res)) return;
+ 
+   try {
+     if (req.method === 'GET') {
+       const code = normaliseCode(req.query.code);
+-      const memberCode = normaliseCode(req.query.memberCode);
++    const { memberCode, deprecatedQuery } = extractMemberCode(req);
+       if (!code) return res.status(400).json({ error: 'Project code required' });
+-      if (!memberCode) return res.status(401).json({ error: 'memberCode required to load project state' });
+ 
+-      const raw = await redis(['GET', `project:${code}`]);
+-      if (!raw) return res.status(404).json({ error: 'Project not found' });
++    // Do not accept member codes in URLs — require Authorization header (Bearer) or POST body.
++    if (deprecatedQuery) {
++      return res.status(400).json({ error: 'memberCode must not be sent in URL. Use Authorization: Bearer <code> or POST body' });
++    }
+ 
+-      const state = JSON.parse(raw);
+-      if (!findAuthMember(state, memberCode)) {
+-        return res.status(401).json({ error: 'Invalid member code' });
+-      }
++    if (!memberCode) return res.status(401).json({ error: 'memberCode required to load project state (provide as Authorization: Bearer <code>)' });
++
++    const raw = await redis(['GET', `project:${code}`]);
++    if (!raw) return res.status(404).json({ error: 'Project not found' });
+ 
+-      return res.status(200).json({ state });
++    const state = JSON.parse(raw);
++    if (!findAuthMember(state, memberCode)) {
++      return res.status(401).json({ error: 'Invalid member code' });
++    }
++
++    return res.status(200).json({ state });
+     }
+ 
+     if (req.method === 'POST') {
+-      const { code, state, memberCode } = readBody(req);
++      const { code, state } = readBody(req);
++      // memberCode should be supplied in Authorization header (Bearer) or in JSON body.
++      const { memberCode, deprecatedQuery } = extractMemberCode(req);
+       if (!code || !state) return res.status(400).json({ error: 'code and state required' });
++      if (deprecatedQuery) {
++        return res.status(400).json({ error: 'memberCode must not be sent in URL. Use Authorization: Bearer <code> or include memberCode in JSON body' });
++      }
+ 
+       const projectCode = normaliseCode(code);
+       const stateCode = normaliseCode(state?.project?.code || projectCode);
+diff --git a/src/DocumentIntelligenceLayer.jsx b/src/DocumentIntelligenceLayer.jsx
+index 2c74384..938795a 100644
+--- a/src/DocumentIntelligenceLayer.jsx
++++ b/src/DocumentIntelligenceLayer.jsx
+@@ -530,8 +530,9 @@ DOCUMENT:
+       const si    = clean.indexOf("{");
+       if(si === -1) throw new Error("No JSON in response: " + raw.slice(0, 300));
+ 
+-      // FIX: Walk backwards from last } until JSON.parse succeeds.
+-      // Handles mid-response truncation from max_tokens hitting the limit.
++      // Attempt to parse JSON. If the model response was truncated we may try
++      // trimming, but do NOT accept silently malformed output — validate required
++      // fields after parsing and fail if they're missing.
+       let parsed = null;
+       let srch = clean.slice(si);
+       for (let i = 0; i < 10 && !parsed; i++) {
+@@ -540,7 +541,25 @@ DOCUMENT:
+         try { parsed = JSON.parse(srch.slice(0, ci + 1)); }
+         catch { srch = srch.slice(0, ci); }
+       }
+-      if (!parsed) throw new Error("Could not parse AI response as JSON. Try pasting a shorter section of the document.");
++      if (!parsed){
++        console.error('Raw AI response (could not parse JSON):', raw);
++        throw new Error("Could not parse AI response as JSON. Try pasting a shorter section of the document.");
++      }
++
++      // Validate expected fields — elements must be a non-empty array and each
++      // element must contain at least a type and a name/description.
++      const _validParsed = (p) => {
++        if (!p || !Array.isArray(p.elements) || p.elements.length === 0) return false;
++        for (const el of p.elements){
++          if (!el || !el.type || !(el.name || el.description)) return false;
++        }
++        return true;
++      };
++
++      if (!_validParsed(parsed)){
++        console.error('AI response missing required fields:', parsed);
++        throw new Error('AI returned incomplete data (missing required fields). Retry or shorten the input.');
++      }
+ 
+       const els = (parsed.elements || []).map(el => ({ ...el, _state: "pending" }));
+       setCharter(parsed.charter || null);
+-- 
+2.45.2.windows.1
+
