@@ -55,7 +55,7 @@ export default function L3RACI({ raciData, teamMembers, member, activities, mile
       <div style={{ display:"flex", gap:16, marginBottom:14, flexWrap:"wrap" }}>
         {[["R","Responsible"],["A","Accountable"],["C","Consulted"],["I","Informed"]].map(([k,v])=>(
           <div key={k} style={{ display:"flex", alignItems:"center", gap:6, fontSize:11, color:C.dim }}>
-            <div style={{ width:22, height:22, borderRadius:4, background:RACI_COLORS[k]+"22", border:`1px solid ${RACI_COLORS[k]}`, display:"flex", alignItems:"center", justifyContent:"center", fontSize:10, fontWeight:700, color:RACI_COLORS[k] }}>{k}</div>
+            <div style={{ width:22, height:22, borderRadius:6, background:RACI_COLORS[k]+"22", border:`1px solid ${RACI_COLORS[k]}`, display:"flex", alignItems:"center", justifyContent:"center", fontSize:10, fontWeight:700, color:RACI_COLORS[k] }}>{k}</div>
             {v}
           </div>
         ))}
@@ -129,7 +129,7 @@ export default function L3RACI({ raciData, teamMembers, member, activities, mile
                       return (
                         <td key={m.loginCode} style={{ padding:"5px 8px", textAlign:"center" }}>
                           {val ? (
-                            <div style={{ display:"inline-flex", width:24, height:24, borderRadius:4, alignItems:"center", justifyContent:"center", background: col+"22", border:`1px solid ${col}`, fontSize:10, fontWeight:700, color: done ? C.activity : col }}>
+                            <div style={{ display:"inline-flex", width:24, height:24, borderRadius:6, alignItems:"center", justifyContent:"center", background: col+"22", border:`1px solid ${col}`, fontSize:10, fontWeight:700, color: done ? C.activity : col }}>
                               {done ? "✓" : val}
                             </div>
                           ) : <span style={{ color:C.border }}>—</span>}
@@ -141,12 +141,12 @@ export default function L3RACI({ raciData, teamMembers, member, activities, mile
                     <td style={{ padding:"5px 10px", textAlign:"center" }}>
                       {done ? (
                         <button onClick={() => onMarkComplete(row.taskId, item?.itemType || "activity", false)}
-                          style={{ padding:"3px 9px", background:"rgba(58,224,162,0.12)", border:`1px solid ${C.activity}`, borderRadius:4, color:C.activity, fontSize:10, fontWeight:700, cursor:"pointer" }}>
+                          style={{ padding:"3px 9px", background:"rgba(58,224,162,0.12)", border:`1px solid ${C.activity}`, borderRadius:6, color:C.activity, fontSize:10, fontWeight:700, cursor:"pointer" }}>
                           ↩ Undo
                         </button>
                       ) : canComplete(row.taskId) ? (
                         <button onClick={() => handleMarkDone(row.taskId)}
-                          style={{ padding:"3px 9px", background:C.accent, border:"none", borderRadius:4, color:"#fff", fontSize:10, fontWeight:700, cursor:"pointer" }}>
+                          style={{ padding:"3px 9px", background:C.accent, border:"none", borderRadius:6, color:"#fff", fontSize:10, fontWeight:700, cursor:"pointer" }}>
                           ✓ Mark Done
                         </button>
                       ) : (

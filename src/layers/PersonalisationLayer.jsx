@@ -77,7 +77,7 @@ export default function PersonalisationLayer({ state, onSheetUpdate, onSheetAppr
             return (
               <div key={s.id} title={`${s.label} — ${STATUS_COLORS[st]?.label}`}
                 onClick={() => isSheetAccessible(s.id, sheets) && onSheetNav(s.id)}
-                style={{ flex:1, height:5, borderRadius:3, background:col,
+                style={{ flex:1, height:5, borderRadius:5, background:col,
                   opacity: isCurr ? 1 : 0.6,
                   outline: isCurr ? `2px solid ${C.accentL}` : "none",
                   outlineOffset:1,
@@ -121,7 +121,7 @@ export default function PersonalisationLayer({ state, onSheetUpdate, onSheetAppr
             <div style={{ marginTop:"auto", padding:"10px 14px", borderTop:`1px solid ${C.border}` }}>
               <button onClick={onLogout}
                 style={{ width:"100%", padding:"7px", background:"none", border:`1px solid ${C.border}`,
-                  borderRadius:5, color:C.muted, fontSize:11, cursor:"pointer", textAlign:"left" }}>
+                  borderRadius:8, color:C.muted, fontSize:11, cursor:"pointer", textAlign:"left" }}>
                 ← Log out
               </button>
             </div>
@@ -165,13 +165,13 @@ export default function PersonalisationLayer({ state, onSheetUpdate, onSheetAppr
             {sheets[current]?.locked ? (
               <button onClick={() => onSheetUnlock(current)}
                 style={{ padding:"7px 14px", background:"none", border:`1px solid ${C.border}`,
-                  borderRadius:5, color:C.dim, fontSize:11, fontWeight:600, cursor:"pointer" }}>
+                  borderRadius:8, color:C.dim, fontSize:11, fontWeight:600, cursor:"pointer" }}>
                 Unlock to Edit
               </button>
             ) : (
               <button onClick={() => onSheetApprove(current)}
                 style={{ padding:"7px 14px", background:C.accent, border:"none",
-                  borderRadius:5, color:"#fff", fontSize:11, fontWeight:700, cursor:"pointer" }}>
+                  borderRadius:8, color:"#fff", fontSize:11, fontWeight:700, cursor:"pointer" }}>
                 Approve & Lock
               </button>
             )}
@@ -197,7 +197,7 @@ export default function PersonalisationLayer({ state, onSheetUpdate, onSheetAppr
             background:C.surface, flexShrink:0 }}>
             <button onClick={handleBack} disabled={!prevSheet}
               style={{ padding:"7px 16px", background:"none", border:`1px solid ${C.border}`,
-                borderRadius:5, color: prevSheet ? C.dim : C.muted, fontSize:12, fontWeight:600,
+                borderRadius:8, color: prevSheet ? C.dim : C.muted, fontSize:12, fontWeight:600,
                 cursor: prevSheet ? "pointer" : "not-allowed", opacity: prevSheet ? 1 : 0.4 }}>
               {String.fromCharCode(8592)} {prevSheet?.label || ""}
             </button>
@@ -205,14 +205,14 @@ export default function PersonalisationLayer({ state, onSheetUpdate, onSheetAppr
               <span style={{ fontSize:11, color:C.muted }}>{currentIdx + 1} / {SHEETS.length}</span>
               {!nextSheet && onLaunch && (
                 <button onClick={onLaunch}
-                  style={{ padding:"8px 20px", background:"#3A9D6E", border:"none", borderRadius:6,
+                  style={{ padding:"8px 20px", background:"#3A9D6E", border:"none", borderRadius:9,
                     color:"#fff", fontSize:12, fontWeight:700, cursor:"pointer",
                     display:"flex", alignItems:"center", gap:6 }}>
                   💾 Save &amp; Launch Project →
                 </button>
               )}
               {onGoToL3 && approvedCount > 0 && nextSheet && (
-                <button onClick={onGoToL3} style={{ padding:"5px 12px", background:C.accent, color:"#fff", border:"none", borderRadius:5, fontSize:11, fontWeight:700, cursor:"pointer" }}>
+                <button onClick={onGoToL3} style={{ padding:"5px 12px", background:C.accent, color:"#fff", border:"none", borderRadius:8, fontSize:11, fontWeight:700, cursor:"pointer" }}>
                   Go to Operating Layer →
                 </button>
               )}
@@ -220,7 +220,7 @@ export default function PersonalisationLayer({ state, onSheetUpdate, onSheetAppr
             <button onClick={handleNext} disabled={!nextSheet}
               style={{ padding:"7px 16px", background: nextSheet ? C.accent : "none",
                 border:`1px solid ${nextSheet ? C.accent : C.border}`,
-                borderRadius:5, color: nextSheet ? "#fff" : C.muted, fontSize:12, fontWeight:700,
+                borderRadius:8, color: nextSheet ? "#fff" : C.muted, fontSize:12, fontWeight:700,
                 cursor: nextSheet ? "pointer" : "not-allowed", opacity: nextSheet ? 1 : 0.4 }}>
               {nextSheet?.label || ""} {String.fromCharCode(8594)}
             </button>

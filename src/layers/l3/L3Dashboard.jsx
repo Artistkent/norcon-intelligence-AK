@@ -9,7 +9,7 @@ const C = {
 
 function MetricCard({ label, value, sub, color }) {
   return (
-    <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 8, padding: "12px 14px" }}>
+    <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius:12, padding: "12px 14px" }}>
       <div style={{ fontSize: 10, fontWeight: 700, color: C.muted, textTransform: "uppercase", letterSpacing: ".5px", marginBottom: 6 }}>{label}</div>
       <div style={{ fontSize: 24, fontWeight: 700, color: color || C.sage, marginBottom: 3 }}>{value}</div>
       {sub && <div style={{ fontSize: 11, color: C.muted }}>{sub}</div>}
@@ -23,8 +23,8 @@ function RagBar({ label, pct, color }) {
     <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
       <div style={{ width: 8, height: 8, borderRadius: "50%", background: color, flexShrink: 0 }} />
       <div style={{ fontSize: 12, color: C.dim, minWidth: 90 }}>{label}</div>
-      <div style={{ flex: 1, height: 5, background: C.surface2, borderRadius: 3, overflow: "hidden" }}>
-        <div style={{ width: `${pct}%`, height: "100%", background: color, borderRadius: 3, transition: "width .5s ease" }} />
+      <div style={{ flex: 1, height: 5, background: C.surface2, borderRadius:5, overflow: "hidden" }}>
+        <div style={{ width: `${pct}%`, height: "100%", background: color, borderRadius:5, transition: "width .5s ease" }} />
       </div>
       <div style={{ fontSize: 11, color: C.muted, minWidth: 32, textAlign: "right" }}>{pct}%</div>
     </div>
@@ -204,7 +204,7 @@ export default function L3Dashboard({ state, activities, milestones, risks, issu
           </div>
           {canApprove && (
             <button onClick={() => onConfirmBaseline?.(member.loginCode)}
-              style={{ padding:"7px 16px", background:C.milestone, border:"none", borderRadius:6, color:"#fff", fontSize:11, fontWeight:700, cursor:"pointer", whiteSpace:"nowrap" }}>
+              style={{ padding:"7px 16px", background:C.milestone, border:"none", borderRadius:9, color:"#fff", fontSize:11, fontWeight:700, cursor:"pointer", whiteSpace:"nowrap" }}>
               Confirm Baseline →
             </button>
           )}
@@ -225,7 +225,7 @@ export default function L3Dashboard({ state, activities, milestones, risks, issu
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 12 }}>
 
         {/* RAG */}
-        <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 8, padding: "12px 14px" }}>
+        <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius:12, padding: "12px 14px" }}>
           <div style={{ fontSize: 10, fontWeight: 700, color: C.muted, textTransform: "uppercase", letterSpacing: ".5px", marginBottom: 10 }}>RAG by register</div>
           <RagBar label="Activities"   pct={actPct} color={actPct >= 70 ? C.activity : actPct >= 40 ? C.milestone : C.risk} />
           <RagBar label="Milestones"   pct={msPct}  color={msPct  >= 70 ? C.activity : msPct  >= 40 ? C.milestone : C.risk} />
@@ -234,7 +234,7 @@ export default function L3Dashboard({ state, activities, milestones, risks, issu
         </div>
 
         {/* Milestones */}
-        <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 8, padding: "12px 14px" }}>
+        <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius:12, padding: "12px 14px" }}>
           <div style={{ fontSize: 10, fontWeight: 700, color: C.muted, textTransform: "uppercase", letterSpacing: ".5px", marginBottom: 10 }}>Milestones</div>
           {milestones.length === 0 && <div style={{ fontSize: 12, color: C.muted }}>No milestones set.</div>}
           {milestones.slice(0, 6).map((m, i) => {
@@ -258,7 +258,7 @@ export default function L3Dashboard({ state, activities, milestones, risks, issu
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 12 }}>
 
         {/* Change log */}
-        <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 8, padding: "12px 14px" }}>
+        <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius:12, padding: "12px 14px" }}>
           <div style={{ fontSize: 10, fontWeight: 700, color: C.muted, textTransform: "uppercase", letterSpacing: ".5px", marginBottom: 10 }}>Change Log</div>
           {changes.length === 0 && <div style={{ fontSize: 11, color: C.muted, fontStyle: "italic" }}>No changes recorded yet.</div>}
           <div style={{ display: "flex", gap: 10, marginBottom: 10, flexWrap: "wrap" }}>
@@ -269,7 +269,7 @@ export default function L3Dashboard({ state, activities, milestones, risks, issu
               [approvedCCRs.length, "Approved",      C.activity],
               ...(rejectedCCRs.length ? [[rejectedCCRs.length, "Rejected", C.risk]] : []),
             ].map(([val, lbl, col]) => (
-              <div key={lbl} style={{ background: C.surface2, borderRadius: 6, padding: "6px 10px", textAlign: "center" }}>
+              <div key={lbl} style={{ background: C.surface2, borderRadius:9, padding: "6px 10px", textAlign: "center" }}>
                 <div style={{ fontSize: 18, fontWeight: 700, color: col }}>{val}</div>
                 <div style={{ fontSize: 9, color: C.muted }}>{lbl}</div>
               </div>
@@ -283,7 +283,7 @@ export default function L3Dashboard({ state, activities, milestones, risks, issu
         </div>
 
         {/* Cost chart */}
-        <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 8, padding: "12px 14px" }}>
+        <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius:12, padding: "12px 14px" }}>
           <div style={{ fontSize: 10, fontWeight: 700, color: C.muted, textTransform: "uppercase", letterSpacing: ".5px", marginBottom: 6 }}>Cost Performance</div>
 
           {(totalPlanned > 0 || totalActual > 0) && (
@@ -296,7 +296,7 @@ export default function L3Dashboard({ state, activities, milestones, risks, issu
                 [spi  !== null ? spi.toFixed(2)  : "—", "SPI",  spi  === null ? C.muted : spi  >= 1 ? C.activity : spi  >= 0.9 ? C.milestone : C.risk],
                 [`${evVariance >= 0 ? "+" : ""}£${Math.abs(Math.round(evVariance)).toLocaleString()}`, "CV", evVariance >= 0 ? C.activity : C.risk],
               ].map(([val, lbl, col]) => (
-                <div key={lbl} style={{ background: C.surface2, borderRadius: 6, padding: "5px 10px", textAlign: "center", minWidth: 60 }}>
+                <div key={lbl} style={{ background: C.surface2, borderRadius:9, padding: "5px 10px", textAlign: "center", minWidth: 60 }}>
                   <div style={{ fontSize: 16, fontWeight: 700, color: col }}>{val}</div>
                   <div style={{ fontSize: 9, color: C.muted }}>{lbl}</div>
                 </div>
@@ -369,14 +369,14 @@ export default function L3Dashboard({ state, activities, milestones, risks, issu
 
       {/* Risks */}
       {risks.length > 0 && (
-        <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 8, padding: "12px 14px" }}>
+        <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius:12, padding: "12px 14px" }}>
           <div style={{ fontSize: 10, fontWeight: 700, color: C.muted, textTransform: "uppercase", letterSpacing: ".5px", marginBottom: 10 }}>Top risks</div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(200px,1fr))", gap: 8 }}>
             {risks.slice(0, 6).map((r, i) => {
               const score = (parseInt(r.likelihood) || 1) * (parseInt(r.impact) || 1);
               const col   = score >= 9 ? C.risk : score >= 4 ? C.milestone : C.activity;
               return (
-                <div key={i} style={{ background: C.surface2, borderLeft: `3px solid ${col}`, borderRadius: 6, padding: "8px 10px" }}>
+                <div key={i} style={{ background: C.surface2, borderLeft: `3px solid ${col}`, borderRadius:9, padding: "8px 10px" }}>
                   <div style={{ fontSize: 10, fontFamily: "monospace", color: C.muted, marginBottom: 2 }}>{r._id}</div>
                   <div style={{ fontSize: 12, color: C.sage, marginBottom: 4 }}>{r.name || r.description || "—"}</div>
                   <div style={{ display: "flex", gap: 5 }}>
@@ -404,7 +404,7 @@ export default function L3Dashboard({ state, activities, milestones, risks, issu
             </div>
           ) : (
             <div style={{ maxWidth:760 }}>
-              <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderLeft:`4px solid ${C.accentL}`, borderRadius:8, padding:"14px 16px", marginBottom:16 }}>
+              <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderLeft:`4px solid ${C.accentL}`, borderRadius:12, padding:"14px 16px", marginBottom:16 }}>
                 <div style={{ display:"flex", alignItems:"center", gap:10 }}>
                   <span style={{ fontSize:20 }}>📐</span>
                   <div style={{ flex:1 }}>
@@ -419,7 +419,7 @@ export default function L3Dashboard({ state, activities, milestones, risks, issu
                   )}
                 </div>
                 {currentPlan && currentPlan.version > 1 && (
-                  <div style={{ marginTop:8, padding:"5px 10px", background:"rgba(224,162,58,0.08)", borderRadius:5, fontSize:11, color:C.dim }}>
+                  <div style={{ marginTop:8, padding:"5px 10px", background:"rgba(224,162,58,0.08)", borderRadius:8, fontSize:11, color:C.dim }}>
                     ⚠️ {currentPlan.version - baseline.version} approved change{currentPlan.version-baseline.version!==1?"s":""} applied since original baseline
                   </div>
                 )}
@@ -428,7 +428,7 @@ export default function L3Dashboard({ state, activities, milestones, risks, issu
                 const bc = baseline.snapshot.charter;
                 const lc = state?.l2?.sheets?.["01"]?.data?.charter || {};
                 return (
-                  <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:8, padding:"14px 16px", marginBottom:12 }}>
+                  <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:12, padding:"14px 16px", marginBottom:12 }}>
                     <div style={{ fontSize:10, fontWeight:700, color:C.muted, textTransform:"uppercase", letterSpacing:".5px", marginBottom:10 }}>Charter Baseline</div>
                     <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:8, fontSize:11 }}>
                       {[["Project","projectName"],["Budget","budget"],["Start","startDate"],["End","endDate"]].map(([lbl,key]) => {
@@ -447,7 +447,7 @@ export default function L3Dashboard({ state, activities, milestones, risks, issu
                 );
               })()}
               {(baseline.snapshot?.activities||[]).length > 0 && (
-                <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:8, padding:"14px 16px", marginBottom:12, overflowX:"auto" }}>
+                <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:12, padding:"14px 16px", marginBottom:12, overflowX:"auto" }}>
                   <div style={{ fontSize:10, fontWeight:700, color:C.muted, textTransform:"uppercase", letterSpacing:".5px", marginBottom:10 }}>Schedule Baseline</div>
                   <table style={{ width:"100%", borderCollapse:"collapse", fontSize:11 }}>
                     <thead>
@@ -486,7 +486,7 @@ export default function L3Dashboard({ state, activities, milestones, risks, issu
                 const pending = (state?.l2?.sheets?.["06"]?.data?.changes||[]).filter(c => c.status==="approved" && c.id !== currentPlan.lastCCR);
                 if (!pending.length) return null;
                 return (
-                  <div style={{ background:"rgba(58,224,162,0.06)", border:"1px solid rgba(58,224,162,0.25)", borderRadius:8, padding:"12px 16px" }}>
+                  <div style={{ background:"rgba(58,224,162,0.06)", border:"1px solid rgba(58,224,162,0.25)", borderRadius:12, padding:"12px 16px" }}>
                     <div style={{ fontSize:11, fontWeight:700, color:C.activity, marginBottom:8 }}>
                       {pending.length} approved CCR{pending.length>1?"s":""} not yet applied to current plan
                     </div>
@@ -496,7 +496,7 @@ export default function L3Dashboard({ state, activities, milestones, risks, issu
                         <span style={{ fontSize:11, color:C.dim, flex:1 }}>{ccr.description}</span>
                         {canApprove && (
                           <button onClick={() => onApplyCCRToPlan?.(ccr.id, member.loginCode)}
-                            style={{ padding:"4px 12px", background:C.accent, border:"none", borderRadius:5, color:"#fff", fontSize:10, fontWeight:700, cursor:"pointer" }}>
+                            style={{ padding:"4px 12px", background:C.accent, border:"none", borderRadius:8, color:"#fff", fontSize:10, fontWeight:700, cursor:"pointer" }}>
                             Apply to Plan
                           </button>
                         )}

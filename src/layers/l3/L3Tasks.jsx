@@ -79,7 +79,7 @@ export default function L3Tasks({ state, activities, milestones, member, raciDat
       </div>
 
       {/* Table */}
-      <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:8, overflow:"hidden" }}>
+      <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:12, overflow:"hidden" }}>
 
         {/* Header */}
         <div style={{ display:"grid", gridTemplateColumns:COLS,
@@ -146,7 +146,7 @@ export default function L3Tasks({ state, activities, milestones, member, raciDat
                   item._complete ? (
                     <button onClick={() => onMarkComplete(item._id, item.itemType, false)}
                       style={{ padding:"4px 10px", background:"rgba(58,224,162,0.15)", border:`1px solid ${C.activity}`,
-                        borderRadius:5, color:C.activity, fontSize:10, fontWeight:700, cursor:"pointer", whiteSpace:"nowrap" }}>
+                        borderRadius:8, color:C.activity, fontSize:10, fontWeight:700, cursor:"pointer", whiteSpace:"nowrap" }}>
                       ↩ Undo
                     </button>
                   ) : (
@@ -158,7 +158,7 @@ export default function L3Tasks({ state, activities, milestones, member, raciDat
                         }
                       }}
                       style={{ padding:"4px 10px", background:C.accent, border:"none",
-                        borderRadius:5, color:"#fff", fontSize:10, fontWeight:700, cursor:"pointer", whiteSpace:"nowrap" }}>
+                        borderRadius:8, color:"#fff", fontSize:10, fontWeight:700, cursor:"pointer", whiteSpace:"nowrap" }}>
                       ✓ Mark Complete
                     </button>
                   )

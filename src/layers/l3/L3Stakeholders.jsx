@@ -8,7 +8,7 @@ const C = {
   purple:"#9c6ee0",
 };
 const inp = {
-  background:C.surface2, border:`1px solid ${C.border}`, borderRadius:4,
+  background:C.surface2, border:`1px solid ${C.border}`, borderRadius:6,
   color:C.sage, fontSize:11, padding:"5px 8px", outline:"none",
   fontFamily:"inherit", width:"100%", boxSizing:"border-box",
 };
@@ -31,7 +31,7 @@ const SENTIMENT_COLORS = {
 function Badge({ label, color, small }) {
   return (
     <span style={{ fontSize:small?8:9, fontWeight:700, padding:small?"1px 5px":"2px 7px",
-      borderRadius:12, background:color+"22", color, border:`1px solid ${color}44`,
+      borderRadius:14, background:color+"22", color, border:`1px solid ${color}44`,
       whiteSpace:"nowrap" }}>
       {label}
     </span>
@@ -146,7 +146,7 @@ Return only the strategy text, no headers, no bullets.`;
 
   return (
     <div style={{ background:C.surface, border:`1px solid ${C.border}`,
-      borderLeft:`3px solid ${tagColor}`, borderRadius:8, marginBottom:10 }}>
+      borderLeft:`3px solid ${tagColor}`, borderRadius:12, marginBottom:10 }}>
 
       {/* Collapsed header */}
       <div style={{ display:"flex", alignItems:"center", gap:8, padding:"10px 14px",
@@ -188,7 +188,7 @@ Return only the strategy text, no headers, no bullets.`;
                 const active = sh.sentiment === s;
                 return (
                   <button key={s} onClick={() => canEdit && updateSentiment(s)}
-                    style={{ padding:"3px 10px", borderRadius:10, border:`1px solid ${active?col:C.border}`,
+                    style={{ padding:"3px 10px", borderRadius:12, border:`1px solid ${active?col:C.border}`,
                       background:active?col+"22":"none", color:active?col:C.muted,
                       fontSize:10, fontWeight:active?700:400, cursor:canEdit?"pointer":"default" }}>
                     {s}
@@ -202,7 +202,7 @@ Return only the strategy text, no headers, no bullets.`;
           {sh.commPlan && !sh.commPlan.suspended && (
             <div style={{ marginBottom:12, padding:"8px 10px",
               background: isOverdue?"rgba(224,92,92,0.08)":"rgba(58,157,110,0.06)",
-              border:`1px solid ${isOverdue?C.risk:C.border}`, borderRadius:6 }}>
+              border:`1px solid ${isOverdue?C.risk:C.border}`, borderRadius:9 }}>
               <div style={{ display:"flex", gap:12, fontSize:11, alignItems:"center" }}>
                 <div><span style={{ color:C.muted }}>Channel: </span><span style={{ color:C.dim }}>{sh.commsFormat||sh.commPlan.channel||"—"}</span></div>
                 <div><span style={{ color:C.muted }}>Frequency: </span><span style={{ color:C.dim }}>{sh.commPlan.frequency||sh.commsFreq||"—"}</span></div>
@@ -228,16 +228,16 @@ Return only the strategy text, no headers, no bullets.`;
               {canEdit && (
                 <button onClick={() => { if(showAI){setAIStrategy(""); setAIError("");} setShowAI(a=>!a); }}
                   style={{ marginLeft:"auto", padding:"2px 10px", background:"none",
-                    border:`1px solid ${C.accentL}`, borderRadius:5, color:C.accentL, fontSize:9, cursor:"pointer" }}>
+                    border:`1px solid ${C.accentL}`, borderRadius:8, color:C.accentL, fontSize:9, cursor:"pointer" }}>
                   {aiLoading ? "Generating recommendations…" : "❖ Get Recommendations"}
                 </button>
               )}
             </div>
             {showAI && (
-              <div style={{ background:C.surface2, borderRadius:6, padding:"10px 12px", marginBottom:8 }}>
+              <div style={{ background:C.surface2, borderRadius:9, padding:"10px 12px", marginBottom:8 }}>
                 {!aiStrategy && !aiLoading && !aiError && (
                   <button onClick={generateStrategy}
-                    style={{ padding:"5px 12px", background:C.accent, border:"none", borderRadius:5,
+                    style={{ padding:"5px 12px", background:C.accent, border:"none", borderRadius:8,
                       color:"#fff", fontSize:11, cursor:"pointer" }}>
                     Generate strategy for {sh.tag||"this stakeholder"}
                   </button>
@@ -248,7 +248,7 @@ Return only the strategy text, no headers, no bullets.`;
                     {aiError}
                     <button onClick={generateStrategy}
                       style={{ marginLeft:10, padding:"2px 8px", background:"none",
-                        border:`1px solid ${C.risk}`, borderRadius:4,
+                        border:`1px solid ${C.risk}`, borderRadius:6,
                         color:C.risk, fontSize:10, cursor:"pointer" }}>
                       Retry
                     </button>
@@ -259,11 +259,11 @@ Return only the strategy text, no headers, no bullets.`;
                     <div style={{ fontSize:11, color:C.dim, lineHeight:1.6, marginBottom:8 }}>{aiStrategy}</div>
                     <div style={{ display:"flex", gap:6 }}>
                       <button onClick={confirmStrategy}
-                        style={{ padding:"4px 10px", background:C.accent, border:"none", borderRadius:4, color:"#fff", fontSize:10, cursor:"pointer" }}>
+                        style={{ padding:"4px 10px", background:C.accent, border:"none", borderRadius:6, color:"#fff", fontSize:10, cursor:"pointer" }}>
                         Use this strategy
                       </button>
                       <button onClick={() => { setAIStrategy(""); generateStrategy(); }}
-                        style={{ padding:"4px 10px", background:"none", border:`1px solid ${C.border}`, borderRadius:4, color:C.muted, fontSize:10, cursor:"pointer" }}>
+                        style={{ padding:"4px 10px", background:"none", border:`1px solid ${C.border}`, borderRadius:6, color:C.muted, fontSize:10, cursor:"pointer" }}>
                         Regenerate
                       </button>
                     </div>
@@ -276,14 +276,14 @@ Return only the strategy text, no headers, no bullets.`;
                 value={sh.strategyFinal || sh.engagementStrategy || ""}
                 onChange={e => onUpdateSH({ strategyFinal:e.target.value, engagementStrategy:e.target.value })}
                 placeholder={APM_TEMPLATES[sh.apmLevel] || "Describe the engagement approach for this stakeholder..."}
-                style={{ background:C.surface2, border:`1px solid ${C.border}`, borderRadius:5,
+                style={{ background:C.surface2, border:`1px solid ${C.border}`, borderRadius:8,
                   color:C.sage, fontSize:12, padding:"8px 10px", outline:"none",
                   fontFamily:"inherit", width:"100%", boxSizing:"border-box",
                   resize:"vertical", minHeight:70, lineHeight:1.6 }}
               />
             ) : (
               <div style={{ fontSize:12, color:C.dim, lineHeight:1.6, padding:"6px 8px",
-                background:C.surface2, borderRadius:5, fontStyle:(!sh.strategyFinal&&!sh.engagementStrategy)?"italic":"normal" }}>
+                background:C.surface2, borderRadius:8, fontStyle:(!sh.strategyFinal&&!sh.engagementStrategy)?"italic":"normal" }}>
                 {sh.strategyFinal || sh.engagementStrategy ||
                   APM_TEMPLATES[sh.apmLevel] ||
                   "No strategy defined."}
@@ -300,14 +300,14 @@ Return only the strategy text, no headers, no bullets.`;
               {canEdit && (
                 <button onClick={() => setShowLogForm(l=>!l)}
                   style={{ marginLeft:"auto", padding:"3px 10px", background:"none",
-                    border:`1px solid ${C.border}`, borderRadius:5, color:C.dim, fontSize:10, cursor:"pointer" }}>
+                    border:`1px solid ${C.border}`, borderRadius:8, color:C.dim, fontSize:10, cursor:"pointer" }}>
                   {showLogForm ? "Cancel" : "+ Log Communication"}
                 </button>
               )}
             </div>
 
             {showLogForm && (
-              <div style={{ background:C.surface2, borderRadius:6, padding:"10px 12px", marginBottom:10,
+              <div style={{ background:C.surface2, borderRadius:9, padding:"10px 12px", marginBottom:10,
                 border:`1px solid ${C.border}` }}>
                 <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr 1fr", gap:8, marginBottom:8 }}>
                   <div><Lbl c="Date"/>
@@ -335,7 +335,7 @@ Return only the strategy text, no headers, no bullets.`;
                   </div>
                 </div>
                 <button onClick={submitLog}
-                  style={{ padding:"6px 14px", background:C.accent, border:"none", borderRadius:5,
+                  style={{ padding:"6px 14px", background:C.accent, border:"none", borderRadius:8,
                     color:"#fff", fontSize:11, fontWeight:700, cursor:"pointer" }}>
                   Save Log Entry
                 </button>

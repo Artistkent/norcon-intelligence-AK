@@ -44,7 +44,7 @@ export default function L3ChangeControl({ changes, approvers, member }) {
           ["minor", `Minor Updates (${minorChanges.length})`],
         ].map(([t, l]) => (
           <button key={t} onClick={() => setActiveTab(t)}
-            style={{ padding:"6px 16px", borderRadius:5, border:"none", fontSize:12, fontWeight:600,
+            style={{ padding:"6px 16px", borderRadius:8, border:"none", fontSize:12, fontWeight:600,
               background: activeTab===t ? C.accent : "none",
               color: activeTab===t ? "#fff" : C.muted, cursor:"pointer" }}>
             {l}
@@ -69,7 +69,8 @@ export default function L3ChangeControl({ changes, approvers, member }) {
             const reviewed = ["reviewed","approved"].includes(s);
             return (
               <div key={ccr.id||i} style={{ background:C.surface, border:`1px solid ${C.border}`,
-                borderLeft:`3px solid ${col}`, borderRadius:8, padding:"12px 14px", marginBottom:10 }}>
+                borderLeft:`3px solid ${col}`, borderRadius:12, padding:"12px 14px", marginBottom:10,
+                boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
 
                 {/* Header row */}
                 <div style={{ display:"flex", alignItems:"center", gap:10, marginBottom:8, flexWrap:"wrap" }}>
@@ -77,7 +78,7 @@ export default function L3ChangeControl({ changes, approvers, member }) {
                   <span style={{ fontSize:10, color:C.muted }}>{ccr.date}</span>
                   <Badge status={s}/>
                   {ccr.priority && (
-                    <span style={{ fontSize:9, color:C.muted, padding:"2px 6px", border:`1px solid ${C.border}`, borderRadius:10 }}>
+                    <span style={{ fontSize:9, color:C.muted, padding:"2px 6px", border:`1px solid ${C.border}`, borderRadius:12 }}>
                       {ccr.priority}
                     </span>
                   )}
@@ -97,7 +98,7 @@ export default function L3ChangeControl({ changes, approvers, member }) {
                   </div>
                 )}
                 {ccr.proposedValue !== undefined && (
-                  <div style={{ background:C.surface2, borderRadius:5, padding:"6px 10px", marginBottom:8, fontSize:11 }}>
+                  <div style={{ background:C.surface2, borderRadius:8, padding:"6px 10px", marginBottom:8, fontSize:11 }}>
                     <span style={{ color:C.risk, textDecoration:"line-through", marginRight:8 }}>
                       {String(ccr.oldValue||"")}
                     </span>
@@ -110,7 +111,7 @@ export default function L3ChangeControl({ changes, approvers, member }) {
                   flexWrap:"wrap", alignItems:"center" }}>
                   {/* Reviewer */}
                   <div style={{ display:"flex", alignItems:"center", gap:6 }}>
-                    <div style={{ width:18, height:18, borderRadius:4,
+                    <div style={{ width:18, height:18, borderRadius:6,
                       background: reviewed ? C.accentL+"22" : C.surface2,
                       border:`1px solid ${reviewed ? C.accentL : C.border}`,
                       display:"flex", alignItems:"center", justifyContent:"center",
@@ -127,7 +128,7 @@ export default function L3ChangeControl({ changes, approvers, member }) {
 
                   {/* Approver */}
                   <div style={{ display:"flex", alignItems:"center", gap:6 }}>
-                    <div style={{ width:18, height:18, borderRadius:4,
+                    <div style={{ width:18, height:18, borderRadius:6,
                       background: s==="approved" ? C.activity+"22" : C.surface2,
                       border:`1px solid ${s==="approved" ? C.activity : C.border}`,
                       display:"flex", alignItems:"center", justifyContent:"center",
@@ -164,7 +165,8 @@ export default function L3ChangeControl({ changes, approvers, member }) {
           )}
 
           {minorChanges.length > 0 && (
-            <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:8, overflow:"hidden" }}>
+            <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:12, overflow:"hidden",
+              boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
               {/* Header */}
               <div style={{ display:"grid", gridTemplateColumns:"100px 150px 1fr 130px", gap:8,
                 padding:"7px 14px", background:C.surface2, borderBottom:`1px solid ${C.border}` }}>

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 
 const C = { surface:"#112B1C", surface2:"#1A3D28", border:"#23553A", accent:"#3A9D6E", accentL:"#4DB882", sage:"#E8F3EC", dim:"#8FB3A0", muted:"#5a7a66", risk:"#e05c5c", milestone:"#e0a23a", activity:"#3ae0a2" };
-const inp = { background:C.surface2, border:`1px solid ${C.border}`, borderRadius:5, color:C.sage, fontSize:12, padding:"6px 9px", outline:"none", boxSizing:"border-box", fontFamily:"inherit", width:"100%" };
+const inp = { background:C.surface2, border:`1px solid ${C.border}`, borderRadius:8, color:C.sage, fontSize:12, padding:"6px 9px", outline:"none", boxSizing:"border-box", fontFamily:"inherit", width:"100%" };
 const Lbl = ({ c }) => <div style={{ fontSize:9, fontWeight:700, color:C.muted, textTransform:"uppercase", letterSpacing:".4px", marginBottom:3 }}>{c}</div>;
 
 function nextNumberedId(arr, prefix, width = 3) {
@@ -108,7 +108,7 @@ export default function Sheet07KDTracker({ data, locked, allSheets, onUpdate }) 
       )}
 
       {deliverables.map((d, di) => (
-        <div key={d._id} style={{ background:C.surface, border:`1px solid ${C.border}`, borderLeft:`3px solid ${C.accentL}`, borderRadius:8, padding:"14px 16px", marginBottom:12 }}>
+        <div key={d._id} style={{ background:C.surface, border:`1px solid ${C.border}`, borderLeft:`3px solid ${C.accentL}`, borderRadius:12, padding:"14px 16px", marginBottom:12 }}>
 
           {/* Deliverable header */}
           <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:12 }}>
@@ -159,7 +159,7 @@ export default function Sheet07KDTracker({ data, locked, allSheets, onUpdate }) 
             )}
 
             {d.kpis.map((k, ki) => (
-              <div key={k._id} style={{ background:C.surface2, border:`1px solid ${C.border}`, borderRadius:6, padding:"10px 12px", marginBottom:8 }}>
+              <div key={k._id} style={{ background:C.surface2, border:`1px solid ${C.border}`, borderRadius:9, padding:"10px 12px", marginBottom:8 }}>
                 <div style={{ display:"flex", alignItems:"center", gap:6, marginBottom:8 }}>
                   <span style={{ fontFamily:"monospace", fontSize:10, color:C.dim }}>{k._id}</span>
                   {!locked && (
@@ -202,7 +202,7 @@ export default function Sheet07KDTracker({ data, locked, allSheets, onUpdate }) 
             ))}
 
             {!locked && (
-              <button onClick={() => addKpi(di)} style={{ padding:"5px 12px", background:"none", border:`1px dashed ${C.border}`, borderRadius:5, color:C.dim, fontSize:11, cursor:"pointer", width:"100%", marginTop:4 }}>
+              <button onClick={() => addKpi(di)} style={{ padding:"5px 12px", background:"none", border:`1px dashed ${C.border}`, borderRadius:8, color:C.dim, fontSize:11, cursor:"pointer", width:"100%", marginTop:4 }}>
                 + Add KPI to {d.name || d._id}
               </button>
             )}
@@ -211,12 +211,12 @@ export default function Sheet07KDTracker({ data, locked, allSheets, onUpdate }) 
       ))}
 
       {!locked && (
-        <button onClick={addDeliverable} style={{ padding:"7px 14px", background:"none", border:`1px dashed ${C.border}`, borderRadius:6, color:C.dim, fontSize:12, cursor:"pointer", width:"100%", marginTop:4 }}>
+        <button onClick={addDeliverable} style={{ padding:"7px 14px", background:"none", border:`1px dashed ${C.border}`, borderRadius:9, color:C.dim, fontSize:12, cursor:"pointer", width:"100%", marginTop:4 }}>
           + Add Deliverable
         </button>
       )}
 
-      <div style={{ marginTop:16, padding:"10px 14px", background:C.surface2, borderRadius:6, fontSize:11, color:C.muted }}>
+      <div style={{ marginTop:16, padding:"10px 14px", background:C.surface2, borderRadius:9, fontSize:11, color:C.muted }}>
         💡 Actual values and KPI achievement tracking are available in L3 → Benefits &amp; Value.
       </div>
     </div>

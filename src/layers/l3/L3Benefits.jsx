@@ -31,7 +31,7 @@ function kpiPct(kpi) {
 
 function Badge({ label, color }) {
   return (
-    <span style={{ fontSize:9, fontWeight:700, padding:"2px 8px", borderRadius:12,
+    <span style={{ fontSize:9, fontWeight:700, padding:"2px 8px", borderRadius:14,
       background: color + "22", color, border:`1px solid ${color}44`, whiteSpace:"nowrap" }}>
       {label}
     </span>
@@ -96,7 +96,7 @@ function BenefitsOverview({ benefits, deliverables }) {
 
         return (
           <div key={b._id} style={{ background:C.surface, border:`1px solid ${C.border}`,
-            borderLeft:`4px solid ${C.milestone}`, borderRadius:8, padding:"14px 16px", marginBottom:16 }}>
+            borderLeft:`4px solid ${C.milestone}`, borderRadius:12, padding:"14px 16px", marginBottom:16 }}>
 
             {/* Benefit header */}
             <div style={{ display:"flex", alignItems:"flex-start", gap:12, marginBottom:12 }}>
@@ -121,8 +121,8 @@ function BenefitsOverview({ benefits, deliverables }) {
                 <div style={{ display:"flex", justifyContent:"space-between", fontSize:10, color:C.muted, marginBottom:3 }}>
                   <span>Benefit Realisation Index</span><span>{bri}%</span>
                 </div>
-                <div style={{ height:6, background:C.border, borderRadius:3, overflow:"hidden" }}>
-                  <div style={{ width:`${bri}%`, height:"100%", background:briCol, borderRadius:3, transition:"width .4s" }}/>
+                <div style={{ height:6, background:C.border, borderRadius:5, overflow:"hidden" }}>
+                  <div style={{ width:`${bri}%`, height:"100%", background:briCol, borderRadius:5, transition:"width .4s" }}/>
                 </div>
               </div>
             )}
@@ -137,7 +137,7 @@ function BenefitsOverview({ benefits, deliverables }) {
 
                   return (
                     <div key={o._id} style={{ background:C.surface2, border:`1px solid ${C.border}`,
-                      borderLeft:`3px solid ${C.accentL}`, borderRadius:6, padding:"10px 12px", marginBottom:8 }}>
+                      borderLeft:`3px solid ${C.accentL}`, borderRadius:9, padding:"10px 12px", marginBottom:8 }}>
                       <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:5, flexWrap:"wrap" }}>
                         <span style={{ fontFamily:"monospace", fontSize:10, color:C.accentL }}>{o._id}</span>
                         {o.targetDate && <span style={{ fontSize:10, color:C.muted }}>Due: {o.targetDate}</span>}
@@ -181,7 +181,7 @@ function BenefitsOverview({ benefits, deliverables }) {
 
       {/* Unlinked deliverables */}
       {unlinked.length > 0 && (
-        <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:8, padding:"12px 16px", marginTop:8 }}>
+        <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:12, padding:"12px 16px", marginTop:8 }}>
           <SectionHeader title={`Deliverables not yet linked to an objective (${unlinked.length})`}/>
           {unlinked.map(d => (
             <div key={d._id} style={{ display:"flex", gap:8, padding:"4px 0", borderBottom:`1px solid ${C.border}22`, alignItems:"center" }}>
@@ -233,7 +233,7 @@ function KDTracker({ deliverables, benefits, canEdit, onUpdateActual }) {
 
         return (
           <div key={d._id} style={{ background:C.surface, border:`1px solid ${C.border}`,
-            borderLeft:`3px solid ${overCol}`, borderRadius:8, padding:"14px 16px", marginBottom:12 }}>
+            borderLeft:`3px solid ${overCol}`, borderRadius:12, padding:"14px 16px", marginBottom:12 }}>
 
             {/* Deliverable header */}
             <div style={{ display:"flex", alignItems:"flex-start", gap:10, marginBottom:12 }}>
@@ -258,7 +258,7 @@ function KDTracker({ deliverables, benefits, canEdit, onUpdateActual }) {
             {!kpis.length
               ? <div style={{ fontSize:11, color:C.muted, fontStyle:"italic" }}>No KPIs defined. Add them in L2 → Sheet 07.</div>
               : (
-                <div style={{ background:C.surface2, borderRadius:6, border:`1px solid ${C.border}`, overflow:"hidden" }}>
+                <div style={{ background:C.surface2, borderRadius:9, border:`1px solid ${C.border}`, overflow:"hidden" }}>
                   {/* Header row */}
                   <div style={{ display:"grid", gridTemplateColumns:"1.8fr 90px 90px 110px 90px 110px 100px",
                     padding:"6px 12px", borderBottom:`1px solid ${C.border}` }}>
@@ -289,7 +289,7 @@ function KDTracker({ deliverables, benefits, canEdit, onUpdateActual }) {
                                 value={k.actual || ""}
                                 placeholder="Enter"
                                 onChange={e => onUpdateActual(di, ki, e.target.value)}
-                                style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:4,
+                                style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:6,
                                   color:C.sage, fontSize:11, padding:"4px 7px", outline:"none",
                                   fontFamily:"inherit", width:80, boxSizing:"border-box" }}
                               />
@@ -337,7 +337,7 @@ function LessonsLearned({ benefits, canEdit, onUpdateLesson }) {
       </div>
       {benefits.map((b, bi) => (
         <div key={b._id} style={{ background:C.surface, border:`1px solid ${C.border}`,
-          borderLeft:`4px solid ${C.accentL}`, borderRadius:8, padding:"14px 16px", marginBottom:12 }}>
+          borderLeft:`4px solid ${C.accentL}`, borderRadius:12, padding:"14px 16px", marginBottom:12 }}>
           <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:10 }}>
             <span style={{ fontFamily:"monospace", fontSize:11, color:C.milestone, fontWeight:700 }}>{b._id}</span>
             <span style={{ fontSize:13, fontWeight:600, color:C.sage }}>{b.name || "—"}</span>
@@ -352,7 +352,7 @@ function LessonsLearned({ benefits, canEdit, onUpdateLesson }) {
                   value={b.lessonsLearned || ""}
                   placeholder="What worked well? What would you do differently? What should future projects know about realising this benefit?"
                   onChange={e => onUpdateLesson(bi, e.target.value)}
-                  style={{ width:"100%", background:C.surface2, border:`1px solid ${C.border}`, borderRadius:5,
+                  style={{ width:"100%", background:C.surface2, border:`1px solid ${C.border}`, borderRadius:8,
                     color:C.sage, fontSize:12, padding:"8px 10px", outline:"none", fontFamily:"inherit",
                     boxSizing:"border-box", resize:"vertical", minHeight:80, lineHeight:1.5 }}
                 />
@@ -364,7 +364,7 @@ function LessonsLearned({ benefits, canEdit, onUpdateLesson }) {
           </div>
 
           {b.sustainmentPlan && (
-            <div style={{ padding:"8px 10px", background:C.surface2, borderRadius:5, fontSize:11, color:C.dim, marginTop:8 }}>
+            <div style={{ padding:"8px 10px", background:C.surface2, borderRadius:8, fontSize:11, color:C.dim, marginTop:8 }}>
               <span style={{ color:C.muted, fontWeight:700 }}>Sustainment plan: </span>{b.sustainmentPlan}
             </div>
           )}

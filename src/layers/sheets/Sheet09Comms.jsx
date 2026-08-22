@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 
 const C = { surface:"#112B1C", surface2:"#1A3D28", border:"#23553A", accent:"#3A9D6E", accentL:"#4DB882", sage:"#E8F3EC", dim:"#8FB3A0", muted:"#5a7a66", risk:"#e05c5c" };
-const inp = { background:C.surface2, border:`1px solid ${C.border}`, borderRadius:5, color:C.sage, fontSize:12, padding:"6px 9px", outline:"none", boxSizing:"border-box", fontFamily:"inherit", width:"100%" };
+const inp = { background:C.surface2, border:`1px solid ${C.border}`, borderRadius:8, color:C.sage, fontSize:12, padding:"6px 9px", outline:"none", boxSizing:"border-box", fontFamily:"inherit", width:"100%" };
 const Lbl = ({c})=><div style={{fontSize:9,fontWeight:700,color:C.muted,textTransform:"uppercase",letterSpacing:".4px",marginBottom:3}}>{c}</div>;
 const FORMATS  = ["Email","Microsoft Teams","Video Call","Report","Meeting","Newsletter","Social Media","Presentation","Letter"];
 const FREQS    = ["Daily","Weekly","Fortnightly","Monthly","At each gate","Ad hoc"];
@@ -49,14 +49,14 @@ export default function Sheet09Comms({ data, locked, allSheets, onUpdate }) {
       </div>
 
       {comms.length===0&&(
-        <div style={{background:C.surface,border:`1px solid ${C.border}`,borderRadius:7,padding:"16px",marginBottom:12,textAlign:"center"}}>
+        <div style={{background:C.surface,border:`1px solid ${C.border}`,borderRadius:10,padding:"16px",marginBottom:12,textAlign:"center"}}>
           <div style={{color:C.muted,fontSize:12,marginBottom:8}}>No communications planned yet.</div>
           <div style={{fontSize:11,color:C.muted}}>Complete Sheet 08 (Stakeholders) to auto-populate this plan.</div>
         </div>
       )}
 
       {comms.map((c,i)=>(
-        <div key={i} style={{background:C.surface,border:`1px solid ${C.border}`,borderRadius:7,padding:"12px 14px",marginBottom:8}}>
+        <div key={i} style={{background:C.surface,border:`1px solid ${C.border}`,borderRadius:10,padding:"12px 14px",marginBottom:8}}>
           <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:10}}>
             <span style={{fontSize:12,fontWeight:700,color:C.sage}}>{c.stakeholderName||"Stakeholder"}</span>
             {c.category&&<span style={{fontSize:10,color:C.muted}}>{c.category}</span>}
@@ -89,7 +89,7 @@ export default function Sheet09Comms({ data, locked, allSheets, onUpdate }) {
           </div>
         </div>
       ))}
-      {!locked&&<button onClick={addComm} style={{padding:"7px 14px",background:"none",border:`1px dashed ${C.border}`,borderRadius:6,color:C.dim,fontSize:12,cursor:"pointer",width:"100%"}}>+ Add Communication</button>}
+      {!locked&&<button onClick={addComm} style={{padding:"7px 14px",background:"none",border:`1px dashed ${C.border}`,borderRadius:9,color:C.dim,fontSize:12,cursor:"pointer",width:"100%"}}>+ Add Communication</button>}
     </div>
   );
 }

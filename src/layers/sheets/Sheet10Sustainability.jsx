@@ -60,7 +60,7 @@ export default function Sheet10Sustainability({ data, locked, onUpdate }) {
   return (
     <div style={{ maxWidth:860 }}>
       {/* Header */}
-      <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:8, padding:"14px 16px", marginBottom:16 }}>
+      <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:12, padding:"14px 16px", marginBottom:16 }}>
         <div style={{ fontSize:13, fontWeight:700, color:C.sage, marginBottom:4 }}>Sustainability Tracker Setup</div>
         <div style={{ fontSize:12, color:C.dim, lineHeight:1.6 }}>
           Select which sustainability dimensions apply to this project. For each dimension, choose the focus areas to track.
@@ -86,7 +86,7 @@ export default function Sheet10Sustainability({ data, locked, onUpdate }) {
           return (
             <div key={dim.id} style={{
               background:C.surface, border:`1px solid ${isOn ? dim.color : C.border}`,
-              borderRadius:8, overflow:"hidden",
+              borderRadius:12, overflow:"hidden",
               opacity: locked && !isOn ? 0.5 : 1,
             }}>
               {/* Dimension header */}
@@ -102,7 +102,7 @@ export default function Sheet10Sustainability({ data, locked, onUpdate }) {
                 </div>
                 {/* Toggle */}
                 <div style={{
-                  width:36, height:20, borderRadius:10,
+                  width:36, height:20, borderRadius:12,
                   background: isOn ? dim.color : C.surface2,
                   border:`1px solid ${isOn ? dim.color : C.border}`,
                   position:"relative", transition:"all .2s",
@@ -121,7 +121,7 @@ export default function Sheet10Sustainability({ data, locked, onUpdate }) {
                   <div style={{ fontSize:10, color:C.muted, marginBottom:8 }}>{dim.desc}</div>
                   {dim.autoCapture && (
                     <div style={{ background:`${dim.color}11`, border:`1px solid ${dim.color}33`,
-                      borderRadius:5, padding:"6px 10px", marginBottom:8, fontSize:11, color:dim.color }}>
+                      borderRadius:8, padding:"6px 10px", marginBottom:8, fontSize:11, color:dim.color }}>
                       ⚡ Auto-captured from system behaviour — no manual input needed
                     </div>
                   )}
@@ -157,7 +157,7 @@ export default function Sheet10Sustainability({ data, locked, onUpdate }) {
       </div>
 
       {anyEnabled && (
-        <div style={{ marginTop:16, background:C.surface, border:`1px solid ${C.border}`, borderRadius:7,
+        <div style={{ marginTop:16, background:C.surface, border:`1px solid ${C.border}`, borderRadius:10,
           padding:"12px 14px", fontSize:12, color:C.dim, lineHeight:1.6 }}>
           ✓ Sustainability tracking configured. When an activity is marked complete in the Operating Layer,
           a single micro-prompt will appear based on the activity's linked sustainability focus area.

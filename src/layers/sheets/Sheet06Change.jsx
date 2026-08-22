@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 const C = { surface:"#112B1C", surface2:"#1A3D28", border:"#23553A", accent:"#3A9D6E", accentL:"#4DB882", sage:"#E8F3EC", dim:"#8FB3A0", muted:"#5a7a66", risk:"#e05c5c", milestone:"#e0a23a", activity:"#3ae0a2" };
-const inp = { background:C.surface2, border:`1px solid ${C.border}`, borderRadius:5, color:C.sage, fontSize:12, padding:"6px 9px", outline:"none", boxSizing:"border-box", fontFamily:"inherit", width:"100%" };
+const inp = { background:C.surface2, border:`1px solid ${C.border}`, borderRadius:8, color:C.sage, fontSize:12, padding:"6px 9px", outline:"none", boxSizing:"border-box", fontFamily:"inherit", width:"100%" };
 const Lbl = ({c})=><div style={{fontSize:9,fontWeight:700,color:C.muted,textTransform:"uppercase",letterSpacing:".4px",marginBottom:3}}>{c}</div>;
 
 const CHANGE_TYPES = ["Scope Change","Schedule Change","Budget Change","Quality Change","Resource Change","Process Change","Technical Change","Custom..."];
@@ -126,7 +126,7 @@ export default function Sheet06Change({ data, locked, loginCodes, allSheets, onU
       <div style={{display:"flex",gap:4,marginBottom:16,borderBottom:`1px solid ${C.border}`,paddingBottom:8}}>
         {TABS.map(([t,l])=>(
           <button key={t} onClick={()=>setActiveTab(t)}
-            style={{padding:"5px 14px",borderRadius:5,border:"none",fontSize:12,fontWeight:600,
+            style={{padding:"5px 14px",borderRadius:8,border:"none",fontSize:12,fontWeight:600,
               background:activeTab===t?C.accent:"none",color:activeTab===t?"#fff":C.muted,cursor:"pointer",position:"relative"}}>
             {l}
             {t==="pending"&&pendingCCRs.length>0&&activeTab!=="pending"&&(
@@ -143,7 +143,7 @@ export default function Sheet06Change({ data, locked, loginCodes, allSheets, onU
           <div style={{fontSize:10,fontWeight:700,color:C.muted,textTransform:"uppercase",letterSpacing:".5px",marginBottom:8}}>Change Requests (CCRs)</div>
           {majorChanges.length===0&&<div style={{color:C.muted,fontSize:12,marginBottom:16}}>No change requests yet. CCRs are raised during project delivery in L3.</div>}
           {majorChanges.map((c,i)=>(
-            <div key={c.id||i} style={{background:C.surface,border:`1px solid ${C.border}`,borderLeft:`3px solid ${(decColor[c.status]||C.muted)}`,borderRadius:7,padding:"12px 14px",marginBottom:10}}>
+            <div key={c.id||i} style={{background:C.surface,border:`1px solid ${C.border}`,borderLeft:`3px solid ${(decColor[c.status]||C.muted)}`,borderRadius:10,padding:"12px 14px",marginBottom:10}}>
               <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:10,flexWrap:"wrap"}}>
                 <span style={{fontFamily:"monospace",fontSize:12,color:C.accentL,fontWeight:700}}>{c.id}</span>
                 <span style={{fontSize:10,color:C.muted}}>{c.date}</span>
@@ -167,7 +167,7 @@ export default function Sheet06Change({ data, locked, loginCodes, allSheets, onU
           {minorChanges.length > 0 && (
             <div style={{marginTop:20}}>
               <div style={{fontSize:10,fontWeight:700,color:C.muted,textTransform:"uppercase",letterSpacing:".5px",marginBottom:8}}>Minor Updates ({minorChanges.length})</div>
-              <div style={{background:C.surface,border:`1px solid ${C.border}`,borderRadius:8,overflow:"hidden"}}>
+              <div style={{background:C.surface,border:`1px solid ${C.border}`,borderRadius:12,overflow:"hidden"}}>
                 <div style={{display:"grid",gridTemplateColumns:"90px 130px 1fr",padding:"6px 12px",background:C.surface2,borderBottom:`1px solid ${C.border}`}}>
                   {["ID","Date / By","Description"].map(h=>(
                     <div key={h} style={{fontSize:9,fontWeight:700,color:C.muted,textTransform:"uppercase",letterSpacing:".4px"}}>{h}</div>
@@ -187,7 +187,7 @@ export default function Sheet06Change({ data, locked, loginCodes, allSheets, onU
             </div>
           )}
 
-          {!locked&&<button onClick={addChange} style={{padding:"7px 14px",background:"none",border:`1px dashed ${C.border}`,borderRadius:6,color:C.dim,fontSize:12,cursor:"pointer",width:"100%",marginTop:12}}>+ Log Change Request Manually</button>}
+          {!locked&&<button onClick={addChange} style={{padding:"7px 14px",background:"none",border:`1px dashed ${C.border}`,borderRadius:9,color:C.dim,fontSize:12,cursor:"pointer",width:"100%",marginTop:12}}>+ Log Change Request Manually</button>}
         </div>
       )}
 
@@ -199,7 +199,7 @@ export default function Sheet06Change({ data, locked, loginCodes, allSheets, onU
           </div>
 
           {/* Acting-as selector */}
-          <div style={{background:C.surface2,border:`1px solid ${C.border}`,borderRadius:8,padding:"12px 14px",marginBottom:16,display:"flex",alignItems:"center",gap:12}}>
+          <div style={{background:C.surface2,border:`1px solid ${C.border}`,borderRadius:12,padding:"12px 14px",marginBottom:16,display:"flex",alignItems:"center",gap:12}}>
             <span style={{fontSize:11,color:C.dim,fontWeight:600,whiteSpace:"nowrap"}}>Acting as:</span>
             <select style={{...inp,maxWidth:280}} value={actingAs} onChange={e=>setActingAs(e.target.value)}>
               <option value="">Select your name…</option>
@@ -224,7 +224,7 @@ export default function Sheet06Change({ data, locked, loginCodes, allSheets, onU
             const isRejectOpen = rejectId===c.id;
 
             return (
-              <div key={c.id||i} style={{background:C.surface,border:`1px solid ${myCanReview||myCanApprove?C.accentL:C.border}`,borderRadius:8,padding:"14px 16px",marginBottom:12}}>
+              <div key={c.id||i} style={{background:C.surface,border:`1px solid ${myCanReview||myCanApprove?C.accentL:C.border}`,borderRadius:12,padding:"14px 16px",marginBottom:12}}>
                 <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:10,flexWrap:"wrap"}}>
                   <span style={{fontFamily:"monospace",fontSize:12,color:C.accentL,fontWeight:700}}>{c.id}</span>
                   <span style={{fontSize:10,color:C.muted}}>{c.date}</span>
@@ -232,7 +232,7 @@ export default function Sheet06Change({ data, locked, loginCodes, allSheets, onU
                   <span style={{fontSize:11,color:C.dim}}>Requested by: {c.requestedBy||"—"}</span>
                 </div>
 
-                <div style={{background:C.surface2,borderRadius:6,padding:"10px 12px",marginBottom:12}}>
+                <div style={{background:C.surface2,borderRadius:9,padding:"10px 12px",marginBottom:12}}>
                   <div style={{fontSize:12,color:C.sage,marginBottom:4,fontWeight:600}}>{c.description||"No description"}</div>
                   {c.justification&&<div style={{fontSize:11,color:C.muted,fontStyle:"italic",marginBottom:4}}>{c.justification}</div>}
                   {(c.impacts||c.impact)&&<div style={{fontSize:10,color:C.dim}}>Impact: {Array.isArray(c.impacts)?c.impacts.join(", "):c.impact}</div>}
@@ -248,7 +248,7 @@ export default function Sheet06Change({ data, locked, loginCodes, allSheets, onU
                 <div style={{display:"flex",gap:12,alignItems:"center",marginBottom:10,flexWrap:"wrap"}}>
                   {/* Reviewer box */}
                   <div style={{display:"flex",alignItems:"center",gap:6}}>
-                    <div style={{width:20,height:20,borderRadius:4,
+                    <div style={{width:20,height:20,borderRadius:6,
                       background:["reviewed","approved"].includes(c.status)?C.accentL+"22":C.surface2,
                       border:`1px solid ${["reviewed","approved"].includes(c.status)?C.accentL:C.border}`,
                       display:"flex",alignItems:"center",justifyContent:"center",fontSize:12,color:C.accentL}}>
@@ -262,7 +262,7 @@ export default function Sheet06Change({ data, locked, loginCodes, allSheets, onU
                   <div style={{color:C.border}}>→</div>
                   {/* Approver box */}
                   <div style={{display:"flex",alignItems:"center",gap:6}}>
-                    <div style={{width:20,height:20,borderRadius:4,
+                    <div style={{width:20,height:20,borderRadius:6,
                       background:c.status==="approved"?C.activity+"22":C.surface2,
                       border:`1px solid ${c.status==="approved"?C.activity:C.border}`,
                       display:"flex",alignItems:"center",justifyContent:"center",fontSize:12,color:C.activity}}>
@@ -283,19 +283,19 @@ export default function Sheet06Change({ data, locked, loginCodes, allSheets, onU
                   <div style={{display:"flex",gap:8,paddingTop:10,borderTop:`1px solid ${C.border}`,flexWrap:"wrap"}}>
                     {myCanReview&&!isRejectOpen&&(
                       <button onClick={()=>actionChange(c.id,"reviewed")}
-                        style={{padding:"6px 16px",background:C.accentL,border:"none",borderRadius:5,color:"#fff",fontSize:12,fontWeight:700,cursor:"pointer"}}>
+                        style={{padding:"6px 16px",background:C.accentL,border:"none",borderRadius:8,color:"#fff",fontSize:12,fontWeight:700,cursor:"pointer"}}>
                         ✓ Mark Reviewed
                       </button>
                     )}
                     {myCanApprove&&!isRejectOpen&&(
                       <button onClick={()=>actionChange(c.id,"approved")}
-                        style={{padding:"6px 16px",background:C.activity,border:"none",borderRadius:5,color:"#0A1F14",fontSize:12,fontWeight:700,cursor:"pointer"}}>
+                        style={{padding:"6px 16px",background:C.activity,border:"none",borderRadius:8,color:"#0A1F14",fontSize:12,fontWeight:700,cursor:"pointer"}}>
                         ✓ Approve
                       </button>
                     )}
                     {myCanReject&&!isRejectOpen&&(
                       <button onClick={()=>setRejectId(c.id)}
-                        style={{padding:"6px 16px",background:"none",border:`1px solid ${C.risk}`,borderRadius:5,color:C.risk,fontSize:12,fontWeight:600,cursor:"pointer",marginLeft:"auto"}}>
+                        style={{padding:"6px 16px",background:"none",border:`1px solid ${C.risk}`,borderRadius:8,color:C.risk,fontSize:12,fontWeight:600,cursor:"pointer",marginLeft:"auto"}}>
                         ✕ Reject
                       </button>
                     )}
@@ -303,11 +303,11 @@ export default function Sheet06Change({ data, locked, loginCodes, allSheets, onU
                       <div style={{display:"flex",gap:8,alignItems:"center",flex:1,flexWrap:"wrap"}}>
                         <input style={{...inp,flex:1,minWidth:200}} value={rejectReason} onChange={e=>setRejectReason(e.target.value)} placeholder="Reason for rejection…" autoFocus/>
                         <button onClick={()=>actionChange(c.id,"rejected",rejectReason)} disabled={!rejectReason}
-                          style={{padding:"6px 14px",background:rejectReason?C.risk:C.surface2,border:"none",borderRadius:5,color:rejectReason?"#fff":C.muted,fontSize:12,fontWeight:700,cursor:rejectReason?"pointer":"not-allowed"}}>
+                          style={{padding:"6px 14px",background:rejectReason?C.risk:C.surface2,border:"none",borderRadius:8,color:rejectReason?"#fff":C.muted,fontSize:12,fontWeight:700,cursor:rejectReason?"pointer":"not-allowed"}}>
                           Confirm Reject
                         </button>
                         <button onClick={()=>{setRejectId(null);setRejectReason("");}}
-                          style={{padding:"6px 10px",background:"none",border:`1px solid ${C.border}`,borderRadius:5,color:C.muted,fontSize:12,cursor:"pointer"}}>
+                          style={{padding:"6px 10px",background:"none",border:`1px solid ${C.border}`,borderRadius:8,color:C.muted,fontSize:12,cursor:"pointer"}}>
                           Cancel
                         </button>
                       </div>
@@ -329,7 +329,7 @@ export default function Sheet06Change({ data, locked, loginCodes, allSheets, onU
             Change requests raised in L3 are routed to the designated reviewer first, then to the approver.
             Approval itself takes place here in L2.
           </div>
-          <div style={{background:C.surface,border:`1px solid ${C.border}`,borderRadius:7,overflow:"hidden"}}>
+          <div style={{background:C.surface,border:`1px solid ${C.border}`,borderRadius:10,overflow:"hidden"}}>
             <table style={{borderCollapse:"collapse",width:"100%"}}>
               <thead>
                 <tr style={{background:C.surface2}}>
@@ -363,7 +363,7 @@ export default function Sheet06Change({ data, locked, loginCodes, allSheets, onU
               </tbody>
             </table>
           </div>
-          <div style={{marginTop:10,padding:"8px 12px",background:C.surface2,borderRadius:6,fontSize:10,color:C.muted}}>
+          <div style={{marginTop:10,padding:"8px 12px",background:C.surface2,borderRadius:9,fontSize:10,color:C.muted}}>
             💡 Approval actions are taken in the Pending Approval tab above. L3 shows a read-only change log.
           </div>
         </div>

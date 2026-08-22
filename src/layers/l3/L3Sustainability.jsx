@@ -118,7 +118,7 @@ function DimCard({ dimId, score, checks, evidence, selectedAreas }) {
   const areasToShow  = (selectedAreas && selectedAreas.length > 0) ? selectedAreas : meta.areas;
 
   return (
-    <div style={{ background:C.surface, border:`1px solid ${score!==null&&score!==undefined?meta.color+"44":C.border}`, borderRadius:8, padding:"14px 16px" }}>
+    <div style={{ background:C.surface, border:`1px solid ${score!==null&&score!==undefined?meta.color+"44":C.border}`, borderRadius:12, padding:"14px 16px" }}>
       {/* Header */}
       <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:10 }}>
         <span style={{ fontSize:20 }}>{meta.icon}</span>
@@ -135,8 +135,8 @@ function DimCard({ dimId, score, checks, evidence, selectedAreas }) {
       </div>
 
       {/* Score bar */}
-      <div style={{ height:6, background:C.surface2, borderRadius:3, overflow:"hidden", marginBottom:10 }}>
-        <div style={{ width:`${pct}%`, height:"100%", background:meta.color, borderRadius:3, transition:"width .5s ease" }}/>
+      <div style={{ height:6, background:C.surface2, borderRadius:5, overflow:"hidden", marginBottom:10 }}>
+        <div style={{ width:`${pct}%`, height:"100%", background:meta.color, borderRadius:5, transition:"width .5s ease" }}/>
       </div>
 
       {/* Governance checks */}
@@ -178,7 +178,7 @@ function DimCard({ dimId, score, checks, evidence, selectedAreas }) {
               const areaScore    = total > 0 ? ((yesCount*1.0 + partCount*0.5)/total*100) : null;
               const col          = areaScore===null?C.muted:areaScore>=80?C.activity:areaScore>=50?C.milestone:C.risk;
               return (
-                <div key={area} style={{ background:C.surface2, borderRadius:6, padding:"8px 10px", borderLeft:`3px solid ${areaEvidence.length>0?col:C.border}` }}>
+                <div key={area} style={{ background:C.surface2, borderRadius:9, padding:"8px 10px", borderLeft:`3px solid ${areaEvidence.length>0?col:C.border}` }}>
                   <div style={{ display:"flex", alignItems:"center", gap:8 }}>
                     <span style={{ fontSize:11, color:C.sage, flex:1, fontWeight:500 }}>{area}</span>
                     {total > 0 ? (
@@ -194,7 +194,7 @@ function DimCard({ dimId, score, checks, evidence, selectedAreas }) {
                   </div>
                   {/* Mini progress bar for area */}
                   {total > 0 && (
-                    <div style={{ height:3, background:C.border, borderRadius:2, marginTop:5, overflow:"hidden" }}>
+                    <div style={{ height:3, background:C.border, borderRadius:4, marginTop:5, overflow:"hidden" }}>
                       <div style={{ width:`${areaScore}%`, height:"100%", background:col, transition:"width .5s" }}/>
                     </div>
                   )}
@@ -239,7 +239,7 @@ export default function L3Sustainability({ state, sustainData }) {
   return (
     <div style={{ padding:20, overflowY:"auto", height:"100%" }}>
       {/* Overall score */}
-      <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:8, padding:"20px 24px", marginBottom:16, display:"flex", alignItems:"center", gap:24 }}>
+      <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:12, padding:"20px 24px", marginBottom:16, display:"flex", alignItems:"center", gap:24 }}>
         <OverallScore scores={dimScores}/>
         <div style={{ flex:1, borderLeft:`1px solid ${C.border}`, paddingLeft:24 }}>
           <div style={{ fontSize:12, color:C.dim, lineHeight:1.7 }}>
@@ -274,7 +274,7 @@ export default function L3Sustainability({ state, sustainData }) {
       {evidence.length > 0 && (
         <div style={{ marginTop:16 }}>
           <div style={{ fontSize:11, fontWeight:700, color:C.muted, textTransform:"uppercase", letterSpacing:".5px", marginBottom:8 }}>Recent Evidence</div>
-          <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:8, overflow:"hidden" }}>
+          <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:12, overflow:"hidden" }}>
             {evidence.slice(-10).reverse().map((ev,i)=>{
               const meta = DIM_META[ev.dimId];
               return (

@@ -1,0 +1,58 @@
+/* NorCon Projects — shared modern interaction theme
+   Applies hover/focus/scrollbar polish app-wide without touching per-screen
+   inline styles. Colors mirror the palette defined locally in each screen. */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #23553A transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #23553A;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3A9D6E;
+  background-clip: content-box;
+}
+
+button {
+  transition: filter .15s ease, transform .15s ease, box-shadow .15s ease, background-color .15s ease, border-color .15s ease;
+}
+button:not(:disabled):hover {
+  filter: brightness(1.14);
+}
+button:not(:disabled):active {
+  transform: translateY(1px);
+}
+button:disabled {
+  cursor: not-allowed;
+}
+
+input, textarea, select {
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: #4DB882 !important;
+  box-shadow: 0 0 0 3px rgba(58,157,110,0.18);
+}
+
+table {
+  border-collapse: collapse;
+}
+tbody tr {
+  transition: background-color .15s ease;
+}
+tbody tr:hover {
+  background-color: rgba(255,255,255,0.03);
+}

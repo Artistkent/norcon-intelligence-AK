@@ -9,7 +9,7 @@ const C = {
 };
 const inp = {
   width:"100%", background:C.surface2, border:`1px solid ${C.border}`,
-  borderRadius:5, color:C.sage, fontSize:12, padding:"8px 10px",
+  borderRadius:8, color:C.sage, fontSize:12, padding:"8px 10px",
   outline:"none", boxSizing:"border-box", fontFamily:"inherit",
 };
 
@@ -80,7 +80,7 @@ export default function CCRPopup({ change, existingCCRs, onSubmit, onAddToExisti
       display:"flex", alignItems:"center", justifyContent:"center", padding:20,
     }}>
       <div style={{
-        background:C.surface, border:`1px solid ${C.border}`, borderRadius:10,
+        background:C.surface, border:`1px solid ${C.border}`, borderRadius:12,
         width:"100%", maxWidth:520, overflow:"hidden",
         boxShadow:"0 20px 60px rgba(0,0,0,0.5)",
       }}>
@@ -98,7 +98,7 @@ export default function CCRPopup({ change, existingCCRs, onSubmit, onAddToExisti
         <div style={{ padding:"20px" }}>
 
           {/* Auto-filled change details */}
-          <div style={{ background:C.surface2, border:`1px solid ${C.border}`, borderRadius:7, padding:"12px 14px", marginBottom:16 }}>
+          <div style={{ background:C.surface2, border:`1px solid ${C.border}`, borderRadius:10, padding:"12px 14px", marginBottom:16 }}>
             <div style={{ fontSize:10, fontWeight:700, color:C.muted, textTransform:"uppercase", letterSpacing:".5px", marginBottom:8 }}>
               Change Details (Auto-generated)
             </div>
@@ -112,7 +112,7 @@ export default function CCRPopup({ change, existingCCRs, onSubmit, onAddToExisti
                 <div style={{ display:"flex", flexDirection:"column", gap:3, maxHeight:100, overflowY:"auto" }}>
                   {change.changeList.map((c,i) => (
                     <div key={i} style={{ fontSize:11, color:C.dim, background:"rgba(255,255,255,0.03)",
-                      borderRadius:4, padding:"3px 8px", borderLeft:`2px solid ${C.border}` }}>
+                      borderRadius:6, padding:"3px 8px", borderLeft:`2px solid ${C.border}` }}>
                       {c}
                     </div>
                   ))}
@@ -159,7 +159,7 @@ export default function CCRPopup({ change, existingCCRs, onSubmit, onAddToExisti
 
           {/* Benefit Impact Assessment — shown when substantive impacts are selected and benefits exist */}
           {(benefits||[]).length > 0 && impacts.length > 0 && !impacts.includes("No Impact") && (
-            <div style={{ marginBottom:14, border:`1px solid ${C.border}`, borderRadius:7, overflow:"hidden" }}>
+            <div style={{ marginBottom:14, border:`1px solid ${C.border}`, borderRadius:10, overflow:"hidden" }}>
               <div style={{ padding:"9px 12px", background:C.surface2, borderBottom:`1px solid ${C.border}`, display:"flex", alignItems:"center", gap:8 }}>
                 <span style={{ fontSize:11, fontWeight:700, color:C.dim }}>📈 Benefit Impact</span>
                 <span style={{ fontSize:10, color:C.muted }}>Which benefits does this change affect?</span>
@@ -200,7 +200,7 @@ export default function CCRPopup({ change, existingCCRs, onSubmit, onAddToExisti
                 return (
                   <button key={p} onClick={() => setPriority(p)}
                     style={{
-                      flex:1, padding:"7px", borderRadius:5, fontSize:12, fontWeight:600,
+                      flex:1, padding:"7px", borderRadius:8, fontSize:12, fontWeight:600,
                       border:`1px solid ${selected ? cols[p] : C.border}`,
                       background: selected ? cols[p]+"22" : "none",
                       color: selected ? cols[p] : C.muted, cursor:"pointer",
@@ -226,7 +226,7 @@ export default function CCRPopup({ change, existingCCRs, onSubmit, onAddToExisti
 
           {/* Add to existing CCR — collapsible, only when open CCRs exist */}
           {openCCRs.length > 0 && (
-            <div style={{ marginBottom:14, border:`1px solid ${C.border}`, borderRadius:7, overflow:"hidden" }}>
+            <div style={{ marginBottom:14, border:`1px solid ${C.border}`, borderRadius:10, overflow:"hidden" }}>
               <button onClick={() => setShowAddTo(s=>!s)}
                 style={{ width:"100%", padding:"9px 12px", background:C.surface2, border:"none",
                   color:C.dim, fontSize:11, fontWeight:600, cursor:"pointer", textAlign:"left",
@@ -251,7 +251,7 @@ export default function CCRPopup({ change, existingCCRs, onSubmit, onAddToExisti
                   </select>
                   <button onClick={handleAddTo}
                     style={{ marginTop:8, width:"100%", padding:"8px", background:"none",
-                      border:`1px solid ${C.milestone}`, borderRadius:5, color:C.milestone,
+                      border:`1px solid ${C.milestone}`, borderRadius:8, color:C.milestone,
                       fontSize:12, fontWeight:600, cursor:"pointer" }}>
                     Add to Selected CCR
                   </button>
@@ -261,7 +261,7 @@ export default function CCRPopup({ change, existingCCRs, onSubmit, onAddToExisti
           )}
 
           {error && (
-            <div style={{ background:"rgba(224,92,92,0.1)", border:`1px solid ${C.risk}`, borderRadius:5, padding:"8px 12px", fontSize:12, color:"#ff9e9e", marginBottom:12 }}>
+            <div style={{ background:"rgba(224,92,92,0.1)", border:`1px solid ${C.risk}`, borderRadius:8, padding:"8px 12px", fontSize:12, color:"#ff9e9e", marginBottom:12 }}>
               {error}
             </div>
           )}
@@ -269,15 +269,15 @@ export default function CCRPopup({ change, existingCCRs, onSubmit, onAddToExisti
           {/* Primary actions */}
           <div style={{ display:"flex", gap:8 }}>
             <button onClick={onCancel}
-              style={{ flex:1, padding:"9px", background:"none", border:`1px solid ${C.border}`, borderRadius:6, color:C.muted, fontSize:12, fontWeight:600, cursor:"pointer" }}>
+              style={{ flex:1, padding:"9px", background:"none", border:`1px solid ${C.border}`, borderRadius:9, color:C.muted, fontSize:12, fontWeight:600, cursor:"pointer" }}>
               Cancel
             </button>
             <button onClick={onMinor}
-              style={{ flex:1, padding:"9px", background:"none", border:`1px solid ${C.accentL}`, borderRadius:6, color:C.accentL, fontSize:12, fontWeight:600, cursor:"pointer" }}>
+              style={{ flex:1, padding:"9px", background:"none", border:`1px solid ${C.accentL}`, borderRadius:9, color:C.accentL, fontSize:12, fontWeight:600, cursor:"pointer" }}>
               Log as Minor Update
             </button>
             <button onClick={handleSubmit}
-              style={{ flex:2, padding:"9px", background:C.accent, border:"none", borderRadius:6, color:"#fff", fontSize:12, fontWeight:700, cursor:"pointer" }}>
+              style={{ flex:2, padding:"9px", background:C.accent, border:"none", borderRadius:9, color:"#fff", fontSize:12, fontWeight:700, cursor:"pointer" }}>
               Submit Change Request →
             </button>
           </div>

@@ -212,7 +212,7 @@ function TierSelect({ onSelect, onBack }) {
         borderBottom:`1px solid ${C.border}`, background:C.surface, flexShrink:0 }}>
         <button onClick={onBack}
           style={{ display:"flex", alignItems:"center", gap:6, padding:"6px 12px",
-            background:"none", border:`1px solid ${C.border}`, borderRadius:6,
+            background:"none", border:`1px solid ${C.border}`, borderRadius:9,
             color:C.muted, fontSize:12, cursor:"pointer" }}>← Back</button>
         <div style={{ display:"flex", alignItems:"center", gap:8, marginLeft:8 }}>
           {["Welcome","Tier","Project Details"].map((label,i) => (
@@ -239,7 +239,7 @@ function TierSelect({ onSelect, onBack }) {
           <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:16 }}>
             {Object.entries(TIERS).map(([key,t]) => (
               <button key={key} onClick={()=>onSelect(key)}
-                style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:10,
+                style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:12,
                   padding:"24px 20px", cursor:"pointer", textAlign:"left", transition:"border-color .15s" }}
                 onMouseEnter={e=>e.currentTarget.style.borderColor=C.accentL}
                 onMouseLeave={e=>e.currentTarget.style.borderColor=C.border}>
@@ -299,7 +299,7 @@ function PMSetup({ tier, onConfirm, onBack }) {
     if (!validate()) return;
     onConfirm({ projectName:projectName.trim(), projectCode:projectCode.trim().toUpperCase(), pmName:pmName.trim(), loginCode:pmCode });
   };
-  const inp = { background:C.surface2, border:`1px solid ${C.border}`, borderRadius:6, color:C.sage,
+  const inp = { background:C.surface2, border:`1px solid ${C.border}`, borderRadius:9, color:C.sage,
     fontSize:13, padding:"10px 13px", outline:"none", width:"100%", boxSizing:"border-box", fontFamily:"inherit" };
   const fieldErr = (k) => errors[k] ? <div style={{ fontSize:10, color:C.risk, marginTop:4 }}>{errors[k]}</div> : null;
 
@@ -309,7 +309,7 @@ function PMSetup({ tier, onConfirm, onBack }) {
         borderBottom:`1px solid ${C.border}`, background:C.surface, flexShrink:0 }}>
         <button onClick={onBack}
           style={{ display:"flex", alignItems:"center", gap:6, padding:"6px 12px",
-            background:"none", border:`1px solid ${C.border}`, borderRadius:6,
+            background:"none", border:`1px solid ${C.border}`, borderRadius:9,
             color:C.muted, fontSize:12, cursor:"pointer" }}>← Back</button>
         <div style={{ display:"flex", alignItems:"center", gap:8, marginLeft:8 }}>
           {["Welcome","Tier","Project Details"].map((label,i) => (
@@ -333,7 +333,7 @@ function PMSetup({ tier, onConfirm, onBack }) {
           <div style={{ fontSize:18, fontWeight:700, color:C.sage, marginBottom:6 }}>{tierCfg.label} Project Setup</div>
           <div style={{ fontSize:12, color:C.muted, lineHeight:1.6 }}>Give your project a name and code, then register the Project Manager.</div>
         </div>
-        <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:10, padding:"24px 28px" }}>
+        <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:12, padding:"24px 28px" }}>
           <div style={{ fontSize:10, fontWeight:700, color:C.accentL, textTransform:"uppercase", letterSpacing:".6px", marginBottom:12 }}>Project Details</div>
           <div style={{ marginBottom:16 }}>
             <label style={{ display:"block", fontSize:11, fontWeight:700, color:C.dim, textTransform:"uppercase", letterSpacing:".5px", marginBottom:7 }}>Project Name</label>
@@ -366,20 +366,20 @@ function PMSetup({ tier, onConfirm, onBack }) {
             {codeReady ? (
               <div>
                 <div style={{ display:"flex", gap:10, alignItems:"center" }}>
-                  <div style={{ flex:1, background:C.surface2, border:`1px solid ${C.accentL}66`, borderRadius:6, padding:"10px 13px",
+                  <div style={{ flex:1, background:C.surface2, border:`1px solid ${C.accentL}66`, borderRadius:9, padding:"10px 13px",
                     fontFamily:"monospace", fontSize:16, fontWeight:700, color:C.accentL, letterSpacing:".12em" }}>{pmCode}</div>
                   <button onClick={()=>{setCodeReady(false);setPmCode("");}}
-                    style={{ padding:"10px 14px", background:"none", border:`1px solid ${C.border}`, borderRadius:6, color:C.muted, fontSize:11, cursor:"pointer", whiteSpace:"nowrap" }}>Regenerate</button>
+                    style={{ padding:"10px 14px", background:"none", border:`1px solid ${C.border}`, borderRadius:9, color:C.muted, fontSize:11, cursor:"pointer", whiteSpace:"nowrap" }}>Regenerate</button>
                 </div>
                 <div style={{ fontSize:10, color:C.muted, marginTop:6 }}>Share this code with the Project Manager to log in later.</div>
               </div>
             ) : (
               <button onClick={generateCode} style={{ width:"100%", padding:"10px", background:C.surface2, border:`1px solid ${C.accentL}55`,
-                borderRadius:6, color:C.accentL, fontSize:12, fontWeight:700, cursor:"pointer" }}>Generate Login Code</button>
+                borderRadius:9, color:C.accentL, fontSize:12, fontWeight:700, cursor:"pointer" }}>Generate Login Code</button>
             )}
           </div>
           <button onClick={handleConfirm} disabled={!codeReady}
-            style={{ width:"100%", padding:"12px", background:codeReady?C.accent:"#23553A", border:"none", borderRadius:7,
+            style={{ width:"100%", padding:"12px", background:codeReady?C.accent:"#23553A", border:"none", borderRadius:10,
               color:"#fff", fontSize:13, fontWeight:700, cursor:codeReady?"pointer":"not-allowed",
               boxShadow:codeReady?`0 4px 16px ${C.accent}44`:"none", transition:"all .2s" }}>Enter Project Setup →</button>
         </div>
@@ -405,7 +405,7 @@ function PipelineTracker({ stage, statusText }) {
   const activeIdx = PIPELINE_STEPS.findIndex(s => s.id === stage);
   if (activeIdx === -1) return null;
   return (
-    <div style={{ background:C.surface2, border:`1px solid ${C.accentL}44`, borderRadius:8,
+    <div style={{ background:C.surface2, border:`1px solid ${C.accentL}44`, borderRadius:12,
       padding:"14px 16px", marginTop:12 }}>
       {PIPELINE_STEPS.map((step, i) => {
         const done   = i < activeIdx;
@@ -434,8 +434,8 @@ function PipelineTracker({ stage, statusText }) {
           {statusText}
         </div>
       )}
-      <div style={{ height:3, borderRadius:2, background:C.border, marginTop:10, overflow:"hidden", position:"relative" }}>
-        <div style={{ position:"absolute", top:0, bottom:0, width:"35%", borderRadius:2,
+      <div style={{ height:3, borderRadius:4, background:C.border, marginTop:10, overflow:"hidden", position:"relative" }}>
+        <div style={{ position:"absolute", top:0, bottom:0, width:"35%", borderRadius:4,
           background:`linear-gradient(90deg, transparent, ${C.accentL}, transparent)`,
           animation:"slide 1.4s ease-in-out infinite" }}/>
       </div>
@@ -480,7 +480,7 @@ function ReviewModal({ sheets, tier, intermediateDoc, onUpdate, onClose }) {
     <div style={{ marginBottom:24 }}>
       <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:10 }}>
         <div style={{ fontSize:13, fontWeight:700, color:C.sage }}>{title}</div>
-        <div style={{ fontSize:10, color:C.accentL, background:C.accentL+"22", padding:"1px 8px", borderRadius:10 }}>{count}</div>
+        <div style={{ fontSize:10, color:C.accentL, background:C.accentL+"22", padding:"1px 8px", borderRadius:12 }}>{count}</div>
       </div>
       {children}
     </div>
@@ -532,7 +532,7 @@ function ReviewModal({ sheets, tier, intermediateDoc, onUpdate, onClose }) {
   return (
     <div onClick={onClose} style={{ position:"fixed", inset:0, background:"rgba(0,0,0,0.65)", zIndex:400,
       display:"flex", alignItems:"center", justifyContent:"center", padding:20 }}>
-      <div onClick={e=>e.stopPropagation()} style={{ background:C.bg, border:`1px solid ${C.border}`, borderRadius:12,
+      <div onClick={e=>e.stopPropagation()} style={{ background:C.bg, border:`1px solid ${C.border}`, borderRadius:14,
         width:"100%", maxWidth:1000, maxHeight:"90vh", display:"flex", flexDirection:"column",
         boxShadow:"0 20px 60px rgba(0,0,0,0.6)" }}>
 
@@ -542,7 +542,7 @@ function ReviewModal({ sheets, tier, intermediateDoc, onUpdate, onClose }) {
               <div style={{ fontSize:16, fontWeight:700, color:C.sage }}>Review Extracted Data</div>
               <div style={{ fontSize:11, color:C.muted, marginTop:2 }}>Edit directly — changes save instantly.</div>
             </div>
-            <button onClick={onClose} style={{ background:"none", border:`1px solid ${C.border}`, borderRadius:6,
+            <button onClick={onClose} style={{ background:"none", border:`1px solid ${C.border}`, borderRadius:9,
               color:C.muted, padding:"7px 14px", fontSize:12, cursor:"pointer" }}>Close</button>
           </div>
           {/* Tab bar */}
@@ -570,14 +570,14 @@ function ReviewModal({ sheets, tier, intermediateDoc, onUpdate, onClose }) {
               {intermediateDoc ? (
                 <div>
                   <div style={{ fontSize:11, color:C.muted, marginBottom:12, lineHeight:1.6,
-                    background:C.surface, borderRadius:6, padding:"10px 14px", border:`1px solid ${C.border}` }}>
+                    background:C.surface, borderRadius:9, padding:"10px 14px", border:`1px solid ${C.border}` }}>
                     This is the project document created by the AI engine in Stage 1 — the "container".
                     It was written by synthesising everything in your uploaded files (or generating from your description).
                     Stage 2 then extracted the structured data on the right tab from this document.
                     Anything captured here beyond the seven standard sections is available for future extraction as new sheets are added.
                   </div>
                   <pre style={{ fontSize:11, color:C.dim, lineHeight:1.7, whiteSpace:"pre-wrap", wordBreak:"break-word",
-                    background:C.surface, border:`1px solid ${C.border}`, borderRadius:6, padding:"14px 16px", margin:0 }}>
+                    background:C.surface, border:`1px solid ${C.border}`, borderRadius:9, padding:"14px 16px", margin:0 }}>
                     {intermediateDoc}
                   </pre>
                 </div>
@@ -592,7 +592,7 @@ function ReviewModal({ sheets, tier, intermediateDoc, onUpdate, onClose }) {
           {reviewTab === "structured" && (<>
 
           <Section title="Project Overview" count={overviewFields.filter(([k])=>charter[k]).length+"/"+overviewFields.length}>
-            <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:1, background:C.border, borderRadius:6, overflow:"hidden" }}>
+            <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:1, background:C.border, borderRadius:9, overflow:"hidden" }}>
               {overviewFields.map(([key,label]) => (
                 <div key={key} style={{ background:C.surface, display:"flex", alignItems:"center" }}>
                   <div style={{ width:140, flexShrink:0, fontSize:10, color:C.muted, padding:"8px 10px", borderRight:`1px solid ${C.border}` }}>{label}</div>
@@ -603,7 +603,7 @@ function ReviewModal({ sheets, tier, intermediateDoc, onUpdate, onClose }) {
             <div style={{ marginTop:8 }}>
               <div style={{ fontSize:10, color:C.muted, marginBottom:4 }}>Purpose</div>
               <textarea value={charter.purpose||""} onChange={e=>updateCharterField("purpose",e.target.value)}
-                style={{ ...cell, background:C.surface, border:`1px solid ${C.border}`, borderRadius:6, minHeight:50, resize:"none", padding:"8px 10px" }}/>
+                style={{ ...cell, background:C.surface, border:`1px solid ${C.border}`, borderRadius:9, minHeight:50, resize:"none", padding:"8px 10px" }}/>
             </div>
           </Section>
 
@@ -1560,7 +1560,7 @@ Return ONLY JSON, no markdown: {"suggestions":["item1","item2","item3","item4","
   ];
   const [customRoleInput, setCustomRoleInput] = useState("");
 
-  const inp = { background:C.surface2, border:`1px solid ${C.border}`, borderRadius:6, color:C.sage,
+  const inp = { background:C.surface2, border:`1px solid ${C.border}`, borderRadius:9, color:C.sage,
     fontSize:13, padding:"10px 13px", outline:"none", width:"100%", boxSizing:"border-box", fontFamily:"inherit" };
 
   if (!tier) return <TierSelect onSelect={(t)=>onSheetUpdate("__tier__",{},"empty",t)} onBack={onLogout}/>;
@@ -1594,13 +1594,13 @@ Return ONLY JSON, no markdown: {"suggestions":["item1","item2","item3","item4","
             </div>
           </div>
 
-          <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:10, padding:"18px 22px",
+          <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:12, padding:"18px 22px",
             flex:1, minHeight:0, display:"flex", flexDirection:"column", overflow:"hidden" }}>
             <div style={{ display:"flex", gap:6, marginBottom:14, flexShrink:0 }}>
               {["file","text"].map(m => (
                 <button key={m} onClick={()=>setUploadMode(m)}
                   style={{ flex:1, padding:"8px", fontSize:11, fontWeight:700,
-                    border:`1px solid ${uploadMode===m?C.accent:C.border}`, borderRadius:6,
+                    border:`1px solid ${uploadMode===m?C.accent:C.border}`, borderRadius:9,
                     background:uploadMode===m?C.accent+"22":"none", color:uploadMode===m?C.accentL:C.muted, cursor:"pointer" }}>
                   {m==="file" ? "📎 Upload Document" : "✏️ Paste Text"}
                 </button>
@@ -1616,7 +1616,7 @@ Return ONLY JSON, no markdown: {"suggestions":["item1","item2","item3","item4","
         display: "block", 
         padding: "22px 14px", 
         border: `1.5px dashed ${selectedFiles.length ? C.accentL : C.border}`,
-        borderRadius: 8, 
+        borderRadius:12, 
         cursor: "pointer", 
         textAlign: "center", 
         fontSize: 12, 
@@ -1647,7 +1647,7 @@ Return ONLY JSON, no markdown: {"suggestions":["item1","item2","item3","item4","
                 padding: "4px 12px",
                 background: C.risk + "22",
                 border: `1px solid ${C.risk}44`,
-                borderRadius: 4,
+                borderRadius:6,
                 color: C.risk,
                 fontSize: 10,
                 cursor: "pointer"
@@ -1677,7 +1677,7 @@ Return ONLY JSON, no markdown: {"suggestions":["item1","item2","item3","item4","
           padding: "10px",
           background: C.accent,
           border: "none",
-          borderRadius: 6,
+          borderRadius:9,
           color: "#fff",
           fontSize: 13,
           fontWeight: 700,
@@ -1699,7 +1699,7 @@ Return ONLY JSON, no markdown: {"suggestions":["item1","item2","item3","item4","
                     style={{ ...inp, minHeight:100, resize:"none", lineHeight:1.5 }}/>
                   <button onClick={handleTextExtract} disabled={!pasteText.trim()||extracting}
                     style={{ width:"100%", marginTop:8, padding:"9px", background:pasteText.trim()&&!extracting?C.accent:"#23553A",
-                      border:"none", borderRadius:6, color:"#fff", fontSize:12, fontWeight:700,
+                      border:"none", borderRadius:9, color:"#fff", fontSize:12, fontWeight:700,
                       cursor:pasteText.trim()&&!extracting?"pointer":"not-allowed" }}>
                     {extracting ? `⚡ ${aiStatus||"Processing…"}` : "⚡ Extract Information"}
                   </button>
@@ -1719,7 +1719,7 @@ Return ONLY JSON, no markdown: {"suggestions":["item1","item2","item3","item4","
                   ))}
                   {docAnalysis && (
                     <div style={{ marginTop:8, fontSize:10, color:C.dim, fontStyle:"italic", lineHeight:1.5,
-                      background:C.surface2, borderRadius:6, padding:"8px 10px" }}>
+                      background:C.surface2, borderRadius:9, padding:"8px 10px" }}>
                       {docAnalysis.replace(/\*\*(.*?)\*\*/g,"$1").replace(/^#{1,3}\s+/gm,"").replace(/\*/g,"").trim()}
                     </div>
                   )}
@@ -1731,9 +1731,9 @@ Return ONLY JSON, no markdown: {"suggestions":["item1","item2","item3","item4","
           <div style={{ display:"flex", gap:10, marginTop:14, flexShrink:0 }}>
             <button onClick={()=>onSheetUpdate("__tier__",{},"empty",null)}
               style={{ padding:"10px 16px", background:"none", border:`1px solid ${C.border}`,
-                borderRadius:6, color:C.muted, fontSize:12, cursor:"pointer" }}>← Back</button>
+                borderRadius:9, color:C.muted, fontSize:12, cursor:"pointer" }}>← Back</button>
             <button onClick={enterWizard}
-              style={{ flex:1, padding:"12px", background:C.accent, border:"none", borderRadius:7,
+              style={{ flex:1, padding:"12px", background:C.accent, border:"none", borderRadius:10,
                 color:"#fff", fontSize:13, fontWeight:700, cursor:"pointer",
                 boxShadow:`0 4px 16px ${C.accent}44` }}>
               {fileList.length > 0 ? "Continue →" : "Skip — Build with AI Assistant →"}
@@ -1759,11 +1759,11 @@ Return ONLY JSON, no markdown: {"suggestions":["item1","item2","item3","item4","
             <div style={{ display:"flex", alignItems:"center", gap:10 }}>
               <span style={{ color:C.dim }}>{progress.known} of {progress.total} fields gathered ({progressPct}%)</span>
               <button onClick={()=>setShowReview(true)}
-                style={{ padding:"4px 10px", background:"none", border:`1px solid ${C.accentL}55`, borderRadius:5,
+                style={{ padding:"4px 10px", background:"none", border:`1px solid ${C.accentL}55`, borderRadius:8,
                   color:C.accentL, fontSize:10, fontWeight:600, cursor:"pointer" }}>📋 Review Data</button>
               {onLogout && (
                 <button onClick={onLogout}
-                  style={{ padding:"4px 10px", background:"none", border:`1px solid ${C.border}`, borderRadius:5,
+                  style={{ padding:"4px 10px", background:"none", border:`1px solid ${C.border}`, borderRadius:8,
                     color:C.muted, fontSize:10, cursor:"pointer" }}>Log out</button>
               )}
             </div>
@@ -1771,7 +1771,7 @@ Return ONLY JSON, no markdown: {"suggestions":["item1","item2","item3","item4","
           <div style={{ display:"flex", gap:4 }}>
             {wizardSheetOrder.map((id,i) => (
               <div key={id} title={SHEET_LABELS[id]}
-                style={{ flex:1, height:5, borderRadius:3,
+                style={{ flex:1, height:5, borderRadius:5,
                   background: i<sheetIdx?C.activity:i===sheetIdx?C.accentL:C.border,
                   opacity: i===sheetIdx?1:0.6 }}/>
             ))}
@@ -1782,16 +1782,16 @@ Return ONLY JSON, no markdown: {"suggestions":["item1","item2","item3","item4","
           <div style={{ position:"absolute", inset:0, filter:"blur(8px)", opacity:0.3, pointerEvents:"none",
             display:"flex", padding:20, gap:16 }}>
             {["Charter","Team","Schedule"].map(label => (
-              <div key={label} style={{ flex:1, background:C.surface, borderRadius:8, padding:16 }}>
+              <div key={label} style={{ flex:1, background:C.surface, borderRadius:12, padding:16 }}>
                 <div style={{ fontSize:13, fontWeight:700, color:C.sage, marginBottom:10 }}>{label}</div>
-                {[1,2,3].map(i => <div key={i} style={{ height:10, background:C.surface2, borderRadius:4, marginBottom:8 }}/>)}
+                {[1,2,3].map(i => <div key={i} style={{ height:10, background:C.surface2, borderRadius:6, marginBottom:8 }}/>)}
               </div>
             ))}
           </div>
 
           <div style={{ position:"relative", flex:1, height:"100%", display:"flex", alignItems:"center", justifyContent:"center", padding:32 }}>
             <div style={{ maxWidth:540, width:"100%", maxHeight:"100%", background:C.surface, border:`1px solid ${C.border}`,
-              borderRadius:12, padding:"28px 32px", boxShadow:"0 12px 40px rgba(0,0,0,0.5)",
+              borderRadius:14, padding:"28px 32px", boxShadow:"0 12px 40px rgba(0,0,0,0.5)",
               display:"flex", flexDirection:"column", overflow:"hidden" }}>
 
               <div style={{ fontSize:16, fontWeight:700, color:C.sage, marginBottom:18, flexShrink:0 }}>{currentCluster.title}</div>
@@ -1813,12 +1813,12 @@ Return ONLY JSON, no markdown: {"suggestions":["item1","item2","item3","item4","
                             const member = getTeamMemberByRole(role);
                             return (
                               <div key={role} style={{ display:"flex", gap:8, alignItems:"center",
-                                background:C.surface2, borderRadius:6, padding:"6px 8px", border:`1px solid ${C.border}` }}>
+                                background:C.surface2, borderRadius:9, padding:"6px 8px", border:`1px solid ${C.border}` }}>
                                 <span style={{ fontSize:10, color:C.accentL, fontWeight:600, minWidth:140, flexShrink:0 }}>{role}</span>
                                 <input value={member?.name||""} onChange={e=>updateTeamMemberName(role, e.target.value)}
                                   placeholder="Enter their name…"
                                   style={{ flex:1, background:C.surface, border:`1px solid ${member?.name?C.accentL+"66":C.border}`,
-                                    borderRadius:4, color:C.sage, fontSize:11, padding:"5px 8px", outline:"none" }}/>
+                                    borderRadius:6, color:C.sage, fontSize:11, padding:"5px 8px", outline:"none" }}/>
                                 <button onClick={()=>removeTeamRole(role)}
                                   style={{ background:"none", border:"none", color:C.muted, cursor:"pointer", fontSize:13, flexShrink:0 }}>✕</button>
                               </div>
@@ -1835,7 +1835,7 @@ Return ONLY JSON, no markdown: {"suggestions":["item1","item2","item3","item4","
                             <div style={{ display:"flex", flexWrap:"wrap", gap:5 }}>
                               {g.roles.filter(role=>!selected.includes(role)).map(role => (
                                 <button key={role} onClick={()=>addTeamRole(role)}
-                                  style={{ padding:"5px 11px", borderRadius:16, fontSize:10, fontWeight:600,
+                                  style={{ padding:"5px 11px", borderRadius:18, fontSize:10, fontWeight:600,
                                     border:`1px solid ${C.border}`, background:"none",
                                     color:C.muted, cursor:"pointer" }}>
                                   + {role}
@@ -1850,7 +1850,7 @@ Return ONLY JSON, no markdown: {"suggestions":["item1","item2","item3","item4","
                           onKeyDown={e=>{if(e.key==="Enter"&&customRoleInput.trim()){addTeamRole(customRoleInput.trim());setCustomRoleInput("");}}}
                           placeholder="Add a role not listed…" style={{ ...inp, fontSize:11 }}/>
                         <button onClick={()=>{if(customRoleInput.trim()){addTeamRole(customRoleInput.trim());setCustomRoleInput("");}}}
-                          style={{ padding:"8px 14px", background:C.accent, border:"none", borderRadius:5, color:"#fff", fontSize:11, fontWeight:700, cursor:"pointer" }}>Add</button>
+                          style={{ padding:"8px 14px", background:C.accent, border:"none", borderRadius:8, color:"#fff", fontSize:11, fontWeight:700, cursor:"pointer" }}>Add</button>
                       </div>
                       {selected.length > 0 && (
                         <div style={{ fontSize:10, color:C.muted, marginTop:8 }}>
@@ -1922,7 +1922,7 @@ Return ONLY JSON, no markdown: {"suggestions":["item1","item2","item3","item4","
                             inp_el.value="";
                             fetchChipSuggestions(currentCluster.id, field.key);
                           }
-                        }} style={{ padding:"8px 14px", background:C.accent, border:"none", borderRadius:5,
+                        }} style={{ padding:"8px 14px", background:C.accent, border:"none", borderRadius:8,
                           color:"#fff", fontSize:11, fontWeight:700, cursor:"pointer", flexShrink:0 }}>
                           Add
                         </button>
@@ -1937,7 +1937,7 @@ Return ONLY JSON, no markdown: {"suggestions":["item1","item2","item3","item4","
                     <div key={field.key} style={{ marginBottom:18 }}>
                       <div style={{ fontSize:11, fontWeight:700, color:C.dim, textTransform:"uppercase", letterSpacing:".4px", marginBottom:8 }}>{field.label}</div>
                       {!current && purposeSuggestion && (
-                        <div style={{ background:C.surface2, border:`1px solid ${C.border}`, borderRadius:6,
+                        <div style={{ background:C.surface2, border:`1px solid ${C.border}`, borderRadius:9,
                           padding:"8px 10px", marginBottom:8, fontSize:11, color:C.dim, lineHeight:1.5 }}>
                           <span style={{ color:C.accentL, fontWeight:700 }}>Suggestion: </span>{purposeSuggestion}
                         </div>
@@ -1993,9 +1993,9 @@ Return ONLY JSON, no markdown: {"suggestions":["item1","item2","item3","item4","
               <div style={{ display:"flex", gap:10, marginTop:10, flexShrink:0 }}>
                 <button onClick={goBackWizard}
                   style={{ padding:"10px 16px", background:"none", border:`1px solid ${C.border}`,
-                    borderRadius:6, color:C.muted, fontSize:12, cursor:"pointer" }}>← Back</button>
+                    borderRadius:9, color:C.muted, fontSize:12, cursor:"pointer" }}>← Back</button>
                 <button onClick={advanceWizard}
-                  style={{ flex:1, padding:"11px", background:C.accent, border:"none", borderRadius:7,
+                  style={{ flex:1, padding:"11px", background:C.accent, border:"none", borderRadius:10,
                     color:"#fff", fontSize:13, fontWeight:700, cursor:"pointer" }}>
                   Continue →
                 </button>
@@ -2026,11 +2026,11 @@ Return ONLY JSON, no markdown: {"suggestions":["item1","item2","item3","item4","
           <div style={{ display:"flex", alignItems:"center", gap:12 }}>
             <span style={{ color:C.dim }}>{approvedCount} of {activeSheets.length} sheets saved</span>
             <button onClick={()=>setShowReview(true)}
-              style={{ padding:"4px 10px", background:"none", border:`1px solid ${C.accentL}55`, borderRadius:5,
+              style={{ padding:"4px 10px", background:"none", border:`1px solid ${C.accentL}55`, borderRadius:8,
                 color:C.accentL, fontSize:10, fontWeight:600, cursor:"pointer" }}>📋 Review Data</button>
             {onLogout && (
               <button onClick={onLogout}
-                style={{ padding:"4px 10px", background:"none", border:`1px solid ${C.border}`, borderRadius:5,
+                style={{ padding:"4px 10px", background:"none", border:`1px solid ${C.border}`, borderRadius:8,
                   color:C.muted, fontSize:10, cursor:"pointer" }}>Log out</button>
             )}
           </div>
@@ -2040,7 +2040,7 @@ Return ONLY JSON, no markdown: {"suggestions":["item1","item2","item3","item4","
             const st = sheets[id]?.status||"empty";
             const col = st==="approved"?"#3ae0a2":st==="ai-draft"?"#3a9ce0":st==="in-progress"?"#e0a23a":C.border;
             return <div key={id} onClick={()=>navigateToSheet(id)} title={SHEET_LABELS[id]}
-              style={{ flex:1, height:5, borderRadius:3, background:col, opacity:activeSheet===id?1:0.5,
+              style={{ flex:1, height:5, borderRadius:5, background:col, opacity:activeSheet===id?1:0.5,
                 outline:activeSheet===id?`2px solid ${C.accentL}`:"none", outlineOffset:1, cursor:"pointer" }}/>;
           })}
         </div>
@@ -2076,22 +2076,22 @@ Return ONLY JSON, no markdown: {"suggestions":["item1","item2","item3","item4","
         </div>
         {sheets[activeSheet]?.locked ? (
           <button onClick={()=>onSheetUnlock(activeSheet)}
-            style={{ padding:"6px 12px", background:"none", border:`1px solid ${C.border}`, borderRadius:5, color:C.dim, fontSize:11, cursor:"pointer" }}>Unlock to Edit</button>
+            style={{ padding:"6px 12px", background:"none", border:`1px solid ${C.border}`, borderRadius:8, color:C.dim, fontSize:11, cursor:"pointer" }}>Unlock to Edit</button>
         ) : (
           <button onClick={()=>{onSheetApprove(activeSheet);setDirtySheet(false);}}
-            style={{ padding:"6px 14px", background:C.accent, border:"none", borderRadius:5, color:"#fff", fontSize:11, fontWeight:700, cursor:"pointer" }}>Save Changes</button>
+            style={{ padding:"6px 14px", background:C.accent, border:"none", borderRadius:8, color:"#fff", fontSize:11, fontWeight:700, cursor:"pointer" }}>Save Changes</button>
         )}
         {l3Unlocked && (
           state.project?.status === "active"
             ? (
               <button onClick={onLaunch}
-                style={{ padding:"6px 14px", background:"#3A9D6E", border:"none", borderRadius:5,
+                style={{ padding:"6px 14px", background:"#3A9D6E", border:"none", borderRadius:8,
                   color:"#fff", fontSize:11, fontWeight:700, cursor:"pointer" }}>
                 ▶ Open Active Project
               </button>
             ) : (
               <button onClick={() => setShowLaunchConfirm(true)}
-                style={{ padding:"6px 14px", background:"#3A9D6E", border:"none", borderRadius:5,
+                style={{ padding:"6px 14px", background:"#3A9D6E", border:"none", borderRadius:8,
                   color:"#fff", fontSize:11, fontWeight:700, cursor:"pointer" }}>
                 🚀 Launch Project →
               </button>
@@ -2113,7 +2113,7 @@ Return ONLY JSON, no markdown: {"suggestions":["item1","item2","item3","item4","
           style={{ position:"fixed", inset:0, background:"rgba(0,0,0,0.6)", zIndex:300,
             display:"flex", alignItems:"center", justifyContent:"center" }}>
           <div onClick={e => e.stopPropagation()}
-            style={{ background:"#112B1C", border:"1px solid #23553A", borderRadius:12,
+            style={{ background:"#112B1C", border:"1px solid #23553A", borderRadius:14,
               padding:28, maxWidth:400, width:"90%", boxShadow:"0 8px 40px #0009" }}>
             <div style={{ fontSize:15, fontWeight:700, color:"#E8F3EC", marginBottom:10 }}>
               🚀 Launch Project
@@ -2128,13 +2128,13 @@ Return ONLY JSON, no markdown: {"suggestions":["item1","item2","item3","item4","
               <button
                 onClick={() => { setShowLaunchConfirm(false); onLaunch(); }}
                 style={{ flex:1, padding:"10px", background:"#3A9D6E", border:"none",
-                  borderRadius:7, color:"#fff", fontSize:13, fontWeight:700, cursor:"pointer" }}>
+                  borderRadius:10, color:"#fff", fontSize:13, fontWeight:700, cursor:"pointer" }}>
                 Yes, Launch
               </button>
               <button
                 onClick={() => setShowLaunchConfirm(false)}
                 style={{ flex:1, padding:"10px", background:"none",
-                  border:"1px solid #23553A", borderRadius:7,
+                  border:"1px solid #23553A", borderRadius:10,
                   color:"#8FB3A0", fontSize:13, cursor:"pointer" }}>
                 Cancel
               </button>
@@ -2145,15 +2145,15 @@ Return ONLY JSON, no markdown: {"suggestions":["item1","item2","item3","item4","
       {savingPrompt && (
         <div onClick={discardAndNav} style={{ position:"fixed", inset:0, background:"rgba(0,0,0,0.55)", zIndex:200,
           display:"flex", alignItems:"center", justifyContent:"center" }}>
-          <div onClick={e=>e.stopPropagation()} style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:10,
+          <div onClick={e=>e.stopPropagation()} style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:12,
             padding:24, maxWidth:360, width:"90%", boxShadow:"0 8px 32px #0008" }}>
             <div style={{ fontSize:14, fontWeight:700, color:C.sage, marginBottom:6 }}>Save Changes?</div>
             <div style={{ fontSize:12, color:C.muted, marginBottom:18, lineHeight:1.6 }}>
               You have unsaved changes on <strong style={{ color:C.dim }}>{SHEET_LABELS[activeSheet]}</strong>.
             </div>
             <div style={{ display:"flex", flexDirection:"column", gap:8 }}>
-              <button onClick={confirmSave} style={{ padding:"9px 14px", background:C.accent, border:"none", borderRadius:6, color:"#fff", fontSize:12, fontWeight:700, cursor:"pointer" }}>💾 Save Changes</button>
-              <button onClick={discardAndNav} style={{ padding:"9px 14px", background:"none", border:`1px solid ${C.risk}22`, borderRadius:6, color:C.muted, fontSize:12, cursor:"pointer" }}>Discard & Continue</button>
+              <button onClick={confirmSave} style={{ padding:"9px 14px", background:C.accent, border:"none", borderRadius:9, color:"#fff", fontSize:12, fontWeight:700, cursor:"pointer" }}>💾 Save Changes</button>
+              <button onClick={discardAndNav} style={{ padding:"9px 14px", background:"none", border:`1px solid ${C.risk}22`, borderRadius:9, color:C.muted, fontSize:12, cursor:"pointer" }}>Discard & Continue</button>
             </div>
           </div>
         </div>

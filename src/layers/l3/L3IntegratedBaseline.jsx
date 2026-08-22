@@ -426,7 +426,7 @@ export default function L3IntegratedBaseline({ state, activities, milestones, me
     };
   }, [phases, items, costData, expLog]);
 
-  const inp     = { background:C.surface2, border:`1px solid ${C.border}`, borderRadius:4, color:C.sage, fontSize:11, padding:"3px 6px", outline:"none", fontFamily:"inherit", boxSizing:"border-box", width:"100%" };
+  const inp     = { background:C.surface2, border:`1px solid ${C.border}`, borderRadius:6, color:C.sage, fontSize:11, padding:"3px 6px", outline:"none", fontFamily:"inherit", boxSizing:"border-box", width:"100%" };
   const dateInp = { ...inp, fontSize:10, padding:"2px 4px", cursor: canEdit ? "pointer" : "default" };
   const TH      = { background:C.surface2, fontSize:9, fontWeight:700, color:C.muted, textTransform:"uppercase", letterSpacing:".4px", padding:"0 8px", whiteSpace:"nowrap" };
   const W_NAME  = 150;
@@ -528,7 +528,7 @@ export default function L3IntegratedBaseline({ state, activities, milestones, me
                             <button
                               onClick={() => handleComplete(item,!item._complete)}
                               title={item._complete?"Undo completion":"Mark complete"}
-                              style={{ width:26, height:26, borderRadius:5, border:`1px solid ${item._complete?C.activity:C.border}`, background:item._complete?C.activity+"22":"none", color:item._complete?C.activity:C.muted, cursor:"pointer", fontSize:13, display:"flex", alignItems:"center", justifyContent:"center", transition:"all .15s" }}>
+                              style={{ width:26, height:26, borderRadius:8, border:`1px solid ${item._complete?C.activity:C.border}`, background:item._complete?C.activity+"22":"none", color:item._complete?C.activity:C.muted, cursor:"pointer", fontSize:13, display:"flex", alignItems:"center", justifyContent:"center", transition:"all .15s" }}>
                               {item._complete?"✓":""}
                             </button>
                           ) : (
@@ -573,7 +573,7 @@ export default function L3IntegratedBaseline({ state, activities, milestones, me
           <div style={sectionLabel}>Cost Overview</div>
 
           {phaseSpend.length > 0 ? (
-            <div style={{ background:C.surface2, border:`1px solid ${C.border}`, borderRadius:8, padding:"10px 12px", marginBottom:12 }}>
+            <div style={{ background:C.surface2, border:`1px solid ${C.border}`, borderRadius:12, padding:"10px 12px", marginBottom:12 }}>
               <div style={{ fontSize:9, fontWeight:700, color:C.muted, marginBottom:8, textTransform:"uppercase", letterSpacing:".4px" }}>Spend by Phase</div>
               {phaseSpend.map(({ phase, planned, actual }, i) => (
                 <div key={i} style={{ marginBottom:8 }}>
@@ -581,7 +581,7 @@ export default function L3IntegratedBaseline({ state, activities, milestones, me
                   {[["Planned",planned,C.accentL],["Actual",actual,C.milestone]].map(([lbl,val,col]) => (
                     <div key={lbl} style={{ display:"flex", gap:6, alignItems:"center", marginBottom:2 }}>
                       <div style={{ width:44, fontSize:8, color:C.muted, textAlign:"right" }}>{lbl}</div>
-                      <div style={{ flex:1, height:8, background:C.border, borderRadius:2, overflow:"hidden" }}>
+                      <div style={{ flex:1, height:8, background:C.border, borderRadius:4, overflow:"hidden" }}>
                         <div style={{ width:`${(val/maxBar)*100}%`, height:"100%", background:col }} />
                       </div>
                       <span style={{ fontSize:9, color:col, minWidth:50, textAlign:"right" }}>£{val.toLocaleString()}</span>
@@ -594,7 +594,7 @@ export default function L3IntegratedBaseline({ state, activities, milestones, me
             <div style={{ fontSize:11, color:C.muted, fontStyle:"italic", marginBottom:12 }}>No planned costs entered yet.</div>
           )}
 
-          <div style={{ background:C.surface2, border:`1px solid ${C.border}`, borderRadius:8, padding:"10px 12px" }}>
+          <div style={{ background:C.surface2, border:`1px solid ${C.border}`, borderRadius:12, padding:"10px 12px" }}>
             <div style={{ fontSize:9, fontWeight:700, color:C.muted, marginBottom:10, textTransform:"uppercase", letterSpacing:".4px" }}>Cost Summary</div>
             {[["Total Planned",totalPlanned,C.accentL],["Total Actual",totalActual,C.milestone]].map(([lbl,val,col]) => (
               <div key={lbl} style={{ marginBottom:10 }}>
@@ -647,7 +647,7 @@ export default function L3IntegratedBaseline({ state, activities, milestones, me
                         {canEdit && (
                           <td style={{ padding:"4px 8px" }}>
                             <button onClick={() => delExp(i)} title="Delete entry"
-                              style={{ background:"none", border:"none", color:C.muted, cursor:"pointer", fontSize:12, lineHeight:1, padding:"2px 4px", borderRadius:4, transition:"color .15s" }}
+                              style={{ background:"none", border:"none", color:C.muted, cursor:"pointer", fontSize:12, lineHeight:1, padding:"2px 4px", borderRadius:6, transition:"color .15s" }}
                               onMouseEnter={e2 => e2.target.style.color=C.risk}
                               onMouseLeave={e2 => e2.target.style.color=C.muted}>
                               ✕
@@ -700,7 +700,7 @@ export default function L3IntegratedBaseline({ state, activities, milestones, me
               </div>
             ))}
             <button onClick={addExp}
-              style={{ padding:"6px 16px", background:C.accent, border:"none", borderRadius:5, color:"#fff", fontSize:11, fontWeight:700, cursor:"pointer", alignSelf:"end", whiteSpace:"nowrap" }}>
+              style={{ padding:"6px 16px", background:C.accent, border:"none", borderRadius:8, color:"#fff", fontSize:11, fontWeight:700, cursor:"pointer", alignSelf:"end", whiteSpace:"nowrap" }}>
               + Log
             </button>
           </div>

@@ -10,7 +10,7 @@ const C = {
 const SUB_PAGES = ["Project Brief","Project Team","Governance"];
 
 const Card = ({children, style={}}) => (
-  <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:8, padding:"14px 16px", ...style }}>{children}</div>
+  <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:12, padding:"14px 16px", boxShadow:"0 2px 10px rgba(0,0,0,0.18)", ...style }}>{children}</div>
 );
 const SectionTitle = ({children}) => (
   <div style={{ fontSize:10, fontWeight:700, color:C.muted, textTransform:"uppercase", letterSpacing:".6px", marginBottom:10 }}>{children}</div>
@@ -72,7 +72,7 @@ export default function L3Home({ charter, stakeholders, teamMembers, isPM, onGoT
       <div style={{ display:"flex", gap:4, marginBottom:16, borderBottom:`1px solid ${C.border}`, paddingBottom:8 }}>
         {SUB_PAGES.map(p => (
           <button key={p} onClick={()=>setSub(p)}
-            style={{ padding:"5px 14px", borderRadius:5, border:"none", fontSize:12, fontWeight:600,
+            style={{ padding:"5px 14px", borderRadius:8, border:"none", fontSize:12, fontWeight:600,
               background: sub===p ? C.accent : "none",
               color: sub===p ? "#fff" : C.muted, cursor:"pointer" }}>
             {p}
@@ -110,7 +110,7 @@ export default function L3Home({ charter, stakeholders, teamMembers, isPM, onGoT
                 <div style={{ marginTop:12, paddingTop:12, borderTop:`1px solid ${C.border}` }}>
                   <button onClick={onGoToL2}
                     style={{ fontSize:11, padding:"6px 12px", background:"none", border:`1px solid ${C.border}`,
-                      borderRadius:5, color:C.muted, cursor:"pointer" }}>
+                      borderRadius:8, color:C.muted, cursor:"pointer" }}>
                     ← Go to Personalisation Layer
                   </button>
                 </div>
@@ -180,7 +180,7 @@ export default function L3Home({ charter, stakeholders, teamMembers, isPM, onGoT
                   <Field label="Engagement Strategy" value={s.engagementStrategy}/>
                   <div style={{ display:"flex", gap:6, marginTop:6 }}>
                     {[["P",s.power],["I",s.interest],["In",s.influence],["E",s.ease]].map(([l,v])=>(
-                      <div key={l} style={{ flex:1, textAlign:"center", background:C.surface2, borderRadius:5, padding:"4px 0" }}>
+                      <div key={l} style={{ flex:1, textAlign:"center", background:C.surface2, borderRadius:8, padding:"4px 0" }}>
                         <div style={{ fontSize:9, color:C.muted, textTransform:"uppercase" }}>{l}</div>
                         <div style={{ fontSize:13, fontWeight:700, color:C.sage }}>{v||5}</div>
                       </div>
@@ -208,7 +208,7 @@ export default function L3Home({ charter, stakeholders, teamMembers, isPM, onGoT
                   </div>
                 </div>
                 <div style={{ fontFamily:"monospace", fontSize:12, color:C.accentL, background:"rgba(58,157,110,0.1)",
-                  padding:"4px 8px", borderRadius:5, display:"inline-block", marginBottom:6 }}>{m.loginCode}</div>
+                  padding:"4px 8px", borderRadius:8, display:"inline-block", marginBottom:6 }}>{m.loginCode}</div>
                 {m.deliveryRole  && <div style={{ fontSize:11, color:C.dim }}>Delivery: {m.deliveryRole}</div>}
                 {m.availability  && <div style={{ fontSize:11, color:C.muted }}>Availability: {m.availability}</div>}
                 {m.location      && <div style={{ fontSize:11, color:C.muted }}>Location: {m.location}</div>}
@@ -237,7 +237,7 @@ export default function L3Home({ charter, stakeholders, teamMembers, isPM, onGoT
             <SectionTitle>Change Control Process</SectionTitle>
             <div style={{ display:"flex", gap:8, overflowX:"auto" }}>
               {[["1","Detect","Edit scope / time / cost"],["2","Navigate away","Leave-page prompt appears"],["3","CCR Created","Routed to Reviewer"],["4","PM Reviews","Checks impacted elements"],["5","Sponsor","Signs off baseline"],["6","Goes Live","All team notified"]].map(([n,t,d])=>(
-                <div key={n} style={{ background:C.surface2, borderRadius:6, padding:"8px 10px", minWidth:100, flexShrink:0 }}>
+                <div key={n} style={{ background:C.surface2, borderRadius:9, padding:"8px 10px", minWidth:100, flexShrink:0 }}>
                   <div style={{ fontSize:9, color:C.accentL, fontWeight:700, marginBottom:2 }}>Step {n}</div>
                   <div style={{ fontSize:11, color:C.sage, fontWeight:600, marginBottom:2 }}>{t}</div>
                   <div style={{ fontSize:10, color:C.muted, lineHeight:1.4 }}>{d}</div>

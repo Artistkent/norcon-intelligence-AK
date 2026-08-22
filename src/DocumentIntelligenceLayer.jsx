@@ -66,11 +66,11 @@ function ElementCard({ el, onStateChange }){
     <div style={{
       background: isAccepted ? "rgba(58,224,162,0.04)" : C.surface,
       border: `1px solid ${isAccepted ? C.activity : isRejected ? C.risk : C.border}`,
-      borderRadius:8, padding:"12px 14px", marginBottom:8,
+      borderRadius:12, padding:"12px 14px", marginBottom:8,
       display:"flex", gap:10, alignItems:"flex-start",
       opacity: isRejected ? 0.3 : 1, transition:"all .2s"
     }}>
-      <div style={{ width:3, borderRadius:2, background:t.color||C.accent, alignSelf:"stretch", flexShrink:0 }}/>
+      <div style={{ width:3, borderRadius:4, background:t.color||C.accent, alignSelf:"stretch", flexShrink:0 }}/>
       <div style={{ flex:1, minWidth:0 }}>
         {/* Header row */}
         <div style={{ display:"flex", alignItems:"center", gap:6, marginBottom:5, flexWrap:"wrap" }}>
@@ -123,13 +123,13 @@ function ElementCard({ el, onStateChange }){
       <div style={{ display:"flex", flexDirection:"column", gap:5, flexShrink:0 }}>
         <button title="Accept"
           onClick={() => onStateChange(el._id, isAccepted ? "pending" : "accepted")}
-          style={{ width:28, height:28, borderRadius:5, cursor:"pointer", fontSize:13,
+          style={{ width:28, height:28, borderRadius:8, cursor:"pointer", fontSize:13,
             border:`1px solid ${isAccepted ? C.activity : C.border}`,
             background: isAccepted ? "rgba(58,224,162,0.15)" : "none",
             color: isAccepted ? C.activity : C.muted }}>✓</button>
         <button title="Reject"
           onClick={() => onStateChange(el._id, isRejected ? "pending" : "rejected")}
-          style={{ width:28, height:28, borderRadius:5, cursor:"pointer", fontSize:13,
+          style={{ width:28, height:28, borderRadius:8, cursor:"pointer", fontSize:13,
             border:`1px solid ${isRejected ? C.risk : C.border}`,
             background: isRejected ? "rgba(224,92,92,0.15)" : "none",
             color: isRejected ? C.risk : C.muted }}>✕</button>
@@ -143,7 +143,7 @@ function CharterPanel({ charter }){
   const F = ({ label, value, full }) => {
     const empty = !value || value === "null";
     return (
-      <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:6,
+      <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:9,
         padding:"10px 12px", gridColumn: full ? "1/-1" : undefined }}>
         <div style={{ fontSize:9, fontWeight:700, textTransform:"uppercase", letterSpacing:".5px",
           color:C.muted, marginBottom:4 }}>{label}</div>
@@ -183,7 +183,7 @@ function CharterPanel({ charter }){
           </div>
           {c.objectives.map((o,i) => (
             <div key={i} style={{ background:C.surface, border:`1px solid ${C.border}`,
-              borderRadius:7, padding:"11px 13px", marginBottom:8 }}>
+              borderRadius:10, padding:"11px 13px", marginBottom:8 }}>
               <div style={{ fontFamily:"monospace", fontSize:9, color:C.muted, marginBottom:3 }}>
                 OBJ-{String(i+1).padStart(3,"0")}
               </div>
@@ -653,7 +653,7 @@ DOCUMENT:
       {/* Header */}
       <div style={{ background:C.surface, borderBottom:`1px solid ${C.border}`, padding:"10px 20px",
         display:"flex", alignItems:"center", gap:10, flexShrink:0 }}>
-        <div style={{ width:28, height:28, background:C.accent, borderRadius:5,
+        <div style={{ width:28, height:28, background:C.accent, borderRadius:8,
           display:"flex", alignItems:"center", justifyContent:"center", fontSize:14 }}>🧠</div>
         <div>
           <div style={{ fontSize:14, fontWeight:700 }}>Document Intelligence Engine</div>
@@ -678,7 +678,7 @@ DOCUMENT:
               <div style={{ display:"flex", alignItems:"center", gap:5, fontSize:10, fontWeight:700,
                 color: done ? C.sageDim : active ? C.accentL : C.muted,
                 background: active ? "rgba(58,157,110,0.15)" : "transparent",
-                padding:"3px 8px", borderRadius:4, whiteSpace:"nowrap", transition:"all .3s",
+                padding:"3px 8px", borderRadius:6, whiteSpace:"nowrap", transition:"all .3s",
                 textTransform:"uppercase", letterSpacing:".5px" }}>
                 <div style={{ width:5, height:5, borderRadius:"50%", background:"currentColor" }}/>
                 {label}
@@ -701,7 +701,7 @@ DOCUMENT:
               {["ingest","analyse","classify","map"].map((s,i) => (
                 <div key={s} style={{ display:"flex", alignItems:"center" }}>
                   {i > 0 && <span style={{ color:C.border, fontSize:14 }}>›</span>}
-                  <div style={{ padding:"5px 12px", borderRadius:4, fontSize:10, fontWeight:700,
+                  <div style={{ padding:"5px 12px", borderRadius:6, fontSize:10, fontWeight:700,
                     textTransform:"uppercase", letterSpacing:".5px", transition:"all .4s",
                     border:`1px solid ${stage===s ? C.accentL : C.border}`,
                     color: stage===s ? C.accentL : C.muted,
@@ -738,7 +738,7 @@ DOCUMENT:
           {inputTab === "upload" ? (
             <div style={{ display:"flex", flex:1, flexDirection:"column", padding:14, overflowY:"auto", gap:10 }}>
               {file ? (
-                <div style={{ background:C.surface2, border:`1px solid ${C.border}`, borderRadius:6,
+                <div style={{ background:C.surface2, border:`1px solid ${C.border}`, borderRadius:9,
                   padding:10, display:"flex", alignItems:"center", gap:8 }}>
                   <span style={{ fontSize:18 }}>
                     {file.name.endsWith(".pdf") ? "📕" : (file.name.endsWith(".docx")||file.name.endsWith(".doc")) ? "📘" : "📄"}
@@ -752,7 +752,7 @@ DOCUMENT:
                     style={{ background:"none", border:"none", color:C.muted, cursor:"pointer", fontSize:14 }}>✕</button>
                 </div>
               ) : (
-                <div style={{ border:`2px dashed ${dragover ? C.accent : C.border}`, borderRadius:7,
+                <div style={{ border:`2px dashed ${dragover ? C.accent : C.border}`, borderRadius:10,
                   padding:"24px 12px", textAlign:"center", cursor:"pointer", display:"flex",
                   flexDirection:"column", alignItems:"center", gap:8,
                   background: dragover ? "rgba(58,157,110,0.07)" : "transparent" }}
@@ -768,7 +768,7 @@ DOCUMENT:
                   <div style={{ display:"flex", gap:4 }}>
                     {[".PDF",".DOCX",".TXT"].map(t => (
                       <span key={t} style={{ fontSize:9, fontWeight:700, padding:"2px 6px",
-                        borderRadius:3, border:`1px solid ${C.border}`, color:C.muted, fontFamily:"monospace" }}>{t}</span>
+                        borderRadius:5, border:`1px solid ${C.border}`, color:C.muted, fontFamily:"monospace" }}>{t}</span>
                     ))}
                   </div>
                 </div>
@@ -778,7 +778,7 @@ DOCUMENT:
                   Project Name (optional)
                 </label>
                 <input style={{ width:"100%", background:C.surface2, border:`1px solid ${C.border}`,
-                  borderRadius:5, color:C.sage, fontSize:11, padding:"7px 9px", outline:"none", boxSizing:"border-box" }}
+                  borderRadius:8, color:C.sage, fontSize:11, padding:"7px 9px", outline:"none", boxSizing:"border-box" }}
                   value={projName} onChange={e => setProjName(e.target.value)} placeholder="e.g. Waterfront Phase 2"/>
               </div>
               <div>
@@ -786,7 +786,7 @@ DOCUMENT:
                   Document Type
                 </label>
                 <select style={{ width:"100%", background:C.surface2, border:`1px solid ${C.border}`,
-                  borderRadius:5, color:C.sage, fontSize:11, padding:"7px 9px", outline:"none", boxSizing:"border-box" }}
+                  borderRadius:8, color:C.sage, fontSize:11, padding:"7px 9px", outline:"none", boxSizing:"border-box" }}
                   value={docType} onChange={e => setDocType(e.target.value)}>
                   {["auto","brief","contract","scope","specification","schedule","minutes","report"].map(v => (
                     <option key={v} value={v} style={{ background:C.surface2 }}>
@@ -799,7 +799,7 @@ DOCUMENT:
           ) : (
             <div style={{ display:"flex", flex:1, flexDirection:"column", padding:14, overflowY:"auto", gap:10 }}>
               <textarea
-                style={{ background:C.surface2, border:`1px solid ${C.border}`, borderRadius:6,
+                style={{ background:C.surface2, border:`1px solid ${C.border}`, borderRadius:9,
                   color:C.sage, fontSize:11, fontFamily:"monospace", lineHeight:1.6, padding:10,
                   outline:"none", resize:"none", minHeight:180, flex:1, boxSizing:"border-box" }}
                 value={pasteText} onChange={e => setPasteText(e.target.value)}
@@ -809,7 +809,7 @@ DOCUMENT:
                   Project Name (optional)
                 </label>
                 <input style={{ width:"100%", background:C.surface2, border:`1px solid ${C.border}`,
-                  borderRadius:5, color:C.sage, fontSize:11, padding:"7px 9px", outline:"none", boxSizing:"border-box" }}
+                  borderRadius:8, color:C.sage, fontSize:11, padding:"7px 9px", outline:"none", boxSizing:"border-box" }}
                   value={projName} onChange={e => setProjName(e.target.value)} placeholder="e.g. Waterfront Phase 2"/>
               </div>
             </div>
@@ -817,7 +817,7 @@ DOCUMENT:
 
           <button onClick={runAnalysis} disabled={!isReady || loading}
             style={{ margin:"12px 14px", padding:10, background: isReady ? C.accent : "#23553A",
-              color:"#fff", border:"none", borderRadius:6, fontSize:12, fontWeight:700,
+              color:"#fff", border:"none", borderRadius:9, fontSize:12, fontWeight:700,
               cursor: isReady ? "pointer" : "not-allowed", opacity: isReady ? 1 : 0.5,
               display:"flex", alignItems:"center", justifyContent:"center", gap:7, flexShrink:0 }}>
             ⚡ Extract Project Elements
@@ -844,7 +844,7 @@ DOCUMENT:
                   {tab==="all" ? "🗂️ All" : tab==="charter" ? "📋 Charter" : `${t?.icon||""} ${t?.label||tab}`}
                   <span style={{ background: active ? C.accent : C.border,
                     color: active ? "#fff" : C.dim, fontSize:9, padding:"1px 5px",
-                    borderRadius:10, fontWeight:700 }}>{count}</span>
+                    borderRadius:12, fontWeight:700 }}>{count}</span>
                 </button>
               );
             })}
@@ -869,7 +869,7 @@ DOCUMENT:
             )}
             <button onClick={exportRegister} disabled={elements.length === 0}
               style={{ padding:"5px 12px", background:"none", border:`1px solid ${C.accent}`,
-                borderRadius:4, color:C.accentL, fontSize:10, fontWeight:700,
+                borderRadius:6, color:C.accentL, fontSize:10, fontWeight:700,
                 cursor: elements.length > 0 ? "pointer" : "not-allowed",
                 opacity: elements.length > 0 ? 1 : 0.3,
                 textTransform:"uppercase", letterSpacing:".4px" }}>
@@ -878,7 +878,7 @@ DOCUMENT:
             {onSendToPersonalisation && elements.length > 0 && (
               <button onClick={() => onSendToPersonalisation(charter, elements.filter(e => e._state !== "rejected"))}
                 style={{ padding:"5px 14px", background:C.accent, border:"none",
-                  borderRadius:4, color:"#fff", fontSize:10, fontWeight:700, cursor:"pointer",
+                  borderRadius:6, color:"#fff", fontSize:10, fontWeight:700, cursor:"pointer",
                   textTransform:"uppercase", letterSpacing:".4px" }}>
                 Send to Personalisation Layer →
               </button>
@@ -921,7 +921,7 @@ DOCUMENT:
 
       {toast && (
         <div style={{ position:"fixed", bottom:16, right:16, background:"#2a1515",
-          border:`1px solid ${C.risk}`, borderRadius:6, padding:"10px 14px",
+          border:`1px solid ${C.risk}`, borderRadius:9, padding:"10px 14px",
           fontSize:11, color:"#ff9e9e", maxWidth:340, zIndex:100, lineHeight:1.5 }}>
           {toast}
         </div>

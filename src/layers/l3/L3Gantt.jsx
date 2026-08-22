@@ -120,7 +120,7 @@ export default function L3Gantt({ activities, milestones, member, onStateChange 
       )}
 
       {allItems.length>0 && (
-        <div style={{border:`1px solid ${C.border}`,borderRadius:8,overflow:"hidden"}}>
+        <div style={{border:`1px solid ${C.border}`,borderRadius:12,overflow:"hidden"}}>
           <div style={{overflowX:"auto"}}>
             <div style={{minWidth:180+totalDays*DAY_W}}>
 
@@ -160,7 +160,7 @@ export default function L3Gantt({ activities, milestones, member, onStateChange 
                     {/* Phase header */}
                     <div style={{display:"flex",background:"rgba(0,0,0,0.15)",borderBottom:`1px solid ${C.border}`}}>
                       <div style={{width:180,flexShrink:0,borderRight:`1px solid ${C.border}`,padding:"4px 10px",display:"flex",alignItems:"center",gap:6}}>
-                        <div style={{width:3,height:12,background:col,borderRadius:2}}/>
+                        <div style={{width:3,height:12,background:col,borderRadius:4}}/>
                         <span style={{fontSize:10,fontWeight:700,color:col,textTransform:"uppercase",letterSpacing:".4px"}}>{phase}</span>
                       </div>
                       <div style={{flex:1,position:"relative",height:24}}>
@@ -227,7 +227,7 @@ export default function L3Gantt({ activities, milestones, member, onStateChange 
                                     boxShadow:isMil?"none":`0 1px 3px rgba(0,0,0,0.3)`,
                                   }}>
                                   {!isMil&&bar.width>50&&(item.name||"").slice(0,16)}
-                                  {isMil&&<div style={{width:8,height:8,background:col,borderRadius:1,transform:"rotate(45deg)",margin:"0 auto"}}/>}
+                                  {isMil&&<div style={{width:8,height:8,background:col,borderRadius:3,transform:"rotate(45deg)",margin:"0 auto"}}/>}
                                 </div>
                               )}
                               {!bar&&(
@@ -246,19 +246,19 @@ export default function L3Gantt({ activities, milestones, member, onStateChange 
                               <div>
                                 <div style={{fontSize:9,color:C.muted,marginBottom:2}}>Start Date</div>
                                 <input type="date" value={editStart} onChange={e=>setEditStart(e.target.value)}
-                                  style={{background:C.surface2,border:`1px solid ${C.border}`,borderRadius:4,color:C.sage,fontSize:11,padding:"4px 8px",outline:"none"}}/>
+                                  style={{background:C.surface2,border:`1px solid ${C.border}`,borderRadius:6,color:C.sage,fontSize:11,padding:"4px 8px",outline:"none"}}/>
                               </div>
                               <div>
                                 <div style={{fontSize:9,color:C.muted,marginBottom:2}}>End / Target Date</div>
                                 <input type="date" value={editEnd} onChange={e=>setEditEnd(e.target.value)}
-                                  style={{background:C.surface2,border:`1px solid ${C.border}`,borderRadius:4,color:C.sage,fontSize:11,padding:"4px 8px",outline:"none"}}/>
+                                  style={{background:C.surface2,border:`1px solid ${C.border}`,borderRadius:6,color:C.sage,fontSize:11,padding:"4px 8px",outline:"none"}}/>
                               </div>
                               <button onClick={()=>saveEdit(item._id,item.itemType)}
-                                style={{padding:"5px 14px",background:C.accent,border:"none",borderRadius:4,color:"#fff",fontSize:11,fontWeight:700,cursor:"pointer",marginTop:10}}>
+                                style={{padding:"5px 14px",background:C.accent,border:"none",borderRadius:6,color:"#fff",fontSize:11,fontWeight:700,cursor:"pointer",marginTop:10}}>
                                 Save
                               </button>
                               <button onClick={()=>setEditing(null)}
-                                style={{padding:"5px 10px",background:"none",border:`1px solid ${C.border}`,borderRadius:4,color:C.muted,fontSize:11,cursor:"pointer",marginTop:10}}>
+                                style={{padding:"5px 10px",background:"none",border:`1px solid ${C.border}`,borderRadius:6,color:C.muted,fontSize:11,cursor:"pointer",marginTop:10}}>
                                 Cancel
                               </button>
                             </div>

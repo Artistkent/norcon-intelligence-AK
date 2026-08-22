@@ -6,7 +6,7 @@ const C = {
   sage:"#E8F3EC", dim:"#8FB3A0", muted:"#5a7a66",
   risk:"#e05c5c", milestone:"#e0a23a", activity:"#3ae0a2", opp:"#9c6ee0",
 };
-const inp = { background:C.surface2, border:`1px solid ${C.border}`, borderRadius:4, color:C.sage, fontSize:11, padding:"5px 8px", outline:"none", fontFamily:"inherit", width:"100%", boxSizing:"border-box" };
+const inp = { background:C.surface2, border:`1px solid ${C.border}`, borderRadius:6, color:C.sage, fontSize:11, padding:"5px 8px", outline:"none", fontFamily:"inherit", width:"100%", boxSizing:"border-box" };
 
 // RAG is inverted for Opportunities: high score = good (green), low = warning
 function ragColor(type, l, i) {
@@ -20,7 +20,7 @@ function toISO(d) { try { return d.toISOString().slice(0,10); } catch { return "
 function isOverdue(dateStr) { return dateStr && new Date(dateStr) < new Date(); }
 
 function Badge({ label, color, small }) {
-  return <span style={{ fontSize:small?8:9, fontWeight:700, padding:small?"1px 5px":"2px 7px", borderRadius:12, background:color+"22", color, border:`1px solid ${color}44`, whiteSpace:"nowrap" }}>{label}</span>;
+  return <span style={{ fontSize:small?8:9, fontWeight:700, padding:small?"1px 5px":"2px 7px", borderRadius:14, background:color+"22", color, border:`1px solid ${color}44`, whiteSpace:"nowrap" }}>{label}</span>;
 }
 function Lbl({ c }) {
   return <div style={{ fontSize:9, fontWeight:700, color:C.muted, textTransform:"uppercase", letterSpacing:".4px", marginBottom:3 }}>{c}</div>;
@@ -68,17 +68,17 @@ function ConfirmModal({ title, body, confirmLabel, confirmColor, onConfirm, onCl
   return (
     <div style={{ position:"fixed", inset:0, background:"rgba(0,0,0,0.7)", zIndex:1000,
       display:"flex", alignItems:"center", justifyContent:"center", padding:20 }}>
-      <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:10,
-        width:"100%", maxWidth:480, padding:"20px 24px" }}>
+      <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:12,
+        width:"100%", maxWidth:480, padding:"20px 24px", boxShadow:"0 24px 48px -12px rgba(0,0,0,0.6)" }}>
         <div style={{ fontSize:13, fontWeight:700, color:C.sage, marginBottom:4 }}>{title}</div>
         {body && <div style={{ fontSize:11, color:C.muted, marginBottom:14, lineHeight:1.6 }}>{body}</div>}
         {children}
         <div style={{ display:"flex", gap:8, marginTop:14 }}>
           <button onClick={onClose} style={{ flex:1, padding:"8px", background:"none",
-            border:`1px solid ${C.border}`, borderRadius:5, color:C.muted, fontSize:11, cursor:"pointer" }}>Cancel</button>
+            border:`1px solid ${C.border}`, borderRadius:8, color:C.muted, fontSize:11, cursor:"pointer" }}>Cancel</button>
           <button onClick={onConfirm}
-            style={{ flex:2, padding:"8px", background:confirmColor||C.accent, border:"none",
-              borderRadius:5, color:"#fff", fontSize:12, fontWeight:700, cursor:"pointer" }}>
+            style={{ flex:2, padding:"8px", background:confirmColor?confirmColor:"linear-gradient(135deg, #3A9D6E, #2E7D52)", border:"none",
+              borderRadius:8, color:"#fff", fontSize:12, fontWeight:700, cursor:"pointer", boxShadow:confirmColor?"none":"0 4px 12px rgba(58,157,110,0.3)" }}>
             {confirmLabel||"Confirm"}
           </button>
         </div>
@@ -107,7 +107,7 @@ function ProposeModal({ type, targetId, targetType, member, onSubmit, onClose })
   return (
     <div style={{ position:"fixed", inset:0, background:"rgba(0,0,0,0.7)", zIndex:1000,
       display:"flex", alignItems:"center", justifyContent:"center", padding:20 }}>
-      <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:10,
+      <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:12,
         width:"100%", maxWidth:480, padding:"20px 24px" }}>
         <div style={{ fontSize:13, fontWeight:700, color:C.sage, marginBottom:4 }}>
           Propose {type==="review"?"Score Review":type==="status"?"Status Change":"Action Item"}
@@ -148,9 +148,9 @@ function ProposeModal({ type, targetId, targetType, member, onSubmit, onClose })
           </div>
         )}
         <div style={{ display:"flex", gap:8 }}>
-          <button onClick={onClose} style={{ flex:1, padding:"8px", background:"none", border:`1px solid ${C.border}`, borderRadius:5, color:C.muted, fontSize:11, cursor:"pointer" }}>Cancel</button>
+          <button onClick={onClose} style={{ flex:1, padding:"8px", background:"none", border:`1px solid ${C.border}`, borderRadius:8, color:C.muted, fontSize:11, cursor:"pointer" }}>Cancel</button>
           <button onClick={handleSubmit}
-            style={{ flex:2, padding:"8px", background:C.accent, border:"none", borderRadius:5, color:"#fff", fontSize:12, fontWeight:700, cursor:"pointer" }}>
+            style={{ flex:2, padding:"8px", background:C.accent, border:"none", borderRadius:8, color:"#fff", fontSize:12, fontWeight:700, cursor:"pointer" }}>
             Submit Proposal →
           </button>
         </div>
@@ -170,7 +170,7 @@ function CCRPrefillModal({ source, item, onConfirm, onClose }) {
   );
   return (
     <div style={{ position:"fixed", inset:0, background:"rgba(0,0,0,0.7)", zIndex:1000, display:"flex", alignItems:"center", justifyContent:"center", padding:20 }}>
-      <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:10, width:"100%", maxWidth:520, padding:"20px 24px" }}>
+      <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:12, width:"100%", maxWidth:520, padding:"20px 24px" }}>
         <div style={{ fontSize:13, fontWeight:700, color:C.sage, marginBottom:4 }}>Raise Change Request</div>
         <div style={{ fontSize:11, color:C.muted, marginBottom:16 }}>
           Linked to {source==="risk"?"Risk":"Issue"} <span style={{ fontFamily:"monospace", color:C.accentL }}>{item._id}</span>
@@ -179,9 +179,9 @@ function CCRPrefillModal({ source, item, onConfirm, onClose }) {
         <div style={{ marginBottom:10 }}><Lbl c="Description"/><input style={inp} value={desc} onChange={e=>setDesc(e.target.value)}/></div>
         <div style={{ marginBottom:16 }}><Lbl c="Justification"/><input style={inp} value={justif} onChange={e=>setJustif(e.target.value)}/></div>
         <div style={{ display:"flex", gap:8 }}>
-          <button onClick={onClose} style={{ flex:1, padding:"8px", background:"none", border:`1px solid ${C.border}`, borderRadius:5, color:C.muted, fontSize:11, cursor:"pointer" }}>Cancel</button>
+          <button onClick={onClose} style={{ flex:1, padding:"8px", background:"none", border:`1px solid ${C.border}`, borderRadius:8, color:C.muted, fontSize:11, cursor:"pointer" }}>Cancel</button>
           <button onClick={()=>onConfirm({desc,justif})}
-            style={{ flex:2, padding:"8px", background:C.accent, border:"none", borderRadius:5, color:"#fff", fontSize:12, fontWeight:700, cursor:"pointer" }}>
+            style={{ flex:2, padding:"8px", background:C.accent, border:"none", borderRadius:8, color:"#fff", fontSize:12, fontWeight:700, cursor:"pointer" }}>
             Continue — select impact & priority →
           </button>
         </div>
@@ -242,14 +242,14 @@ function RiskCard({ risk, idx, canEdit, canPropose, onUpdate, onRaiseCCR, onClos
 
   return (
     <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderLeft:`3px solid ${borderColor}`,
-      borderRadius:8, marginBottom:10, opacity:isClosed?0.65:1 }}>
+      borderRadius:12, marginBottom:10, opacity:isClosed?0.65:1 }}>
 
       {/* Collapsed header */}
       <div style={{ display:"flex", alignItems:"center", gap:8, padding:"10px 14px", cursor:"pointer" }}
         onClick={()=>setOpen(o=>!o)}>
         <span style={{ fontFamily:"monospace", fontSize:11, color:C.muted, fontWeight:700 }}>{risk._id}</span>
         {/* Type badge */}
-        <span style={{ fontSize:8, fontWeight:700, padding:"1px 5px", borderRadius:10,
+        <span style={{ fontSize:8, fontWeight:700, padding:"1px 5px", borderRadius:12,
           background:(riskType==="Opportunity"?C.opp:C.risk)+"22",
           color:riskType==="Opportunity"?C.opp:C.risk,
           border:`1px solid ${riskType==="Opportunity"?C.opp:C.risk}44` }}>
@@ -310,7 +310,7 @@ function RiskCard({ risk, idx, canEdit, canPropose, onUpdate, onRaiseCCR, onClos
               <div key={ai} style={{ display:"flex", alignItems:"center", gap:8, padding:"5px 0",
                 borderBottom:`1px solid ${C.border}22`, opacity:a.done?0.55:1 }}>
                 <button onClick={()=>toggleAction(ai)}
-                  style={{ width:18, height:18, borderRadius:3, border:`1px solid ${a.done?C.activity:C.border}`,
+                  style={{ width:18, height:18, borderRadius:5, border:`1px solid ${a.done?C.activity:C.border}`,
                     background:a.done?C.activity+"22":"none", color:C.activity,
                     cursor:"pointer", fontSize:10, display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>
                   {a.done?"✓":""}
@@ -328,11 +328,11 @@ function RiskCard({ risk, idx, canEdit, canPropose, onUpdate, onRaiseCCR, onClos
                   <input style={inp} value={newAction.text}    onChange={e=>setNewAction(p=>({...p,text:e.target.value}))}    placeholder="Action description"/>
                   <OwnerSelect value={newAction.owner} onChange={v=>setNewAction(p=>({...p,owner:v}))} teamNames={teamNames} placeholder="Owner"/>
                   <input style={inp} type="date" value={newAction.dueDate} onChange={e=>setNewAction(p=>({...p,dueDate:e.target.value}))}/>
-                  <button onClick={addAction} style={{ padding:"4px 10px", background:C.accent, border:"none", borderRadius:4, color:"#fff", fontSize:11, cursor:"pointer", whiteSpace:"nowrap" }}>+ Add</button>
+                  <button onClick={addAction} style={{ padding:"4px 10px", background:C.accent, border:"none", borderRadius:6, color:"#fff", fontSize:11, cursor:"pointer", whiteSpace:"nowrap" }}>+ Add</button>
                 </div>
               ) : (
                 <button onClick={()=>onPropose?.("action", risk)}
-                  style={{ marginTop:8, padding:"4px 12px", background:"none", border:`1px dashed ${C.border}`, borderRadius:4, color:C.dim, fontSize:11, cursor:"pointer" }}>
+                  style={{ marginTop:8, padding:"4px 12px", background:"none", border:`1px dashed ${C.border}`, borderRadius:6, color:C.dim, fontSize:11, cursor:"pointer" }}>
                   + Propose action (requires PM approval)
                 </button>
               )
@@ -347,19 +347,19 @@ function RiskCard({ risk, idx, canEdit, canPropose, onUpdate, onRaiseCCR, onClos
               </div>
               {canEdit && !isClosed && !isMaterialised && (
                 <button onClick={()=>setShowReview(r=>!r)}
-                  style={{ marginLeft:"auto", padding:"2px 10px", background:"none", border:`1px solid ${C.border}`, borderRadius:4, color:C.dim, fontSize:10, cursor:"pointer" }}>
+                  style={{ marginLeft:"auto", padding:"2px 10px", background:"none", border:`1px solid ${C.border}`, borderRadius:6, color:C.dim, fontSize:10, cursor:"pointer" }}>
                   {showReview?"Cancel":"+ Log Review"}
                 </button>
               )}
               {canPropose && !canEdit && !isClosed && !isMaterialised && (
                 <button onClick={()=>onPropose?.("review", risk)}
-                  style={{ marginLeft:"auto", padding:"2px 10px", background:"none", border:`1px dashed ${C.border}`, borderRadius:4, color:C.dim, fontSize:10, cursor:"pointer" }}>
+                  style={{ marginLeft:"auto", padding:"2px 10px", background:"none", border:`1px dashed ${C.border}`, borderRadius:6, color:C.dim, fontSize:10, cursor:"pointer" }}>
                   + Propose review
                 </button>
               )}
             </div>
             {showReview && (
-              <div style={{ background:C.surface2, borderRadius:6, padding:"10px 12px", marginBottom:10, border:`1px solid ${C.border}` }}>
+              <div style={{ background:C.surface2, borderRadius:9, padding:"10px 12px", marginBottom:10, border:`1px solid ${C.border}` }}>
                 <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:8, marginBottom:8 }}>
                   <div><Lbl c="Revised Likelihood"/>
                     <select style={inp} value={reviewL} onChange={e=>setReviewL(e.target.value)}>
@@ -380,7 +380,7 @@ function RiskCard({ risk, idx, canEdit, canPropose, onUpdate, onRaiseCCR, onClos
                     New score: {(parseInt(reviewL)||1)*(parseInt(reviewI)||1)}{" "}
                     <Badge label={String((parseInt(reviewL)||1)*(parseInt(reviewI)||1))} color={ragColor(riskType,reviewL,reviewI)} small/>
                   </span>
-                  <button onClick={submitReview} style={{ marginLeft:"auto", padding:"5px 14px", background:C.accent, border:"none", borderRadius:4, color:"#fff", fontSize:11, cursor:"pointer" }}>Save Review</button>
+                  <button onClick={submitReview} style={{ marginLeft:"auto", padding:"5px 14px", background:C.accent, border:"none", borderRadius:6, color:"#fff", fontSize:11, cursor:"pointer" }}>Save Review</button>
                 </div>
               </div>
             )}
@@ -402,39 +402,39 @@ function RiskCard({ risk, idx, canEdit, canPropose, onUpdate, onRaiseCCR, onClos
               {canEdit && !isClosed && !isMaterialised && (
                 <>
                   <button onClick={closeRisk}
-                    style={{ padding:"5px 12px", background:"none", border:`1px solid ${C.border}`, borderRadius:5, color:C.muted, fontSize:11, cursor:"pointer" }}>
+                    style={{ padding:"5px 12px", background:"none", border:`1px solid ${C.border}`, borderRadius:8, color:C.muted, fontSize:11, cursor:"pointer" }}>
                     ✓ Close Risk
                   </button>
                   {/* Materialise → Create Issue */}
                   {!confirmMat ? (
                     <button onClick={()=>setConfirmMat(true)}
-                      style={{ padding:"5px 12px", background:"none", border:`1px solid ${C.opp}`, borderRadius:5, color:C.opp, fontSize:11, cursor:"pointer" }}>
+                      style={{ padding:"5px 12px", background:"none", border:`1px solid ${C.opp}`, borderRadius:8, color:C.opp, fontSize:11, cursor:"pointer" }}>
                       ⚡ Materialise → Create Issue
                     </button>
                   ) : (
                     <div style={{ display:"flex", gap:6, alignItems:"center" }}>
                       <span style={{ fontSize:11, color:C.muted }}>Create a linked issue from this risk?</span>
                       <button onClick={()=>{ setConfirmMat(false); onMaterialise?.(idx, risk); }}
-                        style={{ padding:"4px 10px", background:C.opp, border:"none", borderRadius:4, color:"#fff", fontSize:11, fontWeight:700, cursor:"pointer" }}>Yes</button>
+                        style={{ padding:"4px 10px", background:C.opp, border:"none", borderRadius:6, color:"#fff", fontSize:11, fontWeight:700, cursor:"pointer" }}>Yes</button>
                       <button onClick={()=>setConfirmMat(false)}
-                        style={{ padding:"4px 8px", background:"none", border:`1px solid ${C.border}`, borderRadius:4, color:C.muted, fontSize:11, cursor:"pointer" }}>Cancel</button>
+                        style={{ padding:"4px 8px", background:"none", border:`1px solid ${C.border}`, borderRadius:6, color:C.muted, fontSize:11, cursor:"pointer" }}>Cancel</button>
                     </div>
                   )}
                   <button onClick={()=>onRaiseCCR("risk",risk)}
-                    style={{ padding:"5px 12px", background:"none", border:`1px solid ${C.milestone}`, borderRadius:5, color:C.milestone, fontSize:11, cursor:"pointer" }}>
+                    style={{ padding:"5px 12px", background:"none", border:`1px solid ${C.milestone}`, borderRadius:8, color:C.milestone, fontSize:11, cursor:"pointer" }}>
                     ↗ Raise CCR
                   </button>
                 </>
               )}
               {canEdit && isClosed && (
                 <button onClick={reopenRisk}
-                  style={{ padding:"5px 12px", background:"none", border:`1px solid ${C.border}`, borderRadius:5, color:C.muted, fontSize:11, cursor:"pointer" }}>
+                  style={{ padding:"5px 12px", background:"none", border:`1px solid ${C.border}`, borderRadius:8, color:C.muted, fontSize:11, cursor:"pointer" }}>
                   ↩ Reopen Risk
                 </button>
               )}
               {canPropose && !canEdit && !isClosed && !isMaterialised && (
                 <button onClick={()=>onPropose?.("status", risk)}
-                  style={{ padding:"5px 12px", background:"none", border:`1px dashed ${C.border}`, borderRadius:5, color:C.dim, fontSize:11, cursor:"pointer" }}>
+                  style={{ padding:"5px 12px", background:"none", border:`1px dashed ${C.border}`, borderRadius:8, color:C.dim, fontSize:11, cursor:"pointer" }}>
                   Propose Status Change
                 </button>
               )}
@@ -443,18 +443,18 @@ function RiskCard({ risk, idx, canEdit, canPropose, onUpdate, onRaiseCCR, onClos
                 <div style={{ marginLeft:"auto" }}>
                   {!confirmDelete ? (
                     <button onClick={()=>setConfirmDelete(true)}
-                      style={{ padding:"5px 10px", background:"none", border:`1px solid ${C.risk}44`, borderRadius:5, color:C.risk, fontSize:11, cursor:"pointer", opacity:0.7 }}>
+                      style={{ padding:"5px 10px", background:"none", border:`1px solid ${C.risk}44`, borderRadius:8, color:C.risk, fontSize:11, cursor:"pointer", opacity:0.7 }}>
                       🗑 Delete
                     </button>
                   ) : (
                     <div style={{ display:"flex", gap:6, alignItems:"center" }}>
                       <span style={{ fontSize:11, color:C.muted }}>Remove this risk?</span>
                       <button onClick={()=>{ setConfirmDelete(false); /* caller handles */ }}
-                        style={{ padding:"4px 10px", background:C.risk, border:"none", borderRadius:4, color:"#fff", fontSize:11, fontWeight:700, cursor:"pointer" }}>
+                        style={{ padding:"4px 10px", background:C.risk, border:"none", borderRadius:6, color:"#fff", fontSize:11, fontWeight:700, cursor:"pointer" }}>
                         Yes, delete
                       </button>
                       <button onClick={()=>setConfirmDelete(false)}
-                        style={{ padding:"4px 8px", background:"none", border:`1px solid ${C.border}`, borderRadius:4, color:C.muted, fontSize:11, cursor:"pointer" }}>Cancel</button>
+                        style={{ padding:"4px 8px", background:"none", border:`1px solid ${C.border}`, borderRadius:6, color:C.muted, fontSize:11, cursor:"pointer" }}>Cancel</button>
                     </div>
                   )}
                 </div>
@@ -494,7 +494,7 @@ function IssueCard({ iss, idx, canEdit, canPropose, onUpdate, onRaiseCCR, onDele
   };
 
   return (
-    <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderLeft:`3px solid ${sc}`, borderRadius:8, marginBottom:10 }}>
+    <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderLeft:`3px solid ${sc}`, borderRadius:12, marginBottom:10 }}>
       {/* Collapsed header */}
       <div style={{ display:"flex", alignItems:"center", gap:8, padding:"10px 14px", cursor:"pointer" }} onClick={()=>setOpen(o=>!o)}>
         <span style={{ fontFamily:"monospace", fontSize:11, color:C.muted, fontWeight:700 }}>{iss._id}</span>
@@ -520,17 +520,17 @@ function IssueCard({ iss, idx, canEdit, canPropose, onUpdate, onRaiseCCR, onDele
         <div style={{ borderTop:`1px solid ${C.border}`, padding:"12px 14px" }}>
           {iss.description && <div style={{ fontSize:12, color:C.dim, marginBottom:8, lineHeight:1.5 }}>{iss.description}</div>}
             {iss.linkedRiskId && (
-            <div style={{ background:C.surface2, border:`1px solid ${C.opp}44`, borderRadius:6, padding:"6px 10px", marginBottom:10, fontSize:10, color:C.opp }}>
+            <div style={{ background:C.surface2, border:`1px solid ${C.opp}44`, borderRadius:9, padding:"6px 10px", marginBottom:10, fontSize:10, color:C.opp }}>
               ⚡ This issue was created from risk <span style={{ fontFamily:"monospace" }}>{iss.linkedRiskId}</span>
             </div>
           )}
           {isResolved && (
-            <div style={{ background:"rgba(58,224,162,0.06)", border:`1px solid ${C.activity}44`, borderRadius:6, padding:"8px 12px", marginBottom:10, fontSize:11, color:C.activity }}>
+            <div style={{ background:"rgba(58,224,162,0.06)", border:`1px solid ${C.activity}44`, borderRadius:9, padding:"8px 12px", marginBottom:10, fontSize:11, color:C.activity }}>
               ✓ Resolved — this issue is read-only. {canEdit && <span style={{ color:C.dim }}>Change status to reopen.</span>}
             </div>
           )}
           {(iss.secondaryRisks||[]).length>0 && (
-            <div style={{ background:C.surface2, border:`1px solid ${C.milestone}44`, borderRadius:6, padding:"6px 10px", marginBottom:10, fontSize:10, color:C.milestone }}>
+            <div style={{ background:C.surface2, border:`1px solid ${C.milestone}44`, borderRadius:9, padding:"6px 10px", marginBottom:10, fontSize:10, color:C.milestone }}>
               This issue generated secondary risks: {iss.secondaryRisks.join(", ")}
             </div>
           )}
@@ -593,11 +593,11 @@ function IssueCard({ iss, idx, canEdit, canPropose, onUpdate, onRaiseCCR, onDele
                   <input style={inp} value={newAction.text}    onChange={e=>setNewAction(p=>({...p,text:e.target.value}))}    placeholder="Action taken or assigned"/>
                   <OwnerSelect value={newAction.owner} onChange={v=>setNewAction(p=>({...p,owner:v}))} teamNames={teamNames} placeholder="Owner"/>
                   <input style={inp} type="date" value={newAction.dueDate} onChange={e=>setNewAction(p=>({...p,dueDate:e.target.value}))}/>
-                  <button onClick={addAction} style={{ padding:"4px 10px", background:C.accent, border:"none", borderRadius:4, color:"#fff", fontSize:11, cursor:"pointer", whiteSpace:"nowrap" }}>+ Log</button>
+                  <button onClick={addAction} style={{ padding:"4px 10px", background:C.accent, border:"none", borderRadius:6, color:"#fff", fontSize:11, cursor:"pointer", whiteSpace:"nowrap" }}>+ Log</button>
                 </div>
               ) : (
                 <button onClick={()=>onPropose?.("action", iss, "issue")}
-                  style={{ marginTop:8, padding:"4px 12px", background:"none", border:`1px dashed ${C.border}`, borderRadius:4, color:C.dim, fontSize:11, cursor:"pointer" }}>
+                  style={{ marginTop:8, padding:"4px 12px", background:"none", border:`1px dashed ${C.border}`, borderRadius:6, color:C.dim, fontSize:11, cursor:"pointer" }}>
                   + Propose action (requires PM approval)
                 </button>
               )
@@ -610,29 +610,29 @@ function IssueCard({ iss, idx, canEdit, canPropose, onUpdate, onRaiseCCR, onDele
               {editAllowed && iss.status!=="Resolved" && (
                 <>
                   <button onClick={()=>onRaiseCCR("issue",iss)}
-                    style={{ padding:"5px 12px", background:"none", border:`1px solid ${C.milestone}`, borderRadius:5, color:C.milestone, fontSize:11, cursor:"pointer" }}>
+                    style={{ padding:"5px 12px", background:"none", border:`1px solid ${C.milestone}`, borderRadius:8, color:C.milestone, fontSize:11, cursor:"pointer" }}>
                     ↗ Raise CCR
                   </button>
                   {/* Create secondary risk */}
                   {!confirmSec ? (
                     <button onClick={()=>setConfirmSec(true)}
-                      style={{ padding:"5px 12px", background:"none", border:`1px solid ${C.opp}`, borderRadius:5, color:C.opp, fontSize:11, cursor:"pointer" }}>
+                      style={{ padding:"5px 12px", background:"none", border:`1px solid ${C.opp}`, borderRadius:8, color:C.opp, fontSize:11, cursor:"pointer" }}>
                       + Secondary Risk
                     </button>
                   ) : (
                     <div style={{ display:"flex", gap:6, alignItems:"center" }}>
                       <span style={{ fontSize:11, color:C.muted }}>Create a secondary risk from this issue?</span>
                       <button onClick={()=>{ setConfirmSec(false); onCreateSecondaryRisk?.(idx, iss); }}
-                        style={{ padding:"4px 10px", background:C.opp, border:"none", borderRadius:4, color:"#fff", fontSize:11, fontWeight:700, cursor:"pointer" }}>Yes</button>
+                        style={{ padding:"4px 10px", background:C.opp, border:"none", borderRadius:6, color:"#fff", fontSize:11, fontWeight:700, cursor:"pointer" }}>Yes</button>
                       <button onClick={()=>setConfirmSec(false)}
-                        style={{ padding:"4px 8px", background:"none", border:`1px solid ${C.border}`, borderRadius:4, color:C.muted, fontSize:11, cursor:"pointer" }}>Cancel</button>
+                        style={{ padding:"4px 8px", background:"none", border:`1px solid ${C.border}`, borderRadius:6, color:C.muted, fontSize:11, cursor:"pointer" }}>Cancel</button>
                     </div>
                   )}
                 </>
               )}
               {canPropose && !editAllowed && !isResolved && (
                 <button onClick={()=>onPropose?.("status", iss, "issue")}
-                  style={{ padding:"5px 12px", background:"none", border:`1px dashed ${C.border}`, borderRadius:5, color:C.dim, fontSize:11, cursor:"pointer" }}>
+                  style={{ padding:"5px 12px", background:"none", border:`1px dashed ${C.border}`, borderRadius:8, color:C.dim, fontSize:11, cursor:"pointer" }}>
                   Propose Status Change
                 </button>
               )}
@@ -641,16 +641,16 @@ function IssueCard({ iss, idx, canEdit, canPropose, onUpdate, onRaiseCCR, onDele
                 <div style={{ marginLeft:"auto" }}>
                   {!confirmDelete ? (
                     <button onClick={()=>setConfirmDelete(true)}
-                      style={{ padding:"5px 10px", background:"none", border:`1px solid ${C.risk}44`, borderRadius:5, color:C.risk, fontSize:11, cursor:"pointer", opacity:0.7 }}>
+                      style={{ padding:"5px 10px", background:"none", border:`1px solid ${C.risk}44`, borderRadius:8, color:C.risk, fontSize:11, cursor:"pointer", opacity:0.7 }}>
                       🗑 Delete
                     </button>
                   ) : (
                     <div style={{ display:"flex", gap:6, alignItems:"center" }}>
                       <span style={{ fontSize:11, color:C.muted }}>Remove this issue?</span>
                       <button onClick={()=>{ setConfirmDelete(false); onDelete(idx); }}
-                        style={{ padding:"4px 10px", background:C.risk, border:"none", borderRadius:4, color:"#fff", fontSize:11, fontWeight:700, cursor:"pointer" }}>Yes, delete</button>
+                        style={{ padding:"4px 10px", background:C.risk, border:"none", borderRadius:6, color:"#fff", fontSize:11, fontWeight:700, cursor:"pointer" }}>Yes, delete</button>
                       <button onClick={()=>setConfirmDelete(false)}
-                        style={{ padding:"4px 8px", background:"none", border:`1px solid ${C.border}`, borderRadius:4, color:C.muted, fontSize:11, cursor:"pointer" }}>Cancel</button>
+                        style={{ padding:"4px 8px", background:"none", border:`1px solid ${C.border}`, borderRadius:6, color:C.muted, fontSize:11, cursor:"pointer" }}>Cancel</button>
                     </div>
                   )}
                 </div>
@@ -679,10 +679,10 @@ function PendingTab({ pendingUpdates, onApprove, onReject }) {
         <div style={{ textAlign:"center", padding:"32px 0", color:C.muted, fontSize:12 }}>No pending proposals.</div>
       ) : pending.map(u=>(
         <div key={u.id} style={{ background:C.surface, border:`1px solid ${C.border}`, borderLeft:`3px solid ${C.milestone}`,
-          borderRadius:8, padding:"12px 14px", marginBottom:10 }}>
+          borderRadius:12, padding:"12px 14px", marginBottom:10 }}>
           <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:6, flexWrap:"wrap" }}>
             <span style={{ fontFamily:"monospace", fontSize:11, color:C.accentL }}>{u.targetId}</span>
-            <span style={{ fontSize:9, padding:"2px 7px", borderRadius:12, background:C.milestone+"22", color:C.milestone, border:`1px solid ${C.milestone}44` }}>{typeLabel[u.updateType]||u.updateType}</span>
+            <span style={{ fontSize:9, padding:"2px 7px", borderRadius:14, background:C.milestone+"22", color:C.milestone, border:`1px solid ${C.milestone}44` }}>{typeLabel[u.updateType]||u.updateType}</span>
             <span style={{ fontSize:10, color:C.muted }}>{u.date}</span>
             <span style={{ fontSize:10, color:C.dim }}>from {u.submitterName||u.submittedBy}</span>
           </div>
@@ -694,17 +694,17 @@ function PendingTab({ pendingUpdates, onApprove, onReject }) {
                 onChange={e=>setRejectReason(e.target.value)} placeholder="Reason for rejection…"/>
               <button onClick={()=>{ onReject(u.id,rejectReason); setRejectId(null); setRejectReason(""); }}
                 disabled={!rejectReason}
-                style={{ padding:"5px 12px", background:rejectReason?C.risk:C.surface2, border:"none", borderRadius:4,
+                style={{ padding:"5px 12px", background:rejectReason?C.risk:C.surface2, border:"none", borderRadius:6,
                   color:rejectReason?"#fff":C.muted, fontSize:11, fontWeight:700, cursor:rejectReason?"pointer":"not-allowed" }}>Confirm Reject</button>
               <button onClick={()=>{setRejectId(null);setRejectReason("");}}
-                style={{ padding:"5px 8px", background:"none", border:`1px solid ${C.border}`, borderRadius:4, color:C.muted, fontSize:11, cursor:"pointer" }}>Cancel</button>
+                style={{ padding:"5px 8px", background:"none", border:`1px solid ${C.border}`, borderRadius:6, color:C.muted, fontSize:11, cursor:"pointer" }}>Cancel</button>
             </div>
           ) : (
             <div style={{ display:"flex", gap:8 }}>
               <button onClick={()=>onApprove(u.id)}
-                style={{ padding:"5px 14px", background:C.accent, border:"none", borderRadius:4, color:"#fff", fontSize:11, fontWeight:700, cursor:"pointer" }}>✓ Approve</button>
+                style={{ padding:"5px 14px", background:C.accent, border:"none", borderRadius:6, color:"#fff", fontSize:11, fontWeight:700, cursor:"pointer" }}>✓ Approve</button>
               <button onClick={()=>setRejectId(u.id)}
-                style={{ padding:"5px 12px", background:"none", border:`1px solid ${C.risk}`, borderRadius:4, color:C.risk, fontSize:11, cursor:"pointer" }}>✕ Reject</button>
+                style={{ padding:"5px 12px", background:"none", border:`1px solid ${C.risk}`, borderRadius:6, color:C.risk, fontSize:11, cursor:"pointer" }}>✕ Reject</button>
             </div>
           )}
         </div>
@@ -978,7 +978,7 @@ export default function L3Risks({ state, risks, member, onStateChange, loginCode
               {overdueReviews>0 && <span style={{ color:C.risk }}>🕐 {overdueReviews} review{overdueReviews>1?"s":""} overdue</span>}
               {closedCount>0 && (
                 <button onClick={()=>setFilterClosed(f=>!f)}
-                  style={{ padding:"2px 8px", background:"none", border:`1px solid ${C.border}`, borderRadius:10, color:C.muted, fontSize:9, cursor:"pointer" }}>
+                  style={{ padding:"2px 8px", background:"none", border:`1px solid ${C.border}`, borderRadius:12, color:C.muted, fontSize:9, cursor:"pointer" }}>
                   {filterClosed?`Hide ${closedCount} closed`:`Show ${closedCount} closed`}
                 </button>
               )}
@@ -1012,7 +1012,7 @@ export default function L3Risks({ state, risks, member, onStateChange, loginCode
               {overdueReviews > 0 && !reviewBannerDismissed && (
                 <div style={{ display:"flex", alignItems:"center", gap:10, padding:"8px 12px",
                   background:"rgba(224,92,92,0.08)", border:`1px solid ${C.risk}44`,
-                  borderRadius:7, marginBottom:12, fontSize:11 }}>
+                  borderRadius:10, marginBottom:12, fontSize:11 }}>
                   <span style={{ color:C.risk }}>🕐</span>
                   <span style={{ color:C.dim, flex:1 }}>
                     <strong style={{ color:C.risk }}>{overdueReviews} risk{overdueReviews>1?"s":""}</strong> {overdueReviews>1?"have":"has"} a review overdue. Open each risk to log an updated score and note.
@@ -1077,7 +1077,7 @@ export default function L3Risks({ state, risks, member, onStateChange, loginCode
               ))}
               {canEdit && (
                 <button onClick={addIssue}
-                  style={{ padding:"8px 14px", background:"none", border:`1px dashed ${C.border}`, borderRadius:6, color:C.dim, fontSize:12, cursor:"pointer", width:"100%", marginTop:4 }}>
+                  style={{ padding:"8px 14px", background:"none", border:`1px dashed ${C.border}`, borderRadius:9, color:C.dim, fontSize:12, cursor:"pointer", width:"100%", marginTop:4 }}>
                   + Log Issue
                 </button>
               )}

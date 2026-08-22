@@ -34,7 +34,7 @@ function EditableCell({ value, onChange, disabled }) {
           if(e.key==="Enter"){ onChange(custom||value); setEditing(false); }
           if(e.key==="Escape") setEditing(false);
         }}
-        style={{ width:52, background:C.surface2, border:`1px solid ${C.border}`, borderRadius:4,
+        style={{ width:52, background:C.surface2, border:`1px solid ${C.border}`, borderRadius:6,
           color:C.sage, fontSize:11, fontWeight:700, padding:"3px 4px", outline:"none", textAlign:"center" }}/>
     );
   }
@@ -44,7 +44,7 @@ function EditableCell({ value, onChange, disabled }) {
     <div style={{ display:"flex", flexDirection:"column", alignItems:"center", gap:2 }}>
       <select value={value||""} disabled={disabled} onChange={e=>onChange(e.target.value)}
         style={{ background:value?col+"22":"transparent", border:`1px solid ${value?col:C.border}`,
-          borderRadius:4, color:value?col:C.muted, fontSize:11, fontWeight:700,
+          borderRadius:6, color:value?col:C.muted, fontSize:11, fontWeight:700,
           padding:"3px 4px", outline:"none", cursor:disabled?"not-allowed":"pointer",
           width:52, textAlign:"center" }}>
         {RACI_OPTS.map(o=>(
@@ -190,7 +190,7 @@ export default function Sheet04RACI({ data, locked, loginCodes, allSheets, onUpd
 
       {/* ── Column manager ────────────────────────────────────────────────── */}
       {allMembers.length > 0 && (
-        <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:7,
+        <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:10,
           padding:"10px 14px", marginBottom:14 }}>
           <div style={{ fontSize:9, fontWeight:700, color:C.muted, textTransform:"uppercase",
             letterSpacing:".4px", marginBottom:8 }}>
@@ -204,7 +204,7 @@ export default function Sheet04RACI({ data, locked, loginCodes, allSheets, onUpd
                   onClick={()=>{ if(!locked) toggleColumn(m.loginCode); }}
                   disabled={locked}
                   style={{
-                    padding:"5px 10px", borderRadius:16, fontSize:11,
+                    padding:"5px 10px", borderRadius:18, fontSize:11,
                     border:`1.5px solid ${active ? C.accentL : C.border}`,
                     background: active ? C.accentL+"22" : "none",
                     color: active ? C.accentL : C.muted,
@@ -230,7 +230,7 @@ export default function Sheet04RACI({ data, locked, loginCodes, allSheets, onUpd
       <div style={{ display:"flex", alignItems:"center", gap:16, marginBottom:14, flexWrap:"wrap" }}>
         {[["R","Responsible"],["A","Accountable"],["C","Consulted"],["I","Informed"]].map(([k,v]) => (
           <div key={k} style={{ display:"flex", alignItems:"center", gap:5, fontSize:11, color:C.dim }}>
-            <div style={{ width:22, height:22, borderRadius:4, background:RACI_COLORS[k]+"22",
+            <div style={{ width:22, height:22, borderRadius:6, background:RACI_COLORS[k]+"22",
               border:`1px solid ${RACI_COLORS[k]}`, display:"flex", alignItems:"center",
               justifyContent:"center", fontSize:10, fontWeight:700, color:RACI_COLORS[k] }}>
               {k}
@@ -241,7 +241,7 @@ export default function Sheet04RACI({ data, locked, loginCodes, allSheets, onUpd
         {!locked && (
           <button onClick={regenMatrix}
             style={{ marginLeft:"auto", padding:"5px 12px", background:"none",
-              border:`1px solid ${C.border}`, borderRadius:5, color:C.dim, fontSize:11, cursor:"pointer" }}>
+              border:`1px solid ${C.border}`, borderRadius:8, color:C.dim, fontSize:11, cursor:"pointer" }}>
             ↺ Re-sync from Schedule
           </button>
         )}
@@ -249,13 +249,13 @@ export default function Sheet04RACI({ data, locked, loginCodes, allSheets, onUpd
 
       {/* ── Status messages ───────────────────────────────────────────────── */}
       {allMembers.length === 0 && (
-        <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:7,
+        <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:10,
           padding:"12px 16px", marginBottom:12, fontSize:12, color:C.muted }}>
           ⚠️ Complete the Team sheet to populate team member columns.
         </div>
       )}
       {allRows.length === 0 && (
-        <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:7,
+        <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:10,
           padding:"12px 16px", marginBottom:12, fontSize:12, color:C.muted }}>
           ⚠️ Complete the Schedule sheet to auto-populate activity rows, or add rows manually below.
         </div>
@@ -331,7 +331,7 @@ export default function Sheet04RACI({ data, locked, loginCodes, allSheets, onUpd
       {!locked && (
         <button onClick={addRow}
           style={{ padding:"7px 14px", background:"none", border:`1px dashed ${C.border}`,
-            borderRadius:6, color:C.dim, fontSize:12, cursor:"pointer", width:"100%", marginTop:8 }}>
+            borderRadius:9, color:C.dim, fontSize:12, cursor:"pointer", width:"100%", marginTop:8 }}>
           + Add Row
         </button>
       )}

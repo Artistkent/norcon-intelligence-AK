@@ -2,7 +2,7 @@ import { useState } from "react";
 import { generateLoginCode, generateExternalCode } from "../../store/appStore.js";
 
 const C = { surface:"#112B1C", surface2:"#1A3D28", border:"#23553A", accent:"#3A9D6E", accentL:"#4DB882", sage:"#E8F3EC", dim:"#8FB3A0", muted:"#5a7a66", risk:"#e05c5c", milestone:"#e0a23a" };
-const inp = { width:"100%", background:C.surface2, border:`1px solid ${C.border}`, borderRadius:5, color:C.sage, fontSize:12, padding:"7px 10px", outline:"none", boxSizing:"border-box", fontFamily:"inherit" };
+const inp = { width:"100%", background:C.surface2, border:`1px solid ${C.border}`, borderRadius:8, color:C.sage, fontSize:12, padding:"7px 10px", outline:"none", boxSizing:"border-box", fontFamily:"inherit" };
 
 // ── Expanded role catalogue — matches ProjectSetup wizard ROLE_GROUPS ─────────
 const PM_ROLES = [
@@ -144,7 +144,7 @@ export default function Sheet02Team({ data, locked, loginCodes, project, onUpdat
       </div>
 
       {/* Governance hierarchy */}
-      <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:7, padding:"12px 16px", marginBottom:20 }}>
+      <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:10, padding:"12px 16px", marginBottom:20 }}>
         <div style={{ fontSize:11, fontWeight:700, color:C.muted, textTransform:"uppercase", letterSpacing:".5px", marginBottom:10 }}>Governance Hierarchy</div>
         <div style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:8 }}>
           {[
@@ -153,7 +153,7 @@ export default function Sheet02Team({ data, locked, loginCodes, project, onUpdat
             ["Tier 3","Project Manager","Day-to-day authority — manages schedule, risk, comms"],
             ["Tier 4","Project Team","Deliver agreed tasks within scope — escalate issues to PM"],
           ].map(([t,r,d]) => (
-            <div key={t} style={{ background:C.surface2, borderRadius:6, padding:"8px 10px" }}>
+            <div key={t} style={{ background:C.surface2, borderRadius:9, padding:"8px 10px" }}>
               <div style={{ fontSize:9, color:C.accentL, fontWeight:700, marginBottom:2 }}>{t}</div>
               <div style={{ fontSize:11, color:C.sage, fontWeight:600, marginBottom:3 }}>{r}</div>
               <div style={{ fontSize:10, color:C.muted, lineHeight:1.4 }}>{d}</div>
@@ -168,10 +168,10 @@ export default function Sheet02Team({ data, locked, loginCodes, project, onUpdat
       </div>
 
       {members.map((m,i) => (
-        <div key={i} style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:7, padding:"12px 14px", marginBottom:8,
+        <div key={i} style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:10, padding:"12px 14px", marginBottom:8,
           borderLeft:i===0?`3px solid ${C.accentL}`:`3px solid ${C.border}` }}>
           <div style={{ display:"flex", alignItems:"center", gap:10, marginBottom:10 }}>
-            <div style={{ fontFamily:"monospace", fontSize:12, color:C.accentL, fontWeight:700, background:C.surface2, padding:"4px 10px", borderRadius:5, border:`1px solid ${C.border}` }}>
+            <div style={{ fontFamily:"monospace", fontSize:12, color:C.accentL, fontWeight:700, background:C.surface2, padding:"4px 10px", borderRadius:8, border:`1px solid ${C.border}` }}>
               {m.loginCode || "—"}
             </div>
             {i===0 && <div style={{ fontSize:10, color:C.accentL }}>Project Manager · Full Access</div>}
@@ -228,7 +228,7 @@ export default function Sheet02Team({ data, locked, loginCodes, project, onUpdat
       {!locked && (
         <button onClick={addMember}
           style={{ padding:"8px 14px", background:"none", border:`1px dashed ${C.border}`,
-            borderRadius:6, color:C.dim, fontSize:12, cursor:"pointer", width:"100%", marginTop:4, marginBottom:20 }}>
+            borderRadius:9, color:C.dim, fontSize:12, cursor:"pointer", width:"100%", marginTop:4, marginBottom:20 }}>
           + Add Team Member
         </button>
       )}
@@ -253,22 +253,22 @@ export default function Sheet02Team({ data, locked, loginCodes, project, onUpdat
           const hasCode  = !!u.loginCode;
           return (
             <div key={u.id||i} style={{ background:C.surface, border:`1px solid ${C.border}`,
-              borderLeft:`3px solid ${typeInfo.color}`, borderRadius:7, padding:"12px 14px", marginBottom:8 }}>
+              borderLeft:`3px solid ${typeInfo.color}`, borderRadius:10, padding:"12px 14px", marginBottom:8 }}>
               <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:10 }}>
-                <span style={{ fontSize:9, fontWeight:700, padding:"2px 8px", borderRadius:12,
+                <span style={{ fontSize:9, fontWeight:700, padding:"2px 8px", borderRadius:14,
                   background:typeInfo.color+"22", color:typeInfo.color, border:`1px solid ${typeInfo.color}44` }}>
                   {typeInfo.label}
                 </span>
                 {hasCode && (
                   <div style={{ fontFamily:"monospace", fontSize:12, color:typeInfo.color, fontWeight:700,
-                    background:C.surface2, padding:"3px 10px", borderRadius:5, border:`1px solid ${C.border}` }}>
+                    background:C.surface2, padding:"3px 10px", borderRadius:8, border:`1px solid ${C.border}` }}>
                     {u.loginCode}
                   </div>
                 )}
                 {hasCode && (
                   <button onClick={()=>copyCode(u.loginCode)}
                     style={{ padding:"3px 10px", background:copied===u.loginCode?C.accent:"none",
-                      border:`1px solid ${C.border}`, borderRadius:4, color:copied===u.loginCode?"#fff":C.dim,
+                      border:`1px solid ${C.border}`, borderRadius:6, color:copied===u.loginCode?"#fff":C.dim,
                       fontSize:10, cursor:"pointer", transition:"all .2s" }}>
                     {copied===u.loginCode ? "✓ Copied!" : "Copy code"}
                   </button>
@@ -294,7 +294,7 @@ export default function Sheet02Team({ data, locked, loginCodes, project, onUpdat
               <div style={{ fontSize:10, color:C.muted, marginBottom:10 }}>{typeInfo.desc}</div>
               <button onClick={()=>generateExCode(i)}
                 style={{ padding:"6px 14px", background:hasCode?"none":C.accent,
-                  border:`1px solid ${hasCode?C.border:C.accent}`, borderRadius:5,
+                  border:`1px solid ${hasCode?C.border:C.accent}`, borderRadius:8,
                   color:hasCode?C.muted:"#fff", fontSize:11, fontWeight:600, cursor:"pointer" }}>
                 {hasCode ? "↻ Regenerate Login Code" : "Generate Login Code"}
               </button>
@@ -311,7 +311,7 @@ export default function Sheet02Team({ data, locked, loginCodes, project, onUpdat
           {EXTERNAL_TYPES.map(t => (
             <button key={t.value} onClick={()=>addExternal(t.value)}
               style={{ padding:"6px 14px", background:"none", border:`1px dashed ${t.color}44`,
-                borderRadius:5, color:t.color, fontSize:11, cursor:"pointer" }}>
+                borderRadius:8, color:t.color, fontSize:11, cursor:"pointer" }}>
               + Add {t.label}
             </button>
           ))}
@@ -319,7 +319,7 @@ export default function Sheet02Team({ data, locked, loginCodes, project, onUpdat
       </div>
 
       {/* Rights model */}
-      <div style={{ marginTop:4, background:C.surface, border:`1px solid ${C.border}`, borderRadius:7, padding:"12px 16px" }}>
+      <div style={{ marginTop:4, background:C.surface, border:`1px solid ${C.border}`, borderRadius:10, padding:"12px 16px" }}>
         <div style={{ fontSize:11, fontWeight:700, color:C.muted, textTransform:"uppercase", letterSpacing:".5px", marginBottom:8 }}>Rights Model</div>
         <div style={{ fontSize:12, color:C.dim, lineHeight:1.6 }}>
           Rights are tied to Element IDs via the RACI matrix — not to registers.

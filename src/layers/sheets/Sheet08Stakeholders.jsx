@@ -8,7 +8,7 @@ const C = {
   purple:"#9c6ee0",
 };
 const inp = {
-  background:C.surface2, border:`1px solid ${C.border}`, borderRadius:5,
+  background:C.surface2, border:`1px solid ${C.border}`, borderRadius:8,
   color:C.sage, fontSize:11, padding:"5px 8px", outline:"none",
   boxSizing:"border-box", fontFamily:"inherit", width:"100%",
 };
@@ -121,7 +121,7 @@ function PIIESlider({ dim, label, value, onChange, disabled }) {
       <div style={{ display:"flex", alignItems:"center", gap:6, marginBottom:2 }}>
         <div style={{ fontSize:9, fontWeight:700, color:C.muted, textTransform:"uppercase", letterSpacing:".4px" }}>{label}</div>
         <span style={{ fontSize:10, fontWeight:700, color:col }}>{value}/10</span>
-        <span style={{ fontSize:9, padding:"1px 5px", borderRadius:8, background:col+"22", color:col, border:`1px solid ${col}44` }}>{band}</span>
+        <span style={{ fontSize:9, padding:"1px 5px", borderRadius:12, background:col+"22", color:col, border:`1px solid ${col}44` }}>{band}</span>
         <button onClick={e=>{e.stopPropagation();setShowHint(h=>!h);}}
           style={{ marginLeft:"auto", background:"none", border:"none", color:C.muted, cursor:"pointer", fontSize:10 }}>
           {showHint ? "▲" : "?"}
@@ -129,7 +129,7 @@ function PIIESlider({ dim, label, value, onChange, disabled }) {
       </div>
       {showHint && (
         <div style={{ fontSize:9, color:C.dim, fontStyle:"italic", marginBottom:4, padding:"4px 6px",
-          background:C.surface2, borderRadius:4, lineHeight:1.4 }}>
+          background:C.surface2, borderRadius:6, lineHeight:1.4 }}>
           {ANCHOR_QUESTIONS[dim]}
         </div>
       )}
@@ -270,7 +270,7 @@ export default function Sheet08Stakeholders({ data, locked, loginCodes, onUpdate
         {Object.entries(STATUS_COLORS).map(([status,col])=>{
           const count = stakeholders.filter(s=>s.status===status).length;
           return count > 0 ? (
-            <div key={status} style={{ fontSize:10, padding:"3px 10px", borderRadius:12,
+            <div key={status} style={{ fontSize:10, padding:"3px 10px", borderRadius:14,
               background:col+"22", color:col, border:`1px solid ${col}44` }}>
               {count} {status}
             </div>
@@ -296,24 +296,24 @@ export default function Sheet08Stakeholders({ data, locked, loginCodes, onUpdate
 
         return (
           <div key={s._id||idx} style={{ background:C.surface, border:`1px solid ${C.border}`,
-            borderLeft:`3px solid ${seg.color}`, borderRadius:8, marginBottom:10, overflow:"hidden" }}>
+            borderLeft:`3px solid ${seg.color}`, borderRadius:12, marginBottom:10, overflow:"hidden" }}>
 
             {/* Collapsed header */}
             <div style={{ display:"flex", alignItems:"center", gap:8, padding:"10px 14px",
               cursor:"pointer" }} onClick={() => setExpandedIdx(isOpen ? null : idx)}>
               <span style={{ fontFamily:"monospace", fontSize:11, color:C.purple }}>{s._id}</span>
-              <span style={{ fontSize:9, fontWeight:700, padding:"2px 7px", borderRadius:12,
+              <span style={{ fontSize:9, fontWeight:700, padding:"2px 7px", borderRadius:14,
                 background:seg.color+"22", color:seg.color, border:`1px solid ${seg.color}44` }}>
                 {seg.tag}
               </span>
-              <span style={{ fontSize:9, padding:"2px 7px", borderRadius:12,
+              <span style={{ fontSize:9, padding:"2px 7px", borderRadius:14,
                 background:seg.color+"11", color:seg.color, border:`1px solid ${seg.color}22` }}>
                 {seg.apm}
               </span>
               <span style={{ fontSize:12, color:C.sage, flex:1, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>
                 {s.name||<span style={{color:C.muted,fontStyle:"italic"}}>Unnamed stakeholder</span>}
               </span>
-              <span style={{ fontSize:9, padding:"2px 7px", borderRadius:12,
+              <span style={{ fontSize:9, padding:"2px 7px", borderRadius:14,
                 background:scol+"22", color:scol, border:`1px solid ${scol}44` }}>
                 {s.status}
               </span>
@@ -348,7 +348,7 @@ export default function Sheet08Stakeholders({ data, locked, loginCodes, onUpdate
                       return (
                         <button key={st} onClick={() => !locked && s.status !== st && requestStatusChange(idx, st)}
                           disabled={locked || s.status === st}
-                          style={{ padding:"4px 12px", borderRadius:12, border:`1px solid ${active?col:C.border}`,
+                          style={{ padding:"4px 12px", borderRadius:14, border:`1px solid ${active?col:C.border}`,
                             background:active?col+"22":"none", color:active?col:C.muted,
                             fontSize:10, fontWeight:active?700:400, cursor:locked||active?"default":"pointer" }}>
                           {st}
@@ -370,7 +370,7 @@ export default function Sheet08Stakeholders({ data, locked, loginCodes, onUpdate
                 </div>
 
                 {/* PIIE Sliders */}
-                <div style={{ background:C.surface2, borderRadius:6, padding:"10px 12px", marginBottom:12 }}>
+                <div style={{ background:C.surface2, borderRadius:9, padding:"10px 12px", marginBottom:12 }}>
                   <div style={{ fontSize:10, fontWeight:700, color:C.muted, textTransform:"uppercase",
                     letterSpacing:".5px", marginBottom:10 }}>
                     PIIE Identification Scoring — click ? for guidance
@@ -386,15 +386,15 @@ export default function Sheet08Stakeholders({ data, locked, loginCodes, onUpdate
                   <div style={{ display:"flex", gap:10, marginTop:10, flexWrap:"wrap", alignItems:"center" }}>
                     <span style={{ fontSize:10, color:C.muted }}>Priority Score:</span>
                     <span style={{ fontSize:16, fontWeight:700, color:seg.color }}>{score}</span>
-                    <span style={{ fontSize:9, padding:"2px 8px", borderRadius:10, background:seg.color+"22", color:seg.color, border:`1px solid ${seg.color}44` }}>{seg.tag}</span>
-                    <span style={{ fontSize:9, padding:"2px 8px", borderRadius:10, background:C.surface, color:seg.color, border:`1px solid ${seg.color}33` }}>APM: {seg.apm}</span>
+                    <span style={{ fontSize:9, padding:"2px 8px", borderRadius:12, background:seg.color+"22", color:seg.color, border:`1px solid ${seg.color}44` }}>{seg.tag}</span>
+                    <span style={{ fontSize:9, padding:"2px 8px", borderRadius:12, background:C.surface, color:seg.color, border:`1px solid ${seg.color}33` }}>APM: {seg.apm}</span>
                     {derivedFrequency(seg.apm, s.ease) !== "None" && derivedFrequency(seg.apm, s.ease) !== "" && (
                       <span style={{ fontSize:9, color:C.muted }}>Suggested frequency: {derivedFrequency(seg.apm, s.ease)}</span>
                     )}
                     {!locked && (
                       <button onClick={() => setReviewModal({ idx, p:s.power||5, i:s.interest||5, inf:s.influence||5, e:s.ease||5 })}
                         style={{ marginLeft:"auto", padding:"3px 10px", background:"none", border:`1px solid ${C.border}`,
-                          borderRadius:5, color:C.dim, fontSize:10, cursor:"pointer" }}>
+                          borderRadius:8, color:C.dim, fontSize:10, cursor:"pointer" }}>
                         Log Score Review
                       </button>
                     )}
@@ -412,7 +412,7 @@ export default function Sheet08Stakeholders({ data, locked, loginCodes, onUpdate
 
                 {/* Communications setup — only shown when Engaged */}
                 {s.status === "Engaged" && (
-                  <div style={{ background:C.surface2, borderRadius:6, padding:"10px 12px" }}>
+                  <div style={{ background:C.surface2, borderRadius:9, padding:"10px 12px" }}>
                     <div style={{ fontSize:10, fontWeight:700, color:C.accentL, textTransform:"uppercase",
                       letterSpacing:".5px", marginBottom:10 }}>
                       Communication Plan Setup
@@ -472,7 +472,7 @@ export default function Sheet08Stakeholders({ data, locked, loginCodes, onUpdate
       {!locked && (
         <button onClick={addStakeholder}
           style={{ padding:"8px 14px", background:"none", border:`1px dashed ${C.border}`,
-            borderRadius:6, color:C.dim, fontSize:12, cursor:"pointer", width:"100%", marginTop:4 }}>
+            borderRadius:9, color:C.dim, fontSize:12, cursor:"pointer", width:"100%", marginTop:4 }}>
           + Add Stakeholder
         </button>
       )}
@@ -481,7 +481,7 @@ export default function Sheet08Stakeholders({ data, locked, loginCodes, onUpdate
       {statusModal && (
         <div style={{ position:"fixed", inset:0, background:"rgba(0,0,0,0.7)", zIndex:1000,
           display:"flex", alignItems:"center", justifyContent:"center", padding:20 }}>
-          <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:10,
+          <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:12,
             padding:"20px 24px", width:"100%", maxWidth:460 }}>
             <div style={{ fontSize:13, fontWeight:700, color:C.sage, marginBottom:6 }}>
               Change status to <span style={{ color:STATUS_COLORS[statusModal.newStatus] }}>{statusModal.newStatus}</span>
@@ -504,10 +504,10 @@ export default function Sheet08Stakeholders({ data, locked, loginCodes, onUpdate
             <div style={{ display:"flex", gap:8 }}>
               <button onClick={()=>setStatusModal(null)}
                 style={{ flex:1, padding:"8px", background:"none", border:`1px solid ${C.border}`,
-                  borderRadius:5, color:C.muted, fontSize:11, cursor:"pointer" }}>Cancel</button>
+                  borderRadius:8, color:C.muted, fontSize:11, cursor:"pointer" }}>Cancel</button>
               <button onClick={confirmStatusChange}
                 style={{ flex:2, padding:"8px", background:C.accent, border:"none",
-                  borderRadius:5, color:"#fff", fontSize:12, fontWeight:700, cursor:"pointer" }}>
+                  borderRadius:8, color:"#fff", fontSize:12, fontWeight:700, cursor:"pointer" }}>
                 Confirm
               </button>
             </div>
@@ -519,7 +519,7 @@ export default function Sheet08Stakeholders({ data, locked, loginCodes, onUpdate
       {reviewModal && (
         <div style={{ position:"fixed", inset:0, background:"rgba(0,0,0,0.7)", zIndex:1000,
           display:"flex", alignItems:"center", justifyContent:"center", padding:20 }}>
-          <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:10,
+          <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:12,
             padding:"20px 24px", width:"100%", maxWidth:520 }}>
             <div style={{ fontSize:13, fontWeight:700, color:C.sage, marginBottom:12 }}>Log Score Review</div>
             <div style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:12, marginBottom:12 }}>
@@ -542,10 +542,10 @@ export default function Sheet08Stakeholders({ data, locked, loginCodes, onUpdate
             <div style={{ display:"flex", gap:8 }}>
               <button onClick={()=>setReviewModal(null)}
                 style={{ flex:1, padding:"8px", background:"none", border:`1px solid ${C.border}`,
-                  borderRadius:5, color:C.muted, fontSize:11, cursor:"pointer" }}>Cancel</button>
+                  borderRadius:8, color:C.muted, fontSize:11, cursor:"pointer" }}>Cancel</button>
               <button onClick={submitReview}
                 style={{ flex:2, padding:"8px", background:C.accent, border:"none",
-                  borderRadius:5, color:"#fff", fontSize:12, fontWeight:700, cursor:"pointer" }}>
+                  borderRadius:8, color:"#fff", fontSize:12, fontWeight:700, cursor:"pointer" }}>
                 Save Review
               </button>
             </div>

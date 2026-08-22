@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 const C = { bg:"#0A1F14", surface:"#112B1C", surface2:"#1A3D28", border:"#23553A", accent:"#3A9D6E", accentL:"#4DB882", sage:"#E8F3EC", dim:"#8FB3A0", muted:"#5a7a66", risk:"#e05c5c", milestone:"#e0a23a" };
-const inp = { width:"100%", background:C.surface2, border:`1px solid ${C.border}`, borderRadius:6, color:C.sage, fontSize:13, padding:"9px 12px", outline:"none", boxSizing:"border-box", fontFamily:"inherit" };
+const inp = { width:"100%", background:C.surface2, border:`1px solid ${C.border}`, borderRadius:9, color:C.sage, fontSize:13, padding:"9px 12px", outline:"none", boxSizing:"border-box", fontFamily:"inherit" };
 const Lbl = ({ children }) => <div style={{ fontSize:10, fontWeight:700, color:C.muted, textTransform:"uppercase", letterSpacing:".4px", marginBottom:5 }}>{children}</div>;
 const Section = ({ title, sub }) => (
   <div style={{ borderBottom:`1px solid ${C.border}`, paddingBottom:6, marginBottom:14, marginTop:24 }}>
@@ -208,12 +208,12 @@ export default function Sheet01Charter({ data, locked, onUpdate }) {
       )}
 
       {benefits.map((b, bi) => (
-        <div key={b._id} style={{ background:C.surface, border:`1px solid ${C.border}`, borderLeft:`4px solid ${C.milestone}`, borderRadius:8, padding:"14px 16px", marginBottom:14 }}>
+        <div key={b._id} style={{ background:C.surface, border:`1px solid ${C.border}`, borderLeft:`4px solid ${C.milestone}`, borderRadius:12, padding:"14px 16px", marginBottom:14 }}>
 
           {/* Benefit header */}
           <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:12 }}>
             <div style={{ fontFamily:"monospace", fontSize:11, color:C.milestone, fontWeight:700 }}>{b._id}</div>
-            <div style={{ fontSize:10, padding:"2px 8px", borderRadius:12, background:C.milestone+"22", color:C.milestone, border:`1px solid ${C.milestone}44` }}>{b.category}</div>
+            <div style={{ fontSize:10, padding:"2px 8px", borderRadius:14, background:C.milestone+"22", color:C.milestone, border:`1px solid ${C.milestone}44` }}>{b.category}</div>
             <div style={{ marginLeft:"auto", display:"flex", gap:6 }}>
               {!locked && (
                 <button onClick={() => removeBenefit(bi)} style={{ background:"none", border:"none", color:C.risk, cursor:"pointer", fontSize:13 }}>✕</button>
@@ -262,7 +262,7 @@ export default function Sheet01Charter({ data, locked, onUpdate }) {
             )}
 
             {b.objectives.map((o, oi) => (
-              <div key={o._id} style={{ background:C.surface2, border:`1px solid ${C.border}`, borderLeft:`3px solid ${C.accentL}`, borderRadius:6, padding:"10px 12px", marginBottom:8 }}>
+              <div key={o._id} style={{ background:C.surface2, border:`1px solid ${C.border}`, borderLeft:`3px solid ${C.accentL}`, borderRadius:9, padding:"10px 12px", marginBottom:8 }}>
                 <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:8 }}>
                   <div style={{ fontFamily:"monospace", fontSize:10, color:C.accentL }}>{o._id}</div>
                   {!locked && b.objectives.length > 0 && (
@@ -287,7 +287,7 @@ export default function Sheet01Charter({ data, locked, onUpdate }) {
             ))}
 
             {!locked && (
-              <button onClick={() => addObjective(bi)} style={{ padding:"6px 12px", background:"none", border:`1px dashed ${C.border}`, borderRadius:5, color:C.dim, fontSize:11, cursor:"pointer", width:"100%", marginTop:4 }}>
+              <button onClick={() => addObjective(bi)} style={{ padding:"6px 12px", background:"none", border:`1px dashed ${C.border}`, borderRadius:8, color:C.dim, fontSize:11, cursor:"pointer", width:"100%", marginTop:4 }}>
                 + Add Objective to {b.name || b._id}
               </button>
             )}
@@ -296,7 +296,7 @@ export default function Sheet01Charter({ data, locked, onUpdate }) {
       ))}
 
       {!locked && (
-        <button onClick={addBenefit} style={{ padding:"8px 16px", background:"none", border:`1px dashed ${C.milestone}`, borderRadius:6, color:C.milestone, fontSize:12, cursor:"pointer", width:"100%", marginBottom:8 }}>
+        <button onClick={addBenefit} style={{ padding:"8px 16px", background:"none", border:`1px dashed ${C.milestone}`, borderRadius:9, color:C.milestone, fontSize:12, cursor:"pointer", width:"100%", marginBottom:8 }}>
           + Add Benefit
         </button>
       )}

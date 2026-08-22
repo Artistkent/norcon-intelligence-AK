@@ -147,7 +147,7 @@ function SustainabilityModal({ activity, enabledDims, onRecord, onSkip }) {
     <div style={{ position:"fixed", inset:0, background:"rgba(0,0,0,0.7)", zIndex:1001,
       display:"flex", alignItems:"center", justifyContent:"center", padding:20 }}>
       <div style={{ background:C.surface, border:`1px solid ${C.border}`,
-        borderRadius:10, width:"100%", maxWidth:680, overflow:"hidden",
+        borderRadius:12, width:"100%", maxWidth:680, overflow:"hidden",
         boxShadow:"0 24px 64px rgba(0,0,0,0.6)" }}>
 
         {/* Header */}
@@ -163,7 +163,7 @@ function SustainabilityModal({ activity, enabledDims, onRecord, onSkip }) {
             </div>
           </div>
           {error && (
-            <div style={{ fontSize:9, color:C.muted, background:C.surface2, padding:"2px 8px", borderRadius:10, border:`1px solid ${C.border}` }}>
+            <div style={{ fontSize:9, color:C.muted, background:C.surface2, padding:"2px 8px", borderRadius:12, border:`1px solid ${C.border}` }}>
               Standard questions
             </div>
           )}
@@ -218,7 +218,7 @@ function SustainabilityModal({ activity, enabledDims, onRecord, onSkip }) {
                     background: answered ? `${d.color}08` : C.surface2,
                     border:`1px solid ${answered ? d.color + "44" : C.border}`,
                     borderLeft:`3px solid ${d.color}`,
-                    borderRadius:6, alignItems:"center", transition:"all .2s",
+                    borderRadius:9, alignItems:"center", transition:"all .2s",
                   }}>
                     {/* Dimension label + question */}
                     <div>
@@ -241,7 +241,7 @@ function SustainabilityModal({ activity, enabledDims, onRecord, onSkip }) {
                         <div key={opt} style={{ display:"flex", justifyContent:"center" }}>
                           <button onClick={() => setAnswer(d.id, opt)}
                             style={{
-                              width:34, height:34, borderRadius:6, cursor:"pointer",
+                              width:34, height:34, borderRadius:9, cursor:"pointer",
                               border:`2px solid ${selected ? d.color : C.border}`,
                               background: selected ? `${d.color}22` : "none",
                               display:"flex", alignItems:"center", justifyContent:"center",
@@ -266,11 +266,11 @@ function SustainabilityModal({ activity, enabledDims, onRecord, onSkip }) {
               <div style={{ display:"flex", gap:8 }}>
                 <button onClick={onSkip}
                   style={{ flex:1, padding:"9px", background:"none", border:`1px solid ${C.border}`,
-                    borderRadius:5, color:C.muted, fontSize:11, cursor:"pointer" }}>
+                    borderRadius:8, color:C.muted, fontSize:11, cursor:"pointer" }}>
                   Skip all
                 </button>
                 <button onClick={handleSubmit} disabled={!allAnswered}
-                  style={{ flex:3, padding:"9px", borderRadius:5, border:"none",
+                  style={{ flex:3, padding:"9px", borderRadius:8, border:"none",
                     background: allAnswered ? C.accent : C.surface2,
                     color: allAnswered ? "#fff" : C.muted,
                     fontSize:12, fontWeight:700,
