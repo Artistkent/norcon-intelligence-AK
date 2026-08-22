@@ -146,7 +146,7 @@ Return only the strategy text, no headers, no bullets.`;
 
   return (
     <div style={{ background:C.surface, border:`1px solid ${C.border}`,
-      borderLeft:`3px solid ${tagColor}`, borderRadius:12, marginBottom:10 }}>
+      borderLeft:`3px solid ${tagColor}`, borderRadius:12, marginBottom:10, boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
 
       {/* Collapsed header */}
       <div style={{ display:"flex", alignItems:"center", gap:8, padding:"10px 14px",
@@ -237,8 +237,8 @@ Return only the strategy text, no headers, no bullets.`;
               <div style={{ background:C.surface2, borderRadius:9, padding:"10px 12px", marginBottom:8 }}>
                 {!aiStrategy && !aiLoading && !aiError && (
                   <button onClick={generateStrategy}
-                    style={{ padding:"5px 12px", background:C.accent, border:"none", borderRadius:8,
-                      color:"#fff", fontSize:11, cursor:"pointer" }}>
+                    style={{ padding:"5px 12px", background:"linear-gradient(135deg, #3A9D6E, #2E7D52)", border:"none", borderRadius:8,
+                      color:"#fff", fontSize:11, cursor:"pointer", boxShadow:"0 4px 12px rgba(58,157,110,0.3)" }}>
                     Generate strategy for {sh.tag||"this stakeholder"}
                   </button>
                 )}
@@ -259,7 +259,7 @@ Return only the strategy text, no headers, no bullets.`;
                     <div style={{ fontSize:11, color:C.dim, lineHeight:1.6, marginBottom:8 }}>{aiStrategy}</div>
                     <div style={{ display:"flex", gap:6 }}>
                       <button onClick={confirmStrategy}
-                        style={{ padding:"4px 10px", background:C.accent, border:"none", borderRadius:6, color:"#fff", fontSize:10, cursor:"pointer" }}>
+                        style={{ padding:"4px 10px", background:"linear-gradient(135deg, #3A9D6E, #2E7D52)", border:"none", borderRadius:6, color:"#fff", fontSize:10, cursor:"pointer", boxShadow:"0 4px 12px rgba(58,157,110,0.3)" }}>
                         Use this strategy
                       </button>
                       <button onClick={() => { setAIStrategy(""); generateStrategy(); }}
@@ -335,8 +335,8 @@ Return only the strategy text, no headers, no bullets.`;
                   </div>
                 </div>
                 <button onClick={submitLog}
-                  style={{ padding:"6px 14px", background:C.accent, border:"none", borderRadius:8,
-                    color:"#fff", fontSize:11, fontWeight:700, cursor:"pointer" }}>
+                  style={{ padding:"6px 14px", background:"linear-gradient(135deg, #3A9D6E, #2E7D52)", border:"none", borderRadius:8,
+                    color:"#fff", fontSize:11, fontWeight:700, cursor:"pointer", boxShadow:"0 4px 12px rgba(58,157,110,0.3)" }}>
                   Save Log Entry
                 </button>
               </div>

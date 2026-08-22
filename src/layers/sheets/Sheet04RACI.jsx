@@ -191,7 +191,7 @@ export default function Sheet04RACI({ data, locked, loginCodes, allSheets, onUpd
       {/* ── Column manager ────────────────────────────────────────────────── */}
       {allMembers.length > 0 && (
         <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:10,
-          padding:"10px 14px", marginBottom:14 }}>
+          padding:"10px 14px", marginBottom:14, boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
           <div style={{ fontSize:9, fontWeight:700, color:C.muted, textTransform:"uppercase",
             letterSpacing:".4px", marginBottom:8 }}>
             Visible Columns — {visibleMembers.length} of {allMembers.length} team members shown
@@ -250,19 +250,19 @@ export default function Sheet04RACI({ data, locked, loginCodes, allSheets, onUpd
       {/* ── Status messages ───────────────────────────────────────────────── */}
       {allMembers.length === 0 && (
         <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:10,
-          padding:"12px 16px", marginBottom:12, fontSize:12, color:C.muted }}>
+          padding:"12px 16px", marginBottom:12, fontSize:12, color:C.muted, boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
           ⚠️ Complete the Team sheet to populate team member columns.
         </div>
       )}
       {allRows.length === 0 && (
         <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:10,
-          padding:"12px 16px", marginBottom:12, fontSize:12, color:C.muted }}>
+          padding:"12px 16px", marginBottom:12, fontSize:12, color:C.muted, boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
           ⚠️ Complete the Schedule sheet to auto-populate activity rows, or add rows manually below.
         </div>
       )}
 
       {/* ── Matrix table ──────────────────────────────────────────────────── */}
-      <div style={{ overflowX:"auto" }}>
+      <div style={{ overflow:"auto", border:`1px solid ${C.border}`, borderRadius:12, boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
         <table style={{ width:"100%", borderCollapse:"collapse", fontSize:12 }}>
           <thead>
             <tr style={{ background:C.surface2 }}>

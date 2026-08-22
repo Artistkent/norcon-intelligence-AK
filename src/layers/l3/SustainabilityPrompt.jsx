@@ -145,10 +145,11 @@ function SustainabilityModal({ activity, enabledDims, onRecord, onSkip }) {
 
   return (
     <div style={{ position:"fixed", inset:0, background:"rgba(0,0,0,0.7)", zIndex:1001,
-      display:"flex", alignItems:"center", justifyContent:"center", padding:20 }}>
+      display:"flex", alignItems:"center", justifyContent:"center", padding:20,
+      backdropFilter:"blur(2px)" }}>
       <div style={{ background:C.surface, border:`1px solid ${C.border}`,
         borderRadius:12, width:"100%", maxWidth:680, overflow:"hidden",
-        boxShadow:"0 24px 64px rgba(0,0,0,0.6)" }}>
+        boxShadow:"0 24px 48px -12px rgba(0,0,0,0.6)" }}>
 
         {/* Header */}
         <div style={{ background:"rgba(58,157,110,0.12)", borderBottom:`1px solid ${C.border}`,
@@ -271,7 +272,8 @@ function SustainabilityModal({ activity, enabledDims, onRecord, onSkip }) {
                 </button>
                 <button onClick={handleSubmit} disabled={!allAnswered}
                   style={{ flex:3, padding:"9px", borderRadius:8, border:"none",
-                    background: allAnswered ? C.accent : C.surface2,
+                    background: allAnswered ? "linear-gradient(135deg, #3A9D6E, #2E7D52)" : C.surface2,
+                    boxShadow: allAnswered ? "0 4px 12px rgba(58,157,110,0.3)" : "none",
                     color: allAnswered ? "#fff" : C.muted,
                     fontSize:12, fontWeight:700,
                     cursor: allAnswered ? "pointer" : "not-allowed",

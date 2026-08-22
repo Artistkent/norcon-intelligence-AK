@@ -71,7 +71,7 @@ export default function L3RACI({ raciData, teamMembers, member, activities, mile
       )}
 
       {rows.length > 0 && (
-        <div style={{ overflowX:"auto" }}>
+        <div style={{ overflowX:"auto", border:`1px solid ${C.border}`, borderRadius:12, boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
           <table style={{ width:"100%", borderCollapse:"collapse", fontSize:12 }}>
             <thead>
               <tr style={{ background:C.surface2 }}>
@@ -146,7 +146,7 @@ export default function L3RACI({ raciData, teamMembers, member, activities, mile
                         </button>
                       ) : canComplete(row.taskId) ? (
                         <button onClick={() => handleMarkDone(row.taskId)}
-                          style={{ padding:"3px 9px", background:C.accent, border:"none", borderRadius:6, color:"#fff", fontSize:10, fontWeight:700, cursor:"pointer" }}>
+                          style={{ padding:"3px 9px", background:"linear-gradient(135deg, #3A9D6E, #2E7D52)", border:"none", borderRadius:6, color:"#fff", fontSize:10, fontWeight:700, cursor:"pointer", boxShadow:"0 4px 12px rgba(58,157,110,0.3)" }}>
                           ✓ Mark Done
                         </button>
                       ) : (

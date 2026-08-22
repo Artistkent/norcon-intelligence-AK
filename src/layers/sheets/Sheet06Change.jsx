@@ -127,7 +127,8 @@ export default function Sheet06Change({ data, locked, loginCodes, allSheets, onU
         {TABS.map(([t,l])=>(
           <button key={t} onClick={()=>setActiveTab(t)}
             style={{padding:"5px 14px",borderRadius:8,border:"none",fontSize:12,fontWeight:600,
-              background:activeTab===t?C.accent:"none",color:activeTab===t?"#fff":C.muted,cursor:"pointer",position:"relative"}}>
+              background:activeTab===t?"linear-gradient(135deg, #3A9D6E, #2E7D52)":"none",color:activeTab===t?"#fff":C.muted,cursor:"pointer",position:"relative",
+              boxShadow:activeTab===t?"0 4px 12px rgba(58,157,110,0.3)":"none"}}>
             {l}
             {t==="pending"&&pendingCCRs.length>0&&activeTab!=="pending"&&(
               <span style={{position:"absolute",top:2,right:2,width:7,height:7,borderRadius:"50%",background:C.risk}}/>
@@ -143,7 +144,7 @@ export default function Sheet06Change({ data, locked, loginCodes, allSheets, onU
           <div style={{fontSize:10,fontWeight:700,color:C.muted,textTransform:"uppercase",letterSpacing:".5px",marginBottom:8}}>Change Requests (CCRs)</div>
           {majorChanges.length===0&&<div style={{color:C.muted,fontSize:12,marginBottom:16}}>No change requests yet. CCRs are raised during project delivery in L3.</div>}
           {majorChanges.map((c,i)=>(
-            <div key={c.id||i} style={{background:C.surface,border:`1px solid ${C.border}`,borderLeft:`3px solid ${(decColor[c.status]||C.muted)}`,borderRadius:10,padding:"12px 14px",marginBottom:10}}>
+            <div key={c.id||i} style={{background:C.surface,border:`1px solid ${C.border}`,borderLeft:`3px solid ${(decColor[c.status]||C.muted)}`,borderRadius:10,padding:"12px 14px",marginBottom:10,boxShadow:"0 2px 10px rgba(0,0,0,0.18)"}}>
               <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:10,flexWrap:"wrap"}}>
                 <span style={{fontFamily:"monospace",fontSize:12,color:C.accentL,fontWeight:700}}>{c.id}</span>
                 <span style={{fontSize:10,color:C.muted}}>{c.date}</span>
@@ -167,7 +168,7 @@ export default function Sheet06Change({ data, locked, loginCodes, allSheets, onU
           {minorChanges.length > 0 && (
             <div style={{marginTop:20}}>
               <div style={{fontSize:10,fontWeight:700,color:C.muted,textTransform:"uppercase",letterSpacing:".5px",marginBottom:8}}>Minor Updates ({minorChanges.length})</div>
-              <div style={{background:C.surface,border:`1px solid ${C.border}`,borderRadius:12,overflow:"hidden"}}>
+              <div style={{background:C.surface,border:`1px solid ${C.border}`,borderRadius:12,overflow:"hidden",boxShadow:"0 2px 10px rgba(0,0,0,0.18)"}}>
                 <div style={{display:"grid",gridTemplateColumns:"90px 130px 1fr",padding:"6px 12px",background:C.surface2,borderBottom:`1px solid ${C.border}`}}>
                   {["ID","Date / By","Description"].map(h=>(
                     <div key={h} style={{fontSize:9,fontWeight:700,color:C.muted,textTransform:"uppercase",letterSpacing:".4px"}}>{h}</div>
@@ -199,7 +200,7 @@ export default function Sheet06Change({ data, locked, loginCodes, allSheets, onU
           </div>
 
           {/* Acting-as selector */}
-          <div style={{background:C.surface2,border:`1px solid ${C.border}`,borderRadius:12,padding:"12px 14px",marginBottom:16,display:"flex",alignItems:"center",gap:12}}>
+          <div style={{background:C.surface2,border:`1px solid ${C.border}`,borderRadius:12,padding:"12px 14px",marginBottom:16,display:"flex",alignItems:"center",gap:12,boxShadow:"0 2px 10px rgba(0,0,0,0.18)"}}>
             <span style={{fontSize:11,color:C.dim,fontWeight:600,whiteSpace:"nowrap"}}>Acting as:</span>
             <select style={{...inp,maxWidth:280}} value={actingAs} onChange={e=>setActingAs(e.target.value)}>
               <option value="">Select your name…</option>
@@ -224,7 +225,7 @@ export default function Sheet06Change({ data, locked, loginCodes, allSheets, onU
             const isRejectOpen = rejectId===c.id;
 
             return (
-              <div key={c.id||i} style={{background:C.surface,border:`1px solid ${myCanReview||myCanApprove?C.accentL:C.border}`,borderRadius:12,padding:"14px 16px",marginBottom:12}}>
+              <div key={c.id||i} style={{background:C.surface,border:`1px solid ${myCanReview||myCanApprove?C.accentL:C.border}`,borderRadius:12,padding:"14px 16px",marginBottom:12,boxShadow:"0 2px 10px rgba(0,0,0,0.18)"}}>
                 <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:10,flexWrap:"wrap"}}>
                   <span style={{fontFamily:"monospace",fontSize:12,color:C.accentL,fontWeight:700}}>{c.id}</span>
                   <span style={{fontSize:10,color:C.muted}}>{c.date}</span>
@@ -283,7 +284,7 @@ export default function Sheet06Change({ data, locked, loginCodes, allSheets, onU
                   <div style={{display:"flex",gap:8,paddingTop:10,borderTop:`1px solid ${C.border}`,flexWrap:"wrap"}}>
                     {myCanReview&&!isRejectOpen&&(
                       <button onClick={()=>actionChange(c.id,"reviewed")}
-                        style={{padding:"6px 16px",background:C.accentL,border:"none",borderRadius:8,color:"#fff",fontSize:12,fontWeight:700,cursor:"pointer"}}>
+                        style={{padding:"6px 16px",background:"linear-gradient(135deg, #3A9D6E, #2E7D52)",border:"none",borderRadius:8,color:"#fff",fontSize:12,fontWeight:700,cursor:"pointer",boxShadow:"0 4px 12px rgba(58,157,110,0.3)"}}>
                         ✓ Mark Reviewed
                       </button>
                     )}
@@ -329,7 +330,7 @@ export default function Sheet06Change({ data, locked, loginCodes, allSheets, onU
             Change requests raised in L3 are routed to the designated reviewer first, then to the approver.
             Approval itself takes place here in L2.
           </div>
-          <div style={{background:C.surface,border:`1px solid ${C.border}`,borderRadius:10,overflow:"hidden"}}>
+          <div style={{background:C.surface,border:`1px solid ${C.border}`,borderRadius:10,overflow:"hidden",boxShadow:"0 2px 10px rgba(0,0,0,0.18)"}}>
             <table style={{borderCollapse:"collapse",width:"100%"}}>
               <thead>
                 <tr style={{background:C.surface2}}>

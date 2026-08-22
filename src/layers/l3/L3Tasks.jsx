@@ -79,7 +79,7 @@ export default function L3Tasks({ state, activities, milestones, member, raciDat
       </div>
 
       {/* Table */}
-      <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:12, overflow:"hidden" }}>
+      <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:12, overflow:"hidden", boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
 
         {/* Header */}
         <div style={{ display:"grid", gridTemplateColumns:COLS,
@@ -157,8 +157,8 @@ export default function L3Tasks({ state, activities, milestones, member, raciDat
                           onMarkComplete(item._id, item.itemType, true);
                         }
                       }}
-                      style={{ padding:"4px 10px", background:C.accent, border:"none",
-                        borderRadius:8, color:"#fff", fontSize:10, fontWeight:700, cursor:"pointer", whiteSpace:"nowrap" }}>
+                      style={{ padding:"4px 10px", background:"linear-gradient(135deg, #3A9D6E, #2E7D52)", border:"none",
+                        borderRadius:8, color:"#fff", fontSize:10, fontWeight:700, cursor:"pointer", whiteSpace:"nowrap", boxShadow:"0 4px 12px rgba(58,157,110,0.3)" }}>
                       ✓ Mark Complete
                     </button>
                   )

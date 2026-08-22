@@ -240,10 +240,22 @@ function TierSelect({ onSelect, onBack }) {
             {Object.entries(TIERS).map(([key,t]) => (
               <button key={key} onClick={()=>onSelect(key)}
                 style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:12,
-                  padding:"24px 20px", cursor:"pointer", textAlign:"left", transition:"border-color .15s" }}
-                onMouseEnter={e=>e.currentTarget.style.borderColor=C.accentL}
-                onMouseLeave={e=>e.currentTarget.style.borderColor=C.border}>
-                <div style={{ fontSize:28, marginBottom:10 }}>{t.icon}</div>
+                  padding:"24px 20px", cursor:"pointer", textAlign:"left", transition:"all .2s ease",
+                  boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}
+                onMouseEnter={e=>{
+                  e.currentTarget.style.borderColor=C.accentL;
+                  e.currentTarget.style.transform="translateY(-3px)";
+                  e.currentTarget.style.boxShadow="0 10px 28px rgba(58,157,110,0.22)";
+                }}
+                onMouseLeave={e=>{
+                  e.currentTarget.style.borderColor=C.border;
+                  e.currentTarget.style.transform="translateY(0)";
+                  e.currentTarget.style.boxShadow="0 2px 10px rgba(0,0,0,0.18)";
+                }}>
+                <div style={{ width:48, height:48, borderRadius:12, marginBottom:12,
+                  display:"flex", alignItems:"center", justifyContent:"center", fontSize:24,
+                  background:"linear-gradient(135deg, rgba(58,157,110,0.22), rgba(58,157,110,0.08))",
+                  border:`1px solid ${C.accentL}33` }}>{t.icon}</div>
                 <div style={{ fontSize:16, fontWeight:700, color:C.sage, marginBottom:6 }}>{t.label}</div>
                 <div style={{ fontSize:12, color:C.muted, lineHeight:1.6, marginBottom:14 }}>{t.desc}</div>
                 <div style={{ display:"flex", flexDirection:"column", gap:4 }}>
@@ -333,7 +345,8 @@ function PMSetup({ tier, onConfirm, onBack }) {
           <div style={{ fontSize:18, fontWeight:700, color:C.sage, marginBottom:6 }}>{tierCfg.label} Project Setup</div>
           <div style={{ fontSize:12, color:C.muted, lineHeight:1.6 }}>Give your project a name and code, then register the Project Manager.</div>
         </div>
-        <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:12, padding:"24px 28px" }}>
+        <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:12, padding:"24px 28px",
+          boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
           <div style={{ fontSize:10, fontWeight:700, color:C.accentL, textTransform:"uppercase", letterSpacing:".6px", marginBottom:12 }}>Project Details</div>
           <div style={{ marginBottom:16 }}>
             <label style={{ display:"block", fontSize:11, fontWeight:700, color:C.dim, textTransform:"uppercase", letterSpacing:".5px", marginBottom:7 }}>Project Name</label>
@@ -379,9 +392,9 @@ function PMSetup({ tier, onConfirm, onBack }) {
             )}
           </div>
           <button onClick={handleConfirm} disabled={!codeReady}
-            style={{ width:"100%", padding:"12px", background:codeReady?C.accent:"#23553A", border:"none", borderRadius:10,
+            style={{ width:"100%", padding:"12px", background:codeReady?"linear-gradient(135deg, #3A9D6E, #2E7D52)":"#23553A", border:"none", borderRadius:10,
               color:"#fff", fontSize:13, fontWeight:700, cursor:codeReady?"pointer":"not-allowed",
-              boxShadow:codeReady?`0 4px 16px ${C.accent}44`:"none", transition:"all .2s" }}>Enter Project Setup →</button>
+              boxShadow:codeReady?"0 4px 12px rgba(58,157,110,0.3)":"none", transition:"all .2s" }}>Enter Project Setup →</button>
         </div>
         <div style={{ textAlign:"center", marginTop:14, fontSize:11, color:C.muted }}>
           <span style={{ color:C.dim }}>{tierCfg.label} tier</span>{" · "}{tierCfg.sheets.length} sheets active{" · "}<span style={{ color:C.accentL }}>PM · Full Access</span>
@@ -406,7 +419,7 @@ function PipelineTracker({ stage, statusText }) {
   if (activeIdx === -1) return null;
   return (
     <div style={{ background:C.surface2, border:`1px solid ${C.accentL}44`, borderRadius:12,
-      padding:"14px 16px", marginTop:12 }}>
+      padding:"14px 16px", marginTop:12, boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
       {PIPELINE_STEPS.map((step, i) => {
         const done   = i < activeIdx;
         const active = i === activeIdx;
@@ -473,8 +486,10 @@ function ReviewModal({ sheets, tier, intermediateDoc, onUpdate, onClose }) {
   const cell = { background:"transparent", border:"none", color:C.sage, fontSize:11,
     padding:"6px 8px", outline:"none", width:"100%", fontFamily:"inherit" };
   const th = { padding:"7px 8px", textAlign:"left", fontWeight:700, fontSize:9, color:C.muted,
-    textTransform:"uppercase", letterSpacing:".4px", borderBottom:`1px solid ${C.border}`, whiteSpace:"nowrap" };
+    textTransform:"uppercase", letterSpacing:".4px", borderBottom:`1px solid ${C.border}`, whiteSpace:"nowrap",
+    background:C.surface2 };
   const td = { borderBottom:`1px solid ${C.border}22` };
+  const tableWrap = { border:`1px solid ${C.border}`, borderRadius:12, overflow:"hidden" };
 
   const Section = ({ title, count, children }) => (
     <div style={{ marginBottom:24 }}>
@@ -534,7 +549,7 @@ function ReviewModal({ sheets, tier, intermediateDoc, onUpdate, onClose }) {
       display:"flex", alignItems:"center", justifyContent:"center", padding:20 }}>
       <div onClick={e=>e.stopPropagation()} style={{ background:C.bg, border:`1px solid ${C.border}`, borderRadius:14,
         width:"100%", maxWidth:1000, maxHeight:"90vh", display:"flex", flexDirection:"column",
-        boxShadow:"0 20px 60px rgba(0,0,0,0.6)" }}>
+        boxShadow:"0 24px 48px -12px rgba(0,0,0,0.6)" }}>
 
         <div style={{ padding:"18px 24px 0", borderBottom:`1px solid ${C.border}`, flexShrink:0 }}>
           <div style={{ display:"flex", alignItems:"flex-start", justifyContent:"space-between", marginBottom:12 }}>
@@ -609,6 +624,7 @@ function ReviewModal({ sheets, tier, intermediateDoc, onUpdate, onClose }) {
 
           <Section title="Team" count={team.length}>
             {team.length===0 ? <EmptyNote/> : (
+              <div style={tableWrap}>
               <table style={{ width:"100%", borderCollapse:"collapse", fontSize:11 }}>
                 <thead><tr>{["Name","Role","Login Code",""].map(h=><th key={h} style={th}>{h}</th>)}</tr></thead>
                 <tbody>
@@ -622,11 +638,13 @@ function ReviewModal({ sheets, tier, intermediateDoc, onUpdate, onClose }) {
                   ))}
                 </tbody>
               </table>
+              </div>
             )}
           </Section>
 
           <Section title="Schedule — Activities" count={acts.length}>
             {acts.length===0 ? <EmptyNote/> : (
+              <div style={tableWrap}>
               <table style={{ width:"100%", borderCollapse:"collapse", fontSize:11 }}>
                 <thead><tr>{["Activity","Phase","Start","End",""].map(h=><th key={h} style={th}>{h}</th>)}</tr></thead>
                 <tbody>
@@ -641,11 +659,13 @@ function ReviewModal({ sheets, tier, intermediateDoc, onUpdate, onClose }) {
                   ))}
                 </tbody>
               </table>
+              </div>
             )}
           </Section>
 
           <Section title="Schedule — Milestones" count={miles.length}>
             {miles.length===0 ? <EmptyNote/> : (
+              <div style={tableWrap}>
               <table style={{ width:"100%", borderCollapse:"collapse", fontSize:11 }}>
                 <thead><tr>{["Milestone","Phase","Target Date",""].map(h=><th key={h} style={th}>{h}</th>)}</tr></thead>
                 <tbody>
@@ -659,11 +679,13 @@ function ReviewModal({ sheets, tier, intermediateDoc, onUpdate, onClose }) {
                   ))}
                 </tbody>
               </table>
+              </div>
             )}
           </Section>
 
           <Section title="Risks" count={risks.length}>
             {risks.length===0 ? <EmptyNote/> : (
+              <div style={tableWrap}>
               <table style={{ width:"100%", borderCollapse:"collapse", fontSize:11 }}>
                 <thead><tr>{["Risk","Category","Likelihood","Impact","Response",""].map(h=><th key={h} style={th}>{h}</th>)}</tr></thead>
                 <tbody>
@@ -679,6 +701,7 @@ function ReviewModal({ sheets, tier, intermediateDoc, onUpdate, onClose }) {
                   ))}
                 </tbody>
               </table>
+              </div>
             )}
           </Section>
 
@@ -686,6 +709,7 @@ function ReviewModal({ sheets, tier, intermediateDoc, onUpdate, onClose }) {
             <>
               <Section title="Stakeholders" count={stakeholders.length}>
                 {stakeholders.length===0 ? <EmptyNote/> : (
+                  <div style={tableWrap}>
                   <table style={{ width:"100%", borderCollapse:"collapse", fontSize:11 }}>
                     <thead><tr>{["Name","Category",""].map(h=><th key={h} style={th}>{h}</th>)}</tr></thead>
                     <tbody>
@@ -698,11 +722,13 @@ function ReviewModal({ sheets, tier, intermediateDoc, onUpdate, onClose }) {
                       ))}
                     </tbody>
                   </table>
+                  </div>
                 )}
               </Section>
 
               <Section title="Benefits" count={benefits.length}>
                 {benefits.length===0 ? <EmptyNote/> : (
+                  <div style={tableWrap}>
                   <table style={{ width:"100%", borderCollapse:"collapse", fontSize:11 }}>
                     <thead><tr>{["Benefit Name","Category","Owner",""].map(h=><th key={h} style={th}>{h}</th>)}</tr></thead>
                     <tbody>
@@ -716,6 +742,7 @@ function ReviewModal({ sheets, tier, intermediateDoc, onUpdate, onClose }) {
                       ))}
                     </tbody>
                   </table>
+                  </div>
                 )}
               </Section>
             </>
@@ -1595,7 +1622,8 @@ Return ONLY JSON, no markdown: {"suggestions":["item1","item2","item3","item4","
           </div>
 
           <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:12, padding:"18px 22px",
-            flex:1, minHeight:0, display:"flex", flexDirection:"column", overflow:"hidden" }}>
+            flex:1, minHeight:0, display:"flex", flexDirection:"column", overflow:"hidden",
+            boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
             <div style={{ display:"flex", gap:6, marginBottom:14, flexShrink:0 }}>
               {["file","text"].map(m => (
                 <button key={m} onClick={()=>setUploadMode(m)}
@@ -1612,18 +1640,20 @@ Return ONLY JSON, no markdown: {"suggestions":["item1","item2","item3","item4","
   <div>
     {/* The drop zone - now only selects files, doesn't process */}
     <DragAndDropFile handleFileSelect={handleFileSelect}>
-      <div style={{ 
-        display: "block", 
-        padding: "22px 14px", 
+      <div style={{
+        display: "block",
+        padding: "22px 14px",
         border: `1.5px dashed ${selectedFiles.length ? C.accentL : C.border}`,
-        borderRadius:12, 
-        cursor: "pointer", 
-        textAlign: "center", 
-        fontSize: 12, 
-        color: selectedFiles.length ? C.accentL : C.muted, 
+        borderRadius:12,
+        cursor: "pointer",
+        textAlign: "center",
+        fontSize: 12,
+        color: selectedFiles.length ? C.accentL : C.muted,
         background: selectedFiles.length ? C.accentL + "11" : C.surface2,
         transition: "all 0.2s"
-      }}>
+      }}
+      onMouseEnter={e => { if (!selectedFiles.length) { e.currentTarget.style.borderColor = C.accentL; e.currentTarget.style.background = C.accentL + "0d"; } }}
+      onMouseLeave={e => { if (!selectedFiles.length) { e.currentTarget.style.borderColor = C.border; e.currentTarget.style.background = C.surface2; } }}>
         <input 
           type="file" 
           multiple 
@@ -1675,14 +1705,14 @@ Return ONLY JSON, no markdown: {"suggestions":["item1","item2","item3","item4","
           width: "100%",
           marginTop: 10,
           padding: "10px",
-          background: C.accent,
+          background: "linear-gradient(135deg, #3A9D6E, #2E7D52)",
           border: "none",
           borderRadius:9,
           color: "#fff",
           fontSize: 13,
           fontWeight: 700,
           cursor: "pointer",
-          boxShadow: `0 4px 12px ${C.accent}44`,
+          boxShadow: "0 4px 12px rgba(58,157,110,0.3)",
           transition: "all 0.2s"
         }}
         onMouseEnter={e => e.currentTarget.style.transform = "scale(1.02)"}
@@ -1698,9 +1728,10 @@ Return ONLY JSON, no markdown: {"suggestions":["item1","item2","item3","item4","
                     placeholder="Paste your project brief, notes, or summary…"
                     style={{ ...inp, minHeight:100, resize:"none", lineHeight:1.5 }}/>
                   <button onClick={handleTextExtract} disabled={!pasteText.trim()||extracting}
-                    style={{ width:"100%", marginTop:8, padding:"9px", background:pasteText.trim()&&!extracting?C.accent:"#23553A",
+                    style={{ width:"100%", marginTop:8, padding:"9px", background:pasteText.trim()&&!extracting?"linear-gradient(135deg, #3A9D6E, #2E7D52)":"#23553A",
                       border:"none", borderRadius:9, color:"#fff", fontSize:12, fontWeight:700,
-                      cursor:pasteText.trim()&&!extracting?"pointer":"not-allowed" }}>
+                      cursor:pasteText.trim()&&!extracting?"pointer":"not-allowed",
+                      boxShadow:pasteText.trim()&&!extracting?"0 4px 12px rgba(58,157,110,0.3)":"none" }}>
                     {extracting ? `⚡ ${aiStatus||"Processing…"}` : "⚡ Extract Information"}
                   </button>
                 </div>
@@ -1733,9 +1764,9 @@ Return ONLY JSON, no markdown: {"suggestions":["item1","item2","item3","item4","
               style={{ padding:"10px 16px", background:"none", border:`1px solid ${C.border}`,
                 borderRadius:9, color:C.muted, fontSize:12, cursor:"pointer" }}>← Back</button>
             <button onClick={enterWizard}
-              style={{ flex:1, padding:"12px", background:C.accent, border:"none", borderRadius:10,
+              style={{ flex:1, padding:"12px", background:"linear-gradient(135deg, #3A9D6E, #2E7D52)", border:"none", borderRadius:10,
                 color:"#fff", fontSize:13, fontWeight:700, cursor:"pointer",
-                boxShadow:`0 4px 16px ${C.accent}44` }}>
+                boxShadow:"0 4px 12px rgba(58,157,110,0.3)" }}>
               {fileList.length > 0 ? "Continue →" : "Skip — Build with AI Assistant →"}
             </button>
           </div>
@@ -1850,7 +1881,8 @@ Return ONLY JSON, no markdown: {"suggestions":["item1","item2","item3","item4","
                           onKeyDown={e=>{if(e.key==="Enter"&&customRoleInput.trim()){addTeamRole(customRoleInput.trim());setCustomRoleInput("");}}}
                           placeholder="Add a role not listed…" style={{ ...inp, fontSize:11 }}/>
                         <button onClick={()=>{if(customRoleInput.trim()){addTeamRole(customRoleInput.trim());setCustomRoleInput("");}}}
-                          style={{ padding:"8px 14px", background:C.accent, border:"none", borderRadius:8, color:"#fff", fontSize:11, fontWeight:700, cursor:"pointer" }}>Add</button>
+                          style={{ padding:"8px 14px", background:"linear-gradient(135deg, #3A9D6E, #2E7D52)", border:"none", borderRadius:8, color:"#fff", fontSize:11, fontWeight:700, cursor:"pointer",
+                            boxShadow:"0 4px 12px rgba(58,157,110,0.3)" }}>Add</button>
                       </div>
                       {selected.length > 0 && (
                         <div style={{ fontSize:10, color:C.muted, marginTop:8 }}>
@@ -1922,8 +1954,9 @@ Return ONLY JSON, no markdown: {"suggestions":["item1","item2","item3","item4","
                             inp_el.value="";
                             fetchChipSuggestions(currentCluster.id, field.key);
                           }
-                        }} style={{ padding:"8px 14px", background:C.accent, border:"none", borderRadius:8,
-                          color:"#fff", fontSize:11, fontWeight:700, cursor:"pointer", flexShrink:0 }}>
+                        }} style={{ padding:"8px 14px", background:"linear-gradient(135deg, #3A9D6E, #2E7D52)", border:"none", borderRadius:8,
+                          color:"#fff", fontSize:11, fontWeight:700, cursor:"pointer", flexShrink:0,
+                          boxShadow:"0 4px 12px rgba(58,157,110,0.3)" }}>
                           Add
                         </button>
                       </div>
@@ -1995,8 +2028,9 @@ Return ONLY JSON, no markdown: {"suggestions":["item1","item2","item3","item4","
                   style={{ padding:"10px 16px", background:"none", border:`1px solid ${C.border}`,
                     borderRadius:9, color:C.muted, fontSize:12, cursor:"pointer" }}>← Back</button>
                 <button onClick={advanceWizard}
-                  style={{ flex:1, padding:"11px", background:C.accent, border:"none", borderRadius:10,
-                    color:"#fff", fontSize:13, fontWeight:700, cursor:"pointer" }}>
+                  style={{ flex:1, padding:"11px", background:"linear-gradient(135deg, #3A9D6E, #2E7D52)", border:"none", borderRadius:10,
+                    color:"#fff", fontSize:13, fontWeight:700, cursor:"pointer",
+                    boxShadow:"0 4px 12px rgba(58,157,110,0.3)" }}>
                   Continue →
                 </button>
               </div>
@@ -2054,10 +2088,12 @@ Return ONLY JSON, no markdown: {"suggestions":["item1","item2","item3","item4","
           return (
             <button key={id} onClick={()=>navigateToSheet(id)}
               style={{ display:"flex", alignItems:"center", gap:6, padding:"0 14px", height:40,
-                fontSize:11, fontWeight:600, background:"none", border:"none",
+                fontSize:11, fontWeight:600, background:active?"rgba(58,157,110,0.14)":"none",
+                border:"none", borderRadius:"9px 9px 0 0",
                 borderBottom:`2px solid ${active?C.accentL:"transparent"}`, color:active?C.sage:C.muted,
-                cursor:"pointer", whiteSpace:"nowrap" }}>
-              <div style={{ width:6, height:6, borderRadius:"50%", background:dot, flexShrink:0 }}/>
+                cursor:"pointer", whiteSpace:"nowrap", transition:"background .15s" }}>
+              <div style={{ width:6, height:6, borderRadius:"50%", background:dot, flexShrink:0,
+                boxShadow:active?`0 0 0 3px ${dot}22`:"none" }}/>
               {SHEET_LABELS[id]}
               {sheets[id]?.locked && <span style={{ fontSize:9, color:C.accentL }}>✓</span>}
             </button>
@@ -2079,20 +2115,23 @@ Return ONLY JSON, no markdown: {"suggestions":["item1","item2","item3","item4","
             style={{ padding:"6px 12px", background:"none", border:`1px solid ${C.border}`, borderRadius:8, color:C.dim, fontSize:11, cursor:"pointer" }}>Unlock to Edit</button>
         ) : (
           <button onClick={()=>{onSheetApprove(activeSheet);setDirtySheet(false);}}
-            style={{ padding:"6px 14px", background:C.accent, border:"none", borderRadius:8, color:"#fff", fontSize:11, fontWeight:700, cursor:"pointer" }}>Save Changes</button>
+            style={{ padding:"6px 14px", background:"linear-gradient(135deg, #3A9D6E, #2E7D52)", border:"none", borderRadius:8, color:"#fff", fontSize:11, fontWeight:700, cursor:"pointer",
+              boxShadow:"0 4px 12px rgba(58,157,110,0.3)" }}>Save Changes</button>
         )}
         {l3Unlocked && (
           state.project?.status === "active"
             ? (
               <button onClick={onLaunch}
-                style={{ padding:"6px 14px", background:"#3A9D6E", border:"none", borderRadius:8,
-                  color:"#fff", fontSize:11, fontWeight:700, cursor:"pointer" }}>
+                style={{ padding:"6px 14px", background:"linear-gradient(135deg, #3A9D6E, #2E7D52)", border:"none", borderRadius:8,
+                  color:"#fff", fontSize:11, fontWeight:700, cursor:"pointer",
+                  boxShadow:"0 4px 12px rgba(58,157,110,0.3)" }}>
                 ▶ Open Active Project
               </button>
             ) : (
               <button onClick={() => setShowLaunchConfirm(true)}
-                style={{ padding:"6px 14px", background:"#3A9D6E", border:"none", borderRadius:8,
-                  color:"#fff", fontSize:11, fontWeight:700, cursor:"pointer" }}>
+                style={{ padding:"6px 14px", background:"linear-gradient(135deg, #3A9D6E, #2E7D52)", border:"none", borderRadius:8,
+                  color:"#fff", fontSize:11, fontWeight:700, cursor:"pointer",
+                  boxShadow:"0 4px 12px rgba(58,157,110,0.3)" }}>
                 🚀 Launch Project →
               </button>
             )
@@ -2114,7 +2153,7 @@ Return ONLY JSON, no markdown: {"suggestions":["item1","item2","item3","item4","
             display:"flex", alignItems:"center", justifyContent:"center" }}>
           <div onClick={e => e.stopPropagation()}
             style={{ background:"#112B1C", border:"1px solid #23553A", borderRadius:14,
-              padding:28, maxWidth:400, width:"90%", boxShadow:"0 8px 40px #0009" }}>
+              padding:28, maxWidth:400, width:"90%", boxShadow:"0 24px 48px -12px rgba(0,0,0,0.6)" }}>
             <div style={{ fontSize:15, fontWeight:700, color:"#E8F3EC", marginBottom:10 }}>
               🚀 Launch Project
             </div>
@@ -2127,8 +2166,9 @@ Return ONLY JSON, no markdown: {"suggestions":["item1","item2","item3","item4","
             <div style={{ display:"flex", gap:10 }}>
               <button
                 onClick={() => { setShowLaunchConfirm(false); onLaunch(); }}
-                style={{ flex:1, padding:"10px", background:"#3A9D6E", border:"none",
-                  borderRadius:10, color:"#fff", fontSize:13, fontWeight:700, cursor:"pointer" }}>
+                style={{ flex:1, padding:"10px", background:"linear-gradient(135deg, #3A9D6E, #2E7D52)", border:"none",
+                  borderRadius:10, color:"#fff", fontSize:13, fontWeight:700, cursor:"pointer",
+                  boxShadow:"0 4px 12px rgba(58,157,110,0.3)" }}>
                 Yes, Launch
               </button>
               <button
@@ -2146,13 +2186,14 @@ Return ONLY JSON, no markdown: {"suggestions":["item1","item2","item3","item4","
         <div onClick={discardAndNav} style={{ position:"fixed", inset:0, background:"rgba(0,0,0,0.55)", zIndex:200,
           display:"flex", alignItems:"center", justifyContent:"center" }}>
           <div onClick={e=>e.stopPropagation()} style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:12,
-            padding:24, maxWidth:360, width:"90%", boxShadow:"0 8px 32px #0008" }}>
+            padding:24, maxWidth:360, width:"90%", boxShadow:"0 24px 48px -12px rgba(0,0,0,0.6)" }}>
             <div style={{ fontSize:14, fontWeight:700, color:C.sage, marginBottom:6 }}>Save Changes?</div>
             <div style={{ fontSize:12, color:C.muted, marginBottom:18, lineHeight:1.6 }}>
               You have unsaved changes on <strong style={{ color:C.dim }}>{SHEET_LABELS[activeSheet]}</strong>.
             </div>
             <div style={{ display:"flex", flexDirection:"column", gap:8 }}>
-              <button onClick={confirmSave} style={{ padding:"9px 14px", background:C.accent, border:"none", borderRadius:9, color:"#fff", fontSize:12, fontWeight:700, cursor:"pointer" }}>💾 Save Changes</button>
+              <button onClick={confirmSave} style={{ padding:"9px 14px", background:"linear-gradient(135deg, #3A9D6E, #2E7D52)", border:"none", borderRadius:9, color:"#fff", fontSize:12, fontWeight:700, cursor:"pointer",
+                boxShadow:"0 4px 12px rgba(58,157,110,0.3)" }}>💾 Save Changes</button>
               <button onClick={discardAndNav} style={{ padding:"9px 14px", background:"none", border:`1px solid ${C.risk}22`, borderRadius:9, color:C.muted, fontSize:12, cursor:"pointer" }}>Discard & Continue</button>
             </div>
           </div>

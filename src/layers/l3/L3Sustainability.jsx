@@ -118,7 +118,7 @@ function DimCard({ dimId, score, checks, evidence, selectedAreas }) {
   const areasToShow  = (selectedAreas && selectedAreas.length > 0) ? selectedAreas : meta.areas;
 
   return (
-    <div style={{ background:C.surface, border:`1px solid ${score!==null&&score!==undefined?meta.color+"44":C.border}`, borderRadius:12, padding:"14px 16px" }}>
+    <div style={{ background:C.surface, border:`1px solid ${score!==null&&score!==undefined?meta.color+"44":C.border}`, borderRadius:12, padding:"14px 16px", boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
       {/* Header */}
       <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:10 }}>
         <span style={{ fontSize:20 }}>{meta.icon}</span>
@@ -239,7 +239,7 @@ export default function L3Sustainability({ state, sustainData }) {
   return (
     <div style={{ padding:20, overflowY:"auto", height:"100%" }}>
       {/* Overall score */}
-      <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:12, padding:"20px 24px", marginBottom:16, display:"flex", alignItems:"center", gap:24 }}>
+      <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:12, padding:"20px 24px", marginBottom:16, display:"flex", alignItems:"center", gap:24, boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
         <OverallScore scores={dimScores}/>
         <div style={{ flex:1, borderLeft:`1px solid ${C.border}`, paddingLeft:24 }}>
           <div style={{ fontSize:12, color:C.dim, lineHeight:1.7 }}>
@@ -274,7 +274,7 @@ export default function L3Sustainability({ state, sustainData }) {
       {evidence.length > 0 && (
         <div style={{ marginTop:16 }}>
           <div style={{ fontSize:11, fontWeight:700, color:C.muted, textTransform:"uppercase", letterSpacing:".5px", marginBottom:8 }}>Recent Evidence</div>
-          <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:12, overflow:"hidden" }}>
+          <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:12, overflow:"hidden", boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
             {evidence.slice(-10).reverse().map((ev,i)=>{
               const meta = DIM_META[ev.dimId];
               return (

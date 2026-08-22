@@ -234,7 +234,7 @@ export default function Sheet03Schedule({ data, locked, project, loginCodes, onU
     <div style={{maxWidth:960}}>
       <div style={{display:"flex",gap:6,marginBottom:16,overflowX:"auto"}}>
         {Object.entries(phaseDesc).map(([phase,desc]) => (
-          <div key={phase} style={{background:C.surface,border:`1px solid ${C.border}`,borderRadius:9,padding:"7px 10px",minWidth:140,flexShrink:0}}>
+          <div key={phase} style={{background:C.surface,border:`1px solid ${C.border}`,borderRadius:9,padding:"7px 10px",minWidth:140,flexShrink:0,boxShadow:"0 2px 10px rgba(0,0,0,0.18)"}}>
             <div style={{fontSize:10,fontWeight:700,color:C.accentL,marginBottom:2}}>{phase}</div>
             <div style={{fontSize:10,color:C.muted,lineHeight:1.4}}>{desc}</div>
           </div>
@@ -245,7 +245,7 @@ export default function Sheet03Schedule({ data, locked, project, loginCodes, onU
       {activities.length===0 && <div style={{color:C.muted,fontSize:12,marginBottom:12}}>No activities yet. Add one below or upload a document in the Document Intelligence section.</div>}
 
       {activities.map((a,i) => (
-        <div key={i} style={{background:C.surface,border:`1px solid ${C.border}`,borderRadius:10,padding:"10px 12px",marginBottom:8}}>
+        <div key={i} style={{background:C.surface,border:`1px solid ${C.border}`,borderRadius:10,padding:"10px 12px",marginBottom:8,boxShadow:"0 2px 10px rgba(0,0,0,0.18)"}}>
           <div style={{display:"grid",gridTemplateColumns:"90px 1fr 1fr 1fr auto",gap:8,alignItems:"end"}}>
             <div><Lbl c="ID"/><EditableField value={a._id} disabled={readOnly} onChange={v=>updateActivity(i,"_id",v)} placeholder="ACT-001"/></div>
             <div><Lbl c="Activity Name"/><EditableField value={a.name} disabled={readOnly} onChange={v=>updateActivity(i,"name",v)} placeholder="Activity description"/></div>
@@ -274,7 +274,7 @@ export default function Sheet03Schedule({ data, locked, project, loginCodes, onU
       {milestones.length===0 && <div style={{color:C.muted,fontSize:12,marginBottom:12}}>No milestones yet.</div>}
 
       {milestones.map((m,i) => (
-        <div key={i} style={{background:C.surface,border:`1px solid ${C.border}`,borderLeft:`3px solid ${C.milestone}`,borderRadius:10,padding:"10px 12px",marginBottom:8}}>
+        <div key={i} style={{background:C.surface,border:`1px solid ${C.border}`,borderLeft:`3px solid ${C.milestone}`,borderRadius:10,padding:"10px 12px",marginBottom:8,boxShadow:"0 2px 10px rgba(0,0,0,0.18)"}}>
           <div style={{display:"grid",gridTemplateColumns:"90px 1fr 1fr 150px 140px auto",gap:8,alignItems:"end"}}>
             <div><Lbl c="ID"/><EditableField value={m._id} disabled={readOnly} onChange={v=>updateMilestone(i,"_id",v)} placeholder="MS-001"/></div>
             <div><Lbl c="Milestone Name"/><EditableField value={m.name} disabled={readOnly} onChange={v=>updateMilestone(i,"name",v)} placeholder="Milestone name"/></div>

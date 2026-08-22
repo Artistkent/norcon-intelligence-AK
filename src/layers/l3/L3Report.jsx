@@ -78,7 +78,8 @@ function buildProjectContext(state,project,charter,activities,milestones,risks,d
 function GridCard({ title, icon, children }) {
   return (
     <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:12,
-      display:"flex", flexDirection:"column", height:"100%", minHeight:0, overflow:"hidden", boxSizing:"border-box" }}>
+      display:"flex", flexDirection:"column", height:"100%", minHeight:0, overflow:"hidden", boxSizing:"border-box",
+      boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
       <div style={{ display:"flex", alignItems:"center", gap:8, padding:"12px 16px",
         borderBottom:`1px solid ${C.border}`, flexShrink:0 }}>
         <span style={{ fontSize:15 }}>{icon}</span>
@@ -376,7 +377,7 @@ Write these sections in full:
           const s   = (ccr.status||"pending").toLowerCase();
           const col = s==="approved"?C.activity:s==="rejected"?C.risk:s==="reviewed"?"#3a9ce0":C.milestone;
           return (
-            <div key={ccr.id||i} style={{ border:`1px solid ${C.border}`, borderLeft:`3px solid ${col}`, borderRadius:10, padding:"9px 11px", marginBottom:7, background:C.surface2 }}>
+            <div key={ccr.id||i} style={{ border:`1px solid ${C.border}`, borderLeft:`3px solid ${col}`, borderRadius:10, padding:"9px 11px", marginBottom:7, background:C.surface2, boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
               <div style={{ display:"flex", alignItems:"center", gap:7, marginBottom:5, flexWrap:"wrap" }}>
                 <span style={{ fontFamily:"monospace", fontSize:11, color:C.accentL, fontWeight:700 }}>{ccr.id}</span>
                 <span style={{ fontSize:10, color:C.muted }}>{ccr.date}</span>
@@ -449,7 +450,7 @@ Write these sections in full:
           const openActs = (r.actions||[]).filter(a=>!a.done).length;
           const lastRev  = (r.reviewHistory||[]).length>0?r.reviewHistory[r.reviewHistory.length-1]:null;
           return (
-            <div key={r._id||i} style={{ border:`1px solid ${C.border}`, borderLeft:`3px solid ${isClosed?C.muted:col}`, borderRadius:10, padding:"9px 11px", marginBottom:7, background:C.surface2, opacity:isClosed?0.65:1 }}>
+            <div key={r._id||i} style={{ border:`1px solid ${C.border}`, borderLeft:`3px solid ${isClosed?C.muted:col}`, borderRadius:10, padding:"9px 11px", marginBottom:7, background:C.surface2, opacity:isClosed?0.65:1, boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
               <div style={{ display:"flex", alignItems:"center", gap:7, marginBottom:5, flexWrap:"wrap" }}>
                 <span style={{ fontFamily:"monospace", fontSize:11, color:C.accentL, fontWeight:700 }}>{r._id}</span>
                 <span style={{ fontSize:10, fontWeight:700, padding:"2px 7px", borderRadius:14, background:(isClosed?C.muted:col)+"22", color:isClosed?C.muted:col, border:`1px solid ${isClosed?C.muted:col}44` }}>
@@ -546,7 +547,7 @@ Write these sections in full:
           </div>
         )}
         <button onClick={generateWorkbook} disabled={busy}
-          style={{ width:"100%", padding:"10px", background:busy&&genState==="workbook"?C.surface2:C.accent, color:"#fff", border:"none", borderRadius:10, fontSize:13, fontWeight:700, cursor:busy?"not-allowed":"pointer", display:"flex", alignItems:"center", justifyContent:"center", gap:8, marginTop:"auto" }}>
+          style={{ width:"100%", padding:"10px", background:busy&&genState==="workbook"?C.surface2:"linear-gradient(135deg, #3A9D6E, #2E7D52)", color:"#fff", border:"none", borderRadius:10, fontSize:13, fontWeight:700, cursor:busy?"not-allowed":"pointer", display:"flex", alignItems:"center", justifyContent:"center", gap:8, marginTop:"auto", boxShadow:busy&&genState==="workbook"?"none":"0 4px 12px rgba(58,157,110,0.3)" }}>
           {busy&&genState==="workbook"
             ? <><div style={{ width:13,height:13,border:"2px solid rgba(255,255,255,.3)",borderTopColor:"#fff",borderRadius:"50%",animation:"spin .8s linear infinite" }}/>{genStep}</>
             : "📊 Download Project Workbook"}
@@ -572,7 +573,7 @@ Write these sections in full:
           </div>
         )}
         <button onClick={generateReport} disabled={busy}
-          style={{ width:"100%", padding:"10px", background:busy&&genState==="report"?C.surface2:C.accent, color:"#fff", border:"none", borderRadius:10, fontSize:13, fontWeight:700, cursor:busy?"not-allowed":"pointer", display:"flex", alignItems:"center", justifyContent:"center", gap:8, marginTop:"auto" }}>
+          style={{ width:"100%", padding:"10px", background:busy&&genState==="report"?C.surface2:"linear-gradient(135deg, #3A9D6E, #2E7D52)", color:"#fff", border:"none", borderRadius:10, fontSize:13, fontWeight:700, cursor:busy?"not-allowed":"pointer", display:"flex", alignItems:"center", justifyContent:"center", gap:8, marginTop:"auto", boxShadow:busy&&genState==="report"?"none":"0 4px 12px rgba(58,157,110,0.3)" }}>
           {busy&&genState==="report"
             ? <><div style={{ width:13,height:13,border:"2px solid rgba(255,255,255,.3)",borderTopColor:"#fff",borderRadius:"50%",animation:"spin .8s linear infinite" }}/>{reportMsg}</>
             : "📄 Generate Project Report (.docx)"}

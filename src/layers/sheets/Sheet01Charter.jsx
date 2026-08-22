@@ -208,7 +208,7 @@ export default function Sheet01Charter({ data, locked, onUpdate }) {
       )}
 
       {benefits.map((b, bi) => (
-        <div key={b._id} style={{ background:C.surface, border:`1px solid ${C.border}`, borderLeft:`4px solid ${C.milestone}`, borderRadius:12, padding:"14px 16px", marginBottom:14 }}>
+        <div key={b._id} style={{ background:C.surface, border:`1px solid ${C.border}`, borderLeft:`4px solid ${C.milestone}`, borderRadius:12, padding:"16px 18px", marginBottom:14, boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
 
           {/* Benefit header */}
           <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:12 }}>
@@ -262,7 +262,7 @@ export default function Sheet01Charter({ data, locked, onUpdate }) {
             )}
 
             {b.objectives.map((o, oi) => (
-              <div key={o._id} style={{ background:C.surface2, border:`1px solid ${C.border}`, borderLeft:`3px solid ${C.accentL}`, borderRadius:9, padding:"10px 12px", marginBottom:8 }}>
+              <div key={o._id} style={{ background:C.surface2, border:`1px solid ${C.border}`, borderLeft:`3px solid ${C.accentL}`, borderRadius:9, padding:"10px 12px", marginBottom:8, boxShadow:"0 1px 6px rgba(0,0,0,0.12)" }}>
                 <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:8 }}>
                   <div style={{ fontFamily:"monospace", fontSize:10, color:C.accentL }}>{o._id}</div>
                   {!locked && b.objectives.length > 0 && (

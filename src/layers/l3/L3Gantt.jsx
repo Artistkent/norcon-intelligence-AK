@@ -120,7 +120,7 @@ export default function L3Gantt({ activities, milestones, member, onStateChange 
       )}
 
       {allItems.length>0 && (
-        <div style={{border:`1px solid ${C.border}`,borderRadius:12,overflow:"hidden"}}>
+        <div style={{border:`1px solid ${C.border}`,borderRadius:12,overflow:"hidden",boxShadow:"0 2px 10px rgba(0,0,0,0.18)"}}>
           <div style={{overflowX:"auto"}}>
             <div style={{minWidth:180+totalDays*DAY_W}}>
 
@@ -254,7 +254,7 @@ export default function L3Gantt({ activities, milestones, member, onStateChange 
                                   style={{background:C.surface2,border:`1px solid ${C.border}`,borderRadius:6,color:C.sage,fontSize:11,padding:"4px 8px",outline:"none"}}/>
                               </div>
                               <button onClick={()=>saveEdit(item._id,item.itemType)}
-                                style={{padding:"5px 14px",background:C.accent,border:"none",borderRadius:6,color:"#fff",fontSize:11,fontWeight:700,cursor:"pointer",marginTop:10}}>
+                                style={{padding:"5px 14px",background:"linear-gradient(135deg, #3A9D6E, #2E7D52)",border:"none",borderRadius:6,color:"#fff",fontSize:11,fontWeight:700,cursor:"pointer",marginTop:10,boxShadow:"0 4px 12px rgba(58,157,110,0.3)"}}>
                                 Save
                               </button>
                               <button onClick={()=>setEditing(null)}

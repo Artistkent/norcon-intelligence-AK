@@ -67,13 +67,13 @@ function PendingUpdatesPanel({ pendingUpdates, onApprove, onReject }) {
 
   return (
     <div style={{ background:"rgba(224,92,92,0.06)", border:`1px solid ${C.risk}44`, borderRadius:12,
-      padding:"14px 16px", marginBottom:20 }}>
+      padding:"14px 16px", marginBottom:20, boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
       <div style={{ fontSize:11, fontWeight:700, color:C.risk, marginBottom:10 }}>
         ⏳ {pending.length} pending team update{pending.length>1?"s":""} awaiting your review
       </div>
       {pending.map(u => (
         <div key={u.id} style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:9,
-          padding:"10px 12px", marginBottom:8 }}>
+          padding:"10px 12px", marginBottom:8, boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
           <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:6, flexWrap:"wrap" }}>
             <span style={{ fontFamily:"monospace", fontSize:10, color:C.accentL }}>{u.targetId}</span>
             <span style={{ fontSize:9, padding:"1px 7px", borderRadius:14, background:C.milestone+"22",
@@ -101,8 +101,8 @@ function PendingUpdatesPanel({ pendingUpdates, onApprove, onReject }) {
           ) : (
             <div style={{ display:"flex", gap:8 }}>
               <button onClick={()=>onApprove(u.id)}
-                style={{ padding:"5px 14px", background:C.accent, border:"none", borderRadius:6,
-                  color:"#fff", fontSize:11, fontWeight:700, cursor:"pointer" }}>✓ Approve</button>
+                style={{ padding:"5px 14px", background:"linear-gradient(135deg, #3A9D6E, #2E7D52)", border:"none", borderRadius:6,
+                  color:"#fff", fontSize:11, fontWeight:700, cursor:"pointer", boxShadow:"0 4px 12px rgba(58,157,110,0.3)" }}>✓ Approve</button>
               <button onClick={()=>setRejectId(u.id)}
                 style={{ padding:"5px 12px", background:"none", border:`1px solid ${C.risk}`, borderRadius:6,
                   color:C.risk, fontSize:11, cursor:"pointer" }}>✕ Reject</button>
@@ -252,7 +252,7 @@ export default function Sheet05Risks({ data, locked, loginCodes, onUpdate }) {
       {/* ── Transitions log ── */}
       {transitions.length > 0 && (
         <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:10,
-          padding:"10px 14px", marginBottom:16 }}>
+          padding:"10px 14px", marginBottom:16, boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
           <div style={{ fontSize:10, fontWeight:700, color:C.muted, textTransform:"uppercase",
             letterSpacing:".4px", marginBottom:8 }}>Risk–Issue Transition Log ({transitions.length})</div>
           {transitions.map((t,i)=>(
@@ -276,7 +276,8 @@ export default function Sheet05Risks({ data, locked, loginCodes, onUpdate }) {
         {[["risks",`Risk Register (${risks.length})`],["issues",`Issues Register (${issues.length})`]].map(([t,l])=>(
           <button key={t} onClick={()=>setActiveTab(t)}
             style={{ padding:"5px 16px", borderRadius:8, border:"none", fontSize:12, fontWeight:600,
-              background:activeTab===t?C.accent:"none", color:activeTab===t?"#fff":C.muted, cursor:"pointer" }}>
+              background:activeTab===t?"linear-gradient(135deg, #3A9D6E, #2E7D52)":"none", color:activeTab===t?"#fff":C.muted, cursor:"pointer",
+              boxShadow:activeTab===t?"0 4px 12px rgba(58,157,110,0.3)":"none" }}>
             {l}
           </button>
         ))}
@@ -315,7 +316,7 @@ export default function Sheet05Risks({ data, locked, loginCodes, onUpdate }) {
             const fieldDisabled = locked || isClosed || isMat;
             return (
               <div key={i} style={{ background:C.surface, border:`1px solid ${C.border}`,
-                borderLeft:`3px solid ${isMat?C.opp:rag}`, borderRadius:10, padding:"12px 14px", marginBottom:10 }}>
+                borderLeft:`3px solid ${isMat?C.opp:rag}`, borderRadius:10, padding:"12px 14px", marginBottom:10, boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
                 <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:10, flexWrap:"wrap" }}>
                   <span style={{ fontFamily:"monospace", fontSize:11, color:C.muted }}>{r._id}</span>
                   {/* Type badge */}
@@ -450,7 +451,7 @@ export default function Sheet05Risks({ data, locked, loginCodes, onUpdate }) {
             const issueReadOnly = locked || iss.status === "Resolved";
             return (
               <div key={i} style={{ background:C.surface, border:`1px solid ${C.border}`,
-                borderLeft:`3px solid ${col}`, borderRadius:10, padding:"12px 14px", marginBottom:10 }}>
+                borderLeft:`3px solid ${col}`, borderRadius:10, padding:"12px 14px", marginBottom:10, boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
                 <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:10, flexWrap:"wrap" }}>
                   <span style={{ fontFamily:"monospace", fontSize:11, color:C.muted }}>{iss._id}</span>
                   <span style={{ fontSize:9, fontWeight:700, padding:"2px 8px", borderRadius:20,

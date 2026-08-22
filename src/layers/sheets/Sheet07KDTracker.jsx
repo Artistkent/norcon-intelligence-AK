@@ -108,7 +108,7 @@ export default function Sheet07KDTracker({ data, locked, allSheets, onUpdate }) 
       )}
 
       {deliverables.map((d, di) => (
-        <div key={d._id} style={{ background:C.surface, border:`1px solid ${C.border}`, borderLeft:`3px solid ${C.accentL}`, borderRadius:12, padding:"14px 16px", marginBottom:12 }}>
+        <div key={d._id} style={{ background:C.surface, border:`1px solid ${C.border}`, borderLeft:`3px solid ${C.accentL}`, borderRadius:12, padding:"16px 18px", marginBottom:12, boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
 
           {/* Deliverable header */}
           <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:12 }}>
@@ -159,7 +159,7 @@ export default function Sheet07KDTracker({ data, locked, allSheets, onUpdate }) 
             )}
 
             {d.kpis.map((k, ki) => (
-              <div key={k._id} style={{ background:C.surface2, border:`1px solid ${C.border}`, borderRadius:9, padding:"10px 12px", marginBottom:8 }}>
+              <div key={k._id} style={{ background:C.surface2, border:`1px solid ${C.border}`, borderRadius:9, padding:"10px 12px", marginBottom:8, boxShadow:"0 1px 6px rgba(0,0,0,0.12)" }}>
                 <div style={{ display:"flex", alignItems:"center", gap:6, marginBottom:8 }}>
                   <span style={{ fontFamily:"monospace", fontSize:10, color:C.dim }}>{k._id}</span>
                   {!locked && (

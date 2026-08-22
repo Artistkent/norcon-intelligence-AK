@@ -49,14 +49,14 @@ export default function Sheet09Comms({ data, locked, allSheets, onUpdate }) {
       </div>
 
       {comms.length===0&&(
-        <div style={{background:C.surface,border:`1px solid ${C.border}`,borderRadius:10,padding:"16px",marginBottom:12,textAlign:"center"}}>
+        <div style={{background:C.surface,border:`1px solid ${C.border}`,borderRadius:10,padding:"16px",marginBottom:12,textAlign:"center",boxShadow:"0 2px 10px rgba(0,0,0,0.18)"}}>
           <div style={{color:C.muted,fontSize:12,marginBottom:8}}>No communications planned yet.</div>
           <div style={{fontSize:11,color:C.muted}}>Complete Sheet 08 (Stakeholders) to auto-populate this plan.</div>
         </div>
       )}
 
       {comms.map((c,i)=>(
-        <div key={i} style={{background:C.surface,border:`1px solid ${C.border}`,borderRadius:10,padding:"12px 14px",marginBottom:8}}>
+        <div key={i} style={{background:C.surface,border:`1px solid ${C.border}`,borderRadius:10,padding:"12px 14px",marginBottom:8,boxShadow:"0 2px 10px rgba(0,0,0,0.18)"}}>
           <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:10}}>
             <span style={{fontSize:12,fontWeight:700,color:C.sage}}>{c.stakeholderName||"Stakeholder"}</span>
             {c.category&&<span style={{fontSize:10,color:C.muted}}>{c.category}</span>}

@@ -78,11 +78,12 @@ export default function CCRPopup({ change, existingCCRs, onSubmit, onAddToExisti
     <div style={{
       position:"fixed", inset:0, background:"rgba(0,0,0,0.7)", zIndex:1000,
       display:"flex", alignItems:"center", justifyContent:"center", padding:20,
+      backdropFilter:"blur(2px)",
     }}>
       <div style={{
         background:C.surface, border:`1px solid ${C.border}`, borderRadius:12,
         width:"100%", maxWidth:520, overflow:"hidden",
-        boxShadow:"0 20px 60px rgba(0,0,0,0.5)",
+        boxShadow:"0 24px 48px -12px rgba(0,0,0,0.6)",
       }}>
 
         {/* Header */}
@@ -277,7 +278,7 @@ export default function CCRPopup({ change, existingCCRs, onSubmit, onAddToExisti
               Log as Minor Update
             </button>
             <button onClick={handleSubmit}
-              style={{ flex:2, padding:"9px", background:C.accent, border:"none", borderRadius:9, color:"#fff", fontSize:12, fontWeight:700, cursor:"pointer" }}>
+              style={{ flex:2, padding:"9px", background:"linear-gradient(135deg, #3A9D6E, #2E7D52)", border:"none", borderRadius:9, color:"#fff", fontSize:12, fontWeight:700, cursor:"pointer", boxShadow:"0 4px 12px rgba(58,157,110,0.3)" }}>
               Submit Change Request →
             </button>
           </div>

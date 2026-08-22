@@ -68,7 +68,8 @@ function ElementCard({ el, onStateChange }){
       border: `1px solid ${isAccepted ? C.activity : isRejected ? C.risk : C.border}`,
       borderRadius:12, padding:"12px 14px", marginBottom:8,
       display:"flex", gap:10, alignItems:"flex-start",
-      opacity: isRejected ? 0.3 : 1, transition:"all .2s"
+      opacity: isRejected ? 0.3 : 1, transition:"all .2s",
+      boxShadow:"0 2px 10px rgba(0,0,0,0.18)"
     }}>
       <div style={{ width:3, borderRadius:4, background:t.color||C.accent, alignSelf:"stretch", flexShrink:0 }}/>
       <div style={{ flex:1, minWidth:0 }}>
@@ -144,7 +145,8 @@ function CharterPanel({ charter }){
     const empty = !value || value === "null";
     return (
       <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:9,
-        padding:"10px 12px", gridColumn: full ? "1/-1" : undefined }}>
+        padding:"10px 12px", gridColumn: full ? "1/-1" : undefined,
+        boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
         <div style={{ fontSize:9, fontWeight:700, textTransform:"uppercase", letterSpacing:".5px",
           color:C.muted, marginBottom:4 }}>{label}</div>
         <div style={{ fontSize:12, color: empty ? C.muted : C.sage,
@@ -183,7 +185,8 @@ function CharterPanel({ charter }){
           </div>
           {c.objectives.map((o,i) => (
             <div key={i} style={{ background:C.surface, border:`1px solid ${C.border}`,
-              borderRadius:10, padding:"11px 13px", marginBottom:8 }}>
+              borderRadius:10, padding:"11px 13px", marginBottom:8,
+              boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
               <div style={{ fontFamily:"monospace", fontSize:9, color:C.muted, marginBottom:3 }}>
                 OBJ-{String(i+1).padStart(3,"0")}
               </div>
@@ -739,7 +742,8 @@ DOCUMENT:
             <div style={{ display:"flex", flex:1, flexDirection:"column", padding:14, overflowY:"auto", gap:10 }}>
               {file ? (
                 <div style={{ background:C.surface2, border:`1px solid ${C.border}`, borderRadius:9,
-                  padding:10, display:"flex", alignItems:"center", gap:8 }}>
+                  padding:10, display:"flex", alignItems:"center", gap:8,
+                  boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
                   <span style={{ fontSize:18 }}>
                     {file.name.endsWith(".pdf") ? "📕" : (file.name.endsWith(".docx")||file.name.endsWith(".doc")) ? "📘" : "📄"}
                   </span>
@@ -752,14 +756,17 @@ DOCUMENT:
                     style={{ background:"none", border:"none", color:C.muted, cursor:"pointer", fontSize:14 }}>✕</button>
                 </div>
               ) : (
-                <div style={{ border:`2px dashed ${dragover ? C.accent : C.border}`, borderRadius:10,
+                <div style={{ border:`2px dashed ${dragover ? C.accentL : C.border}`, borderRadius:12,
                   padding:"24px 12px", textAlign:"center", cursor:"pointer", display:"flex",
-                  flexDirection:"column", alignItems:"center", gap:8,
-                  background: dragover ? "rgba(58,157,110,0.07)" : "transparent" }}
+                  flexDirection:"column", alignItems:"center", gap:8, transition:"all .2s ease",
+                  background: dragover ? "rgba(58,157,110,0.1)" : C.surface2,
+                  boxShadow: dragover ? "0 0 0 3px rgba(58,157,110,0.15)" : "none" }}
                   onClick={() => fileRef.current?.click()}
                   onDragOver={e => { e.preventDefault(); setDragover(true); }}
                   onDragLeave={() => setDragover(false)}
-                  onDrop={e => { e.preventDefault(); setDragover(false); if(e.dataTransfer.files[0]) setFile(e.dataTransfer.files[0]); }}>
+                  onDrop={e => { e.preventDefault(); setDragover(false); if(e.dataTransfer.files[0]) setFile(e.dataTransfer.files[0]); }}
+                  onMouseEnter={e => { if (!dragover) e.currentTarget.style.borderColor = C.accentL + "88"; }}
+                  onMouseLeave={e => { if (!dragover) e.currentTarget.style.borderColor = C.border; }}>
                   <input ref={fileRef} type="file" accept=".pdf,.docx,.doc,.txt"
                     style={{ display:"none" }} onChange={e => { if(e.target.files[0]) setFile(e.target.files[0]); }}/>
                   <div style={{ fontSize:28, opacity:.6 }}>📂</div>
@@ -816,10 +823,11 @@ DOCUMENT:
           )}
 
           <button onClick={runAnalysis} disabled={!isReady || loading}
-            style={{ margin:"12px 14px", padding:10, background: isReady ? C.accent : "#23553A",
+            style={{ margin:"12px 14px", padding:10, background: isReady ? "linear-gradient(135deg, #3A9D6E, #2E7D52)" : "#23553A",
               color:"#fff", border:"none", borderRadius:9, fontSize:12, fontWeight:700,
               cursor: isReady ? "pointer" : "not-allowed", opacity: isReady ? 1 : 0.5,
-              display:"flex", alignItems:"center", justifyContent:"center", gap:7, flexShrink:0 }}>
+              display:"flex", alignItems:"center", justifyContent:"center", gap:7, flexShrink:0,
+              boxShadow: isReady ? "0 4px 12px rgba(58,157,110,0.3)" : "none" }}>
             ⚡ Extract Project Elements
           </button>
         </div>
@@ -877,9 +885,10 @@ DOCUMENT:
             </button>
             {onSendToPersonalisation && elements.length > 0 && (
               <button onClick={() => onSendToPersonalisation(charter, elements.filter(e => e._state !== "rejected"))}
-                style={{ padding:"5px 14px", background:C.accent, border:"none",
+                style={{ padding:"5px 14px", background:"linear-gradient(135deg, #3A9D6E, #2E7D52)", border:"none",
                   borderRadius:6, color:"#fff", fontSize:10, fontWeight:700, cursor:"pointer",
-                  textTransform:"uppercase", letterSpacing:".4px" }}>
+                  textTransform:"uppercase", letterSpacing:".4px",
+                  boxShadow:"0 4px 12px rgba(58,157,110,0.3)" }}>
                 Send to Personalisation Layer →
               </button>
             )}
@@ -922,7 +931,8 @@ DOCUMENT:
       {toast && (
         <div style={{ position:"fixed", bottom:16, right:16, background:"#2a1515",
           border:`1px solid ${C.risk}`, borderRadius:9, padding:"10px 14px",
-          fontSize:11, color:"#ff9e9e", maxWidth:340, zIndex:100, lineHeight:1.5 }}>
+          fontSize:11, color:"#ff9e9e", maxWidth:340, zIndex:100, lineHeight:1.5,
+          boxShadow:"0 12px 32px rgba(0,0,0,0.45)" }}>
           {toast}
         </div>
       )}

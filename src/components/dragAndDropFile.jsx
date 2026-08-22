@@ -71,14 +71,16 @@ class DragAndDropFile extends Component {
         ref={this.dropRef}
       >
         {this.state.dragging &&
-          <div 
+          <div
             style={{
-              border: 'dashed grey 4px',
-              backgroundColor: 'rgba(255,255,255,.8)',
+              border: '2px dashed #4DB882',
+              borderRadius: 12,
+              backgroundColor: 'rgba(58,157,110,0.14)',
+              boxShadow: '0 0 0 3px rgba(58,157,110,0.18)',
               position: 'absolute',
               top: 0,
               bottom: 0,
-              left: 0, 
+              left: 0,
               right: 0,
               zIndex: 9999,
               // FIX 2: Modern centering directly on the overlay container
@@ -87,10 +89,10 @@ class DragAndDropFile extends Component {
             }}
           >
             {/* FIX 3: Removed redundant nesting divs. Sizing & styling applied directly here */}
-            <div 
+            <div
               style={{
                 textAlign: 'center',
-                color: 'grey',
+                color: '#4DB882',
                 fontWeight: 'bold',
                 // Uses container width query safely bounded by clamp
                 fontSize: 'clamp(18px, 6cqi, 48px)'

@@ -573,7 +573,7 @@ export default function L3IntegratedBaseline({ state, activities, milestones, me
           <div style={sectionLabel}>Cost Overview</div>
 
           {phaseSpend.length > 0 ? (
-            <div style={{ background:C.surface2, border:`1px solid ${C.border}`, borderRadius:12, padding:"10px 12px", marginBottom:12 }}>
+            <div style={{ background:C.surface2, border:`1px solid ${C.border}`, borderRadius:12, padding:"10px 12px", marginBottom:12, boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
               <div style={{ fontSize:9, fontWeight:700, color:C.muted, marginBottom:8, textTransform:"uppercase", letterSpacing:".4px" }}>Spend by Phase</div>
               {phaseSpend.map(({ phase, planned, actual }, i) => (
                 <div key={i} style={{ marginBottom:8 }}>
@@ -594,7 +594,7 @@ export default function L3IntegratedBaseline({ state, activities, milestones, me
             <div style={{ fontSize:11, color:C.muted, fontStyle:"italic", marginBottom:12 }}>No planned costs entered yet.</div>
           )}
 
-          <div style={{ background:C.surface2, border:`1px solid ${C.border}`, borderRadius:12, padding:"10px 12px" }}>
+          <div style={{ background:C.surface2, border:`1px solid ${C.border}`, borderRadius:12, padding:"10px 12px", boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
             <div style={{ fontSize:9, fontWeight:700, color:C.muted, marginBottom:10, textTransform:"uppercase", letterSpacing:".4px" }}>Cost Summary</div>
             {[["Total Planned",totalPlanned,C.accentL],["Total Actual",totalActual,C.milestone]].map(([lbl,val,col]) => (
               <div key={lbl} style={{ marginBottom:10 }}>
@@ -624,10 +624,10 @@ export default function L3IntegratedBaseline({ state, activities, milestones, me
           {expLog.length === 0 ? (
             <div style={{ fontSize:11, color:C.muted, fontStyle:"italic" }}>No expenditure logged yet. Use the form below to add entries.</div>
           ) : (
-            <div style={{ overflowX:"auto" }}>
+            <div style={{ overflowX:"auto", border:`1px solid ${C.border}`, borderRadius:12, boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
               <table style={{ borderCollapse:"collapse", width:"100%", fontSize:11 }}>
                 <thead>
-                  <tr>
+                  <tr style={{ background:C.surface2 }}>
                     {["ID","Activity","Date","Amount £","Description","Ref", canEdit?"":""].map((h,i) => (
                       <th key={i} style={{ padding:"4px 8px", fontSize:9, fontWeight:700, color:C.muted, textTransform:"uppercase", textAlign:"left", borderBottom:`1px solid ${C.border}`, whiteSpace:"nowrap" }}>{h}</th>
                     ))}
@@ -700,7 +700,7 @@ export default function L3IntegratedBaseline({ state, activities, milestones, me
               </div>
             ))}
             <button onClick={addExp}
-              style={{ padding:"6px 16px", background:C.accent, border:"none", borderRadius:8, color:"#fff", fontSize:11, fontWeight:700, cursor:"pointer", alignSelf:"end", whiteSpace:"nowrap" }}>
+              style={{ padding:"6px 16px", background:"linear-gradient(135deg, #3A9D6E, #2E7D52)", border:"none", borderRadius:8, color:"#fff", fontSize:11, fontWeight:700, cursor:"pointer", alignSelf:"end", whiteSpace:"nowrap", boxShadow:"0 4px 12px rgba(58,157,110,0.3)" }}>
               + Log
             </button>
           </div>

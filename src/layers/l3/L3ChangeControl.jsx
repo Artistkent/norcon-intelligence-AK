@@ -45,7 +45,8 @@ export default function L3ChangeControl({ changes, approvers, member }) {
         ].map(([t, l]) => (
           <button key={t} onClick={() => setActiveTab(t)}
             style={{ padding:"6px 16px", borderRadius:8, border:"none", fontSize:12, fontWeight:600,
-              background: activeTab===t ? C.accent : "none",
+              background: activeTab===t ? "linear-gradient(135deg, #3A9D6E, #2E7D52)" : "none",
+              boxShadow: activeTab===t ? "0 4px 12px rgba(58,157,110,0.3)" : "none",
               color: activeTab===t ? "#fff" : C.muted, cursor:"pointer" }}>
             {l}
           </button>

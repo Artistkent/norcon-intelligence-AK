@@ -96,7 +96,7 @@ function BenefitsOverview({ benefits, deliverables }) {
 
         return (
           <div key={b._id} style={{ background:C.surface, border:`1px solid ${C.border}`,
-            borderLeft:`4px solid ${C.milestone}`, borderRadius:12, padding:"14px 16px", marginBottom:16 }}>
+            borderLeft:`4px solid ${C.milestone}`, borderRadius:12, padding:"14px 16px", marginBottom:16, boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
 
             {/* Benefit header */}
             <div style={{ display:"flex", alignItems:"flex-start", gap:12, marginBottom:12 }}>
@@ -137,7 +137,7 @@ function BenefitsOverview({ benefits, deliverables }) {
 
                   return (
                     <div key={o._id} style={{ background:C.surface2, border:`1px solid ${C.border}`,
-                      borderLeft:`3px solid ${C.accentL}`, borderRadius:9, padding:"10px 12px", marginBottom:8 }}>
+                      borderLeft:`3px solid ${C.accentL}`, borderRadius:9, padding:"10px 12px", marginBottom:8, boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
                       <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:5, flexWrap:"wrap" }}>
                         <span style={{ fontFamily:"monospace", fontSize:10, color:C.accentL }}>{o._id}</span>
                         {o.targetDate && <span style={{ fontSize:10, color:C.muted }}>Due: {o.targetDate}</span>}
@@ -181,7 +181,7 @@ function BenefitsOverview({ benefits, deliverables }) {
 
       {/* Unlinked deliverables */}
       {unlinked.length > 0 && (
-        <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:12, padding:"12px 16px", marginTop:8 }}>
+        <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:12, padding:"12px 16px", marginTop:8, boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
           <SectionHeader title={`Deliverables not yet linked to an objective (${unlinked.length})`}/>
           {unlinked.map(d => (
             <div key={d._id} style={{ display:"flex", gap:8, padding:"4px 0", borderBottom:`1px solid ${C.border}22`, alignItems:"center" }}>
@@ -233,7 +233,7 @@ function KDTracker({ deliverables, benefits, canEdit, onUpdateActual }) {
 
         return (
           <div key={d._id} style={{ background:C.surface, border:`1px solid ${C.border}`,
-            borderLeft:`3px solid ${overCol}`, borderRadius:12, padding:"14px 16px", marginBottom:12 }}>
+            borderLeft:`3px solid ${overCol}`, borderRadius:12, padding:"14px 16px", marginBottom:12, boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
 
             {/* Deliverable header */}
             <div style={{ display:"flex", alignItems:"flex-start", gap:10, marginBottom:12 }}>
@@ -258,10 +258,10 @@ function KDTracker({ deliverables, benefits, canEdit, onUpdateActual }) {
             {!kpis.length
               ? <div style={{ fontSize:11, color:C.muted, fontStyle:"italic" }}>No KPIs defined. Add them in L2 → Sheet 07.</div>
               : (
-                <div style={{ background:C.surface2, borderRadius:9, border:`1px solid ${C.border}`, overflow:"hidden" }}>
+                <div style={{ background:C.surface, borderRadius:12, border:`1px solid ${C.border}`, overflow:"hidden" }}>
                   {/* Header row */}
                   <div style={{ display:"grid", gridTemplateColumns:"1.8fr 90px 90px 110px 90px 110px 100px",
-                    padding:"6px 12px", borderBottom:`1px solid ${C.border}` }}>
+                    padding:"6px 12px", borderBottom:`1px solid ${C.border}`, background:C.surface2 }}>
                     {["KPI","Baseline","Target","Actual","Achievement","Frequency","Owner"].map(h => (
                       <div key={h} style={{ fontSize:9, fontWeight:700, color:C.muted, textTransform:"uppercase", letterSpacing:".4px" }}>{h}</div>
                     ))}
@@ -337,7 +337,7 @@ function LessonsLearned({ benefits, canEdit, onUpdateLesson }) {
       </div>
       {benefits.map((b, bi) => (
         <div key={b._id} style={{ background:C.surface, border:`1px solid ${C.border}`,
-          borderLeft:`4px solid ${C.accentL}`, borderRadius:12, padding:"14px 16px", marginBottom:12 }}>
+          borderLeft:`4px solid ${C.accentL}`, borderRadius:12, padding:"14px 16px", marginBottom:12, boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
           <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:10 }}>
             <span style={{ fontFamily:"monospace", fontSize:11, color:C.milestone, fontWeight:700 }}>{b._id}</span>
             <span style={{ fontSize:13, fontWeight:600, color:C.sage }}>{b.name || "—"}</span>

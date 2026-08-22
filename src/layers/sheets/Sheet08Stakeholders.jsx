@@ -296,7 +296,7 @@ export default function Sheet08Stakeholders({ data, locked, loginCodes, onUpdate
 
         return (
           <div key={s._id||idx} style={{ background:C.surface, border:`1px solid ${C.border}`,
-            borderLeft:`3px solid ${seg.color}`, borderRadius:12, marginBottom:10, overflow:"hidden" }}>
+            borderLeft:`3px solid ${seg.color}`, borderRadius:12, marginBottom:10, overflow:"hidden", boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
 
             {/* Collapsed header */}
             <div style={{ display:"flex", alignItems:"center", gap:8, padding:"10px 14px",
@@ -482,7 +482,7 @@ export default function Sheet08Stakeholders({ data, locked, loginCodes, onUpdate
         <div style={{ position:"fixed", inset:0, background:"rgba(0,0,0,0.7)", zIndex:1000,
           display:"flex", alignItems:"center", justifyContent:"center", padding:20 }}>
           <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:12,
-            padding:"20px 24px", width:"100%", maxWidth:460 }}>
+            padding:"20px 24px", width:"100%", maxWidth:460, boxShadow:"0 24px 48px -12px rgba(0,0,0,0.6)" }}>
             <div style={{ fontSize:13, fontWeight:700, color:C.sage, marginBottom:6 }}>
               Change status to <span style={{ color:STATUS_COLORS[statusModal.newStatus] }}>{statusModal.newStatus}</span>
             </div>
@@ -506,8 +506,8 @@ export default function Sheet08Stakeholders({ data, locked, loginCodes, onUpdate
                 style={{ flex:1, padding:"8px", background:"none", border:`1px solid ${C.border}`,
                   borderRadius:8, color:C.muted, fontSize:11, cursor:"pointer" }}>Cancel</button>
               <button onClick={confirmStatusChange}
-                style={{ flex:2, padding:"8px", background:C.accent, border:"none",
-                  borderRadius:8, color:"#fff", fontSize:12, fontWeight:700, cursor:"pointer" }}>
+                style={{ flex:2, padding:"8px", background:"linear-gradient(135deg, #3A9D6E, #2E7D52)", border:"none",
+                  borderRadius:8, color:"#fff", fontSize:12, fontWeight:700, cursor:"pointer", boxShadow:"0 4px 12px rgba(58,157,110,0.3)" }}>
                 Confirm
               </button>
             </div>
@@ -520,7 +520,7 @@ export default function Sheet08Stakeholders({ data, locked, loginCodes, onUpdate
         <div style={{ position:"fixed", inset:0, background:"rgba(0,0,0,0.7)", zIndex:1000,
           display:"flex", alignItems:"center", justifyContent:"center", padding:20 }}>
           <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:12,
-            padding:"20px 24px", width:"100%", maxWidth:520 }}>
+            padding:"20px 24px", width:"100%", maxWidth:520, boxShadow:"0 24px 48px -12px rgba(0,0,0,0.6)" }}>
             <div style={{ fontSize:13, fontWeight:700, color:C.sage, marginBottom:12 }}>Log Score Review</div>
             <div style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:12, marginBottom:12 }}>
               {[["power","Power",C.risk],["i","Interest",C.milestone],["inf","Influence",C.purple],["e","Ease",C.accentL]].map(([key,label,col])=>(
@@ -544,8 +544,8 @@ export default function Sheet08Stakeholders({ data, locked, loginCodes, onUpdate
                 style={{ flex:1, padding:"8px", background:"none", border:`1px solid ${C.border}`,
                   borderRadius:8, color:C.muted, fontSize:11, cursor:"pointer" }}>Cancel</button>
               <button onClick={submitReview}
-                style={{ flex:2, padding:"8px", background:C.accent, border:"none",
-                  borderRadius:8, color:"#fff", fontSize:12, fontWeight:700, cursor:"pointer" }}>
+                style={{ flex:2, padding:"8px", background:"linear-gradient(135deg, #3A9D6E, #2E7D52)", border:"none",
+                  borderRadius:8, color:"#fff", fontSize:12, fontWeight:700, cursor:"pointer", boxShadow:"0 4px 12px rgba(58,157,110,0.3)" }}>
                 Save Review
               </button>
             </div>

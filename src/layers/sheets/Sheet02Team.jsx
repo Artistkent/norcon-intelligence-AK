@@ -144,7 +144,7 @@ export default function Sheet02Team({ data, locked, loginCodes, project, onUpdat
       </div>
 
       {/* Governance hierarchy */}
-      <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:10, padding:"12px 16px", marginBottom:20 }}>
+      <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:10, padding:"14px 16px", marginBottom:20, boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
         <div style={{ fontSize:11, fontWeight:700, color:C.muted, textTransform:"uppercase", letterSpacing:".5px", marginBottom:10 }}>Governance Hierarchy</div>
         <div style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:8 }}>
           {[
@@ -169,7 +169,7 @@ export default function Sheet02Team({ data, locked, loginCodes, project, onUpdat
 
       {members.map((m,i) => (
         <div key={i} style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:10, padding:"12px 14px", marginBottom:8,
-          borderLeft:i===0?`3px solid ${C.accentL}`:`3px solid ${C.border}` }}>
+          borderLeft:i===0?`3px solid ${C.accentL}`:`3px solid ${C.border}`, boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
           <div style={{ display:"flex", alignItems:"center", gap:10, marginBottom:10 }}>
             <div style={{ fontFamily:"monospace", fontSize:12, color:C.accentL, fontWeight:700, background:C.surface2, padding:"4px 10px", borderRadius:8, border:`1px solid ${C.border}` }}>
               {m.loginCode || "—"}
@@ -253,7 +253,7 @@ export default function Sheet02Team({ data, locked, loginCodes, project, onUpdat
           const hasCode  = !!u.loginCode;
           return (
             <div key={u.id||i} style={{ background:C.surface, border:`1px solid ${C.border}`,
-              borderLeft:`3px solid ${typeInfo.color}`, borderRadius:10, padding:"12px 14px", marginBottom:8 }}>
+              borderLeft:`3px solid ${typeInfo.color}`, borderRadius:10, padding:"12px 14px", marginBottom:8, boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
               <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:10 }}>
                 <span style={{ fontSize:9, fontWeight:700, padding:"2px 8px", borderRadius:14,
                   background:typeInfo.color+"22", color:typeInfo.color, border:`1px solid ${typeInfo.color}44` }}>
@@ -293,8 +293,9 @@ export default function Sheet02Team({ data, locked, loginCodes, project, onUpdat
               </div>
               <div style={{ fontSize:10, color:C.muted, marginBottom:10 }}>{typeInfo.desc}</div>
               <button onClick={()=>generateExCode(i)}
-                style={{ padding:"6px 14px", background:hasCode?"none":C.accent,
+                style={{ padding:"6px 14px", background:hasCode?"none":"linear-gradient(135deg, #3A9D6E, #2E7D52)",
                   border:`1px solid ${hasCode?C.border:C.accent}`, borderRadius:8,
+                  boxShadow:hasCode?"none":"0 4px 12px rgba(58,157,110,0.3)",
                   color:hasCode?C.muted:"#fff", fontSize:11, fontWeight:600, cursor:"pointer" }}>
                 {hasCode ? "↻ Regenerate Login Code" : "Generate Login Code"}
               </button>
@@ -319,7 +320,7 @@ export default function Sheet02Team({ data, locked, loginCodes, project, onUpdat
       </div>
 
       {/* Rights model */}
-      <div style={{ marginTop:4, background:C.surface, border:`1px solid ${C.border}`, borderRadius:10, padding:"12px 16px" }}>
+      <div style={{ marginTop:4, background:C.surface, border:`1px solid ${C.border}`, borderRadius:10, padding:"14px 16px", boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
         <div style={{ fontSize:11, fontWeight:700, color:C.muted, textTransform:"uppercase", letterSpacing:".5px", marginBottom:8 }}>Rights Model</div>
         <div style={{ fontSize:12, color:C.dim, lineHeight:1.6 }}>
           Rights are tied to Element IDs via the RACI matrix — not to registers.

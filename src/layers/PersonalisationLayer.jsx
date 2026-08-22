@@ -105,8 +105,9 @@ export default function PersonalisationLayer({ state, onSheetUpdate, onSheetAppr
               <div key={s.id} onClick={() => accessible && onSheetNav(s.id)}
                 style={{ display:"flex", alignItems:"center", gap:8, padding:"8px 14px",
                   cursor: accessible ? "pointer" : "not-allowed",
-                  background: active ? C.surface2 : "transparent",
-                  borderLeft: active ? `2px solid ${C.accentL}` : "2px solid transparent",
+                  background: active ? "rgba(58,157,110,0.14)" : "transparent",
+                  borderRadius: active ? "0 9px 9px 0" : 0,
+                  borderLeft: active ? `3px solid ${C.accentL}` : "3px solid transparent",
                   opacity: accessible ? 1 : 0.4, transition:"background .15s" }}>
                 <div style={{ width:6, height:6, borderRadius:"50%", background:stCfg.dot, flexShrink:0 }}/>
                 <span style={{ fontSize:12, color: active ? C.sage : C.dim, flex:1 }}>{s.label}</span>
@@ -170,8 +171,9 @@ export default function PersonalisationLayer({ state, onSheetUpdate, onSheetAppr
               </button>
             ) : (
               <button onClick={() => onSheetApprove(current)}
-                style={{ padding:"7px 14px", background:C.accent, border:"none",
-                  borderRadius:8, color:"#fff", fontSize:11, fontWeight:700, cursor:"pointer" }}>
+                style={{ padding:"7px 14px", background:"linear-gradient(135deg, #3A9D6E, #2E7D52)", border:"none",
+                  borderRadius:8, color:"#fff", fontSize:11, fontWeight:700, cursor:"pointer",
+                  boxShadow:"0 4px 12px rgba(58,157,110,0.3)" }}>
                 Approve & Lock
               </button>
             )}
@@ -205,23 +207,26 @@ export default function PersonalisationLayer({ state, onSheetUpdate, onSheetAppr
               <span style={{ fontSize:11, color:C.muted }}>{currentIdx + 1} / {SHEETS.length}</span>
               {!nextSheet && onLaunch && (
                 <button onClick={onLaunch}
-                  style={{ padding:"8px 20px", background:"#3A9D6E", border:"none", borderRadius:9,
+                  style={{ padding:"8px 20px", background:"linear-gradient(135deg, #3A9D6E, #2E7D52)", border:"none", borderRadius:9,
                     color:"#fff", fontSize:12, fontWeight:700, cursor:"pointer",
-                    display:"flex", alignItems:"center", gap:6 }}>
+                    display:"flex", alignItems:"center", gap:6,
+                    boxShadow:"0 4px 12px rgba(58,157,110,0.3)" }}>
                   💾 Save &amp; Launch Project →
                 </button>
               )}
               {onGoToL3 && approvedCount > 0 && nextSheet && (
-                <button onClick={onGoToL3} style={{ padding:"5px 12px", background:C.accent, color:"#fff", border:"none", borderRadius:8, fontSize:11, fontWeight:700, cursor:"pointer" }}>
+                <button onClick={onGoToL3} style={{ padding:"5px 12px", background:"linear-gradient(135deg, #3A9D6E, #2E7D52)", color:"#fff", border:"none", borderRadius:8, fontSize:11, fontWeight:700, cursor:"pointer",
+                  boxShadow:"0 4px 12px rgba(58,157,110,0.3)" }}>
                   Go to Operating Layer →
                 </button>
               )}
             </div>
             <button onClick={handleNext} disabled={!nextSheet}
-              style={{ padding:"7px 16px", background: nextSheet ? C.accent : "none",
+              style={{ padding:"7px 16px", background: nextSheet ? "linear-gradient(135deg, #3A9D6E, #2E7D52)" : "none",
                 border:`1px solid ${nextSheet ? C.accent : C.border}`,
                 borderRadius:8, color: nextSheet ? "#fff" : C.muted, fontSize:12, fontWeight:700,
-                cursor: nextSheet ? "pointer" : "not-allowed", opacity: nextSheet ? 1 : 0.4 }}>
+                cursor: nextSheet ? "pointer" : "not-allowed", opacity: nextSheet ? 1 : 0.4,
+                boxShadow: nextSheet ? "0 4px 12px rgba(58,157,110,0.3)" : "none" }}>
               {nextSheet?.label || ""} {String.fromCharCode(8594)}
             </button>
           </div>

@@ -108,7 +108,7 @@ function ProposeModal({ type, targetId, targetType, member, onSubmit, onClose })
     <div style={{ position:"fixed", inset:0, background:"rgba(0,0,0,0.7)", zIndex:1000,
       display:"flex", alignItems:"center", justifyContent:"center", padding:20 }}>
       <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:12,
-        width:"100%", maxWidth:480, padding:"20px 24px" }}>
+        width:"100%", maxWidth:480, padding:"20px 24px", boxShadow:"0 24px 48px -12px rgba(0,0,0,0.6)" }}>
         <div style={{ fontSize:13, fontWeight:700, color:C.sage, marginBottom:4 }}>
           Propose {type==="review"?"Score Review":type==="status"?"Status Change":"Action Item"}
         </div>
@@ -150,7 +150,7 @@ function ProposeModal({ type, targetId, targetType, member, onSubmit, onClose })
         <div style={{ display:"flex", gap:8 }}>
           <button onClick={onClose} style={{ flex:1, padding:"8px", background:"none", border:`1px solid ${C.border}`, borderRadius:8, color:C.muted, fontSize:11, cursor:"pointer" }}>Cancel</button>
           <button onClick={handleSubmit}
-            style={{ flex:2, padding:"8px", background:C.accent, border:"none", borderRadius:8, color:"#fff", fontSize:12, fontWeight:700, cursor:"pointer" }}>
+            style={{ flex:2, padding:"8px", background:"linear-gradient(135deg, #3A9D6E, #2E7D52)", border:"none", borderRadius:8, color:"#fff", fontSize:12, fontWeight:700, cursor:"pointer", boxShadow:"0 4px 12px rgba(58,157,110,0.3)" }}>
             Submit Proposal →
           </button>
         </div>
@@ -170,7 +170,7 @@ function CCRPrefillModal({ source, item, onConfirm, onClose }) {
   );
   return (
     <div style={{ position:"fixed", inset:0, background:"rgba(0,0,0,0.7)", zIndex:1000, display:"flex", alignItems:"center", justifyContent:"center", padding:20 }}>
-      <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:12, width:"100%", maxWidth:520, padding:"20px 24px" }}>
+      <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:12, width:"100%", maxWidth:520, padding:"20px 24px", boxShadow:"0 24px 48px -12px rgba(0,0,0,0.6)" }}>
         <div style={{ fontSize:13, fontWeight:700, color:C.sage, marginBottom:4 }}>Raise Change Request</div>
         <div style={{ fontSize:11, color:C.muted, marginBottom:16 }}>
           Linked to {source==="risk"?"Risk":"Issue"} <span style={{ fontFamily:"monospace", color:C.accentL }}>{item._id}</span>
@@ -181,7 +181,7 @@ function CCRPrefillModal({ source, item, onConfirm, onClose }) {
         <div style={{ display:"flex", gap:8 }}>
           <button onClick={onClose} style={{ flex:1, padding:"8px", background:"none", border:`1px solid ${C.border}`, borderRadius:8, color:C.muted, fontSize:11, cursor:"pointer" }}>Cancel</button>
           <button onClick={()=>onConfirm({desc,justif})}
-            style={{ flex:2, padding:"8px", background:C.accent, border:"none", borderRadius:8, color:"#fff", fontSize:12, fontWeight:700, cursor:"pointer" }}>
+            style={{ flex:2, padding:"8px", background:"linear-gradient(135deg, #3A9D6E, #2E7D52)", border:"none", borderRadius:8, color:"#fff", fontSize:12, fontWeight:700, cursor:"pointer", boxShadow:"0 4px 12px rgba(58,157,110,0.3)" }}>
             Continue — select impact & priority →
           </button>
         </div>
@@ -242,7 +242,7 @@ function RiskCard({ risk, idx, canEdit, canPropose, onUpdate, onRaiseCCR, onClos
 
   return (
     <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderLeft:`3px solid ${borderColor}`,
-      borderRadius:12, marginBottom:10, opacity:isClosed?0.65:1 }}>
+      borderRadius:12, marginBottom:10, opacity:isClosed?0.65:1, boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
 
       {/* Collapsed header */}
       <div style={{ display:"flex", alignItems:"center", gap:8, padding:"10px 14px", cursor:"pointer" }}
@@ -328,7 +328,7 @@ function RiskCard({ risk, idx, canEdit, canPropose, onUpdate, onRaiseCCR, onClos
                   <input style={inp} value={newAction.text}    onChange={e=>setNewAction(p=>({...p,text:e.target.value}))}    placeholder="Action description"/>
                   <OwnerSelect value={newAction.owner} onChange={v=>setNewAction(p=>({...p,owner:v}))} teamNames={teamNames} placeholder="Owner"/>
                   <input style={inp} type="date" value={newAction.dueDate} onChange={e=>setNewAction(p=>({...p,dueDate:e.target.value}))}/>
-                  <button onClick={addAction} style={{ padding:"4px 10px", background:C.accent, border:"none", borderRadius:6, color:"#fff", fontSize:11, cursor:"pointer", whiteSpace:"nowrap" }}>+ Add</button>
+                  <button onClick={addAction} style={{ padding:"4px 10px", background:"linear-gradient(135deg, #3A9D6E, #2E7D52)", border:"none", borderRadius:6, color:"#fff", fontSize:11, cursor:"pointer", whiteSpace:"nowrap", boxShadow:"0 4px 12px rgba(58,157,110,0.3)" }}>+ Add</button>
                 </div>
               ) : (
                 <button onClick={()=>onPropose?.("action", risk)}
@@ -380,7 +380,7 @@ function RiskCard({ risk, idx, canEdit, canPropose, onUpdate, onRaiseCCR, onClos
                     New score: {(parseInt(reviewL)||1)*(parseInt(reviewI)||1)}{" "}
                     <Badge label={String((parseInt(reviewL)||1)*(parseInt(reviewI)||1))} color={ragColor(riskType,reviewL,reviewI)} small/>
                   </span>
-                  <button onClick={submitReview} style={{ marginLeft:"auto", padding:"5px 14px", background:C.accent, border:"none", borderRadius:6, color:"#fff", fontSize:11, cursor:"pointer" }}>Save Review</button>
+                  <button onClick={submitReview} style={{ marginLeft:"auto", padding:"5px 14px", background:"linear-gradient(135deg, #3A9D6E, #2E7D52)", border:"none", borderRadius:6, color:"#fff", fontSize:11, cursor:"pointer", boxShadow:"0 4px 12px rgba(58,157,110,0.3)" }}>Save Review</button>
                 </div>
               </div>
             )}
@@ -494,7 +494,7 @@ function IssueCard({ iss, idx, canEdit, canPropose, onUpdate, onRaiseCCR, onDele
   };
 
   return (
-    <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderLeft:`3px solid ${sc}`, borderRadius:12, marginBottom:10 }}>
+    <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderLeft:`3px solid ${sc}`, borderRadius:12, marginBottom:10, boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
       {/* Collapsed header */}
       <div style={{ display:"flex", alignItems:"center", gap:8, padding:"10px 14px", cursor:"pointer" }} onClick={()=>setOpen(o=>!o)}>
         <span style={{ fontFamily:"monospace", fontSize:11, color:C.muted, fontWeight:700 }}>{iss._id}</span>
@@ -593,7 +593,7 @@ function IssueCard({ iss, idx, canEdit, canPropose, onUpdate, onRaiseCCR, onDele
                   <input style={inp} value={newAction.text}    onChange={e=>setNewAction(p=>({...p,text:e.target.value}))}    placeholder="Action taken or assigned"/>
                   <OwnerSelect value={newAction.owner} onChange={v=>setNewAction(p=>({...p,owner:v}))} teamNames={teamNames} placeholder="Owner"/>
                   <input style={inp} type="date" value={newAction.dueDate} onChange={e=>setNewAction(p=>({...p,dueDate:e.target.value}))}/>
-                  <button onClick={addAction} style={{ padding:"4px 10px", background:C.accent, border:"none", borderRadius:6, color:"#fff", fontSize:11, cursor:"pointer", whiteSpace:"nowrap" }}>+ Log</button>
+                  <button onClick={addAction} style={{ padding:"4px 10px", background:"linear-gradient(135deg, #3A9D6E, #2E7D52)", border:"none", borderRadius:6, color:"#fff", fontSize:11, cursor:"pointer", whiteSpace:"nowrap", boxShadow:"0 4px 12px rgba(58,157,110,0.3)" }}>+ Log</button>
                 </div>
               ) : (
                 <button onClick={()=>onPropose?.("action", iss, "issue")}
@@ -679,7 +679,7 @@ function PendingTab({ pendingUpdates, onApprove, onReject }) {
         <div style={{ textAlign:"center", padding:"32px 0", color:C.muted, fontSize:12 }}>No pending proposals.</div>
       ) : pending.map(u=>(
         <div key={u.id} style={{ background:C.surface, border:`1px solid ${C.border}`, borderLeft:`3px solid ${C.milestone}`,
-          borderRadius:12, padding:"12px 14px", marginBottom:10 }}>
+          borderRadius:12, padding:"12px 14px", marginBottom:10, boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
           <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:6, flexWrap:"wrap" }}>
             <span style={{ fontFamily:"monospace", fontSize:11, color:C.accentL }}>{u.targetId}</span>
             <span style={{ fontSize:9, padding:"2px 7px", borderRadius:14, background:C.milestone+"22", color:C.milestone, border:`1px solid ${C.milestone}44` }}>{typeLabel[u.updateType]||u.updateType}</span>
@@ -702,7 +702,7 @@ function PendingTab({ pendingUpdates, onApprove, onReject }) {
           ) : (
             <div style={{ display:"flex", gap:8 }}>
               <button onClick={()=>onApprove(u.id)}
-                style={{ padding:"5px 14px", background:C.accent, border:"none", borderRadius:6, color:"#fff", fontSize:11, fontWeight:700, cursor:"pointer" }}>✓ Approve</button>
+                style={{ padding:"5px 14px", background:"linear-gradient(135deg, #3A9D6E, #2E7D52)", border:"none", borderRadius:6, color:"#fff", fontSize:11, fontWeight:700, cursor:"pointer", boxShadow:"0 4px 12px rgba(58,157,110,0.3)" }}>✓ Approve</button>
               <button onClick={()=>setRejectId(u.id)}
                 style={{ padding:"5px 12px", background:"none", border:`1px solid ${C.risk}`, borderRadius:6, color:C.risk, fontSize:11, cursor:"pointer" }}>✕ Reject</button>
             </div>
