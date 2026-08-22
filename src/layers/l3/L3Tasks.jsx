@@ -1,8 +1,8 @@
 import { useState } from "react";
 const C = {
-  surface:"#122E1E", surface2:"#183D28", border:"#1F4D34",
-  accent:"#2E7D52", accentL:"#3a9962",
-  sage:"#E5F0E8", dim:"#8aac96", muted:"#5a7a66",
+  surface:"#112B1C", surface2:"#1A3D28", border:"#23553A",
+  accent:"#3A9D6E", accentL:"#4DB882",
+  sage:"#E8F3EC", dim:"#8FB3A0", muted:"#5a7a66",
   risk:"#e05c5c", milestone:"#e0a23a", activity:"#3ae0a2",
 };
 
@@ -67,7 +67,7 @@ export default function L3Tasks({ state, activities, milestones, member, raciDat
           <button key={f} onClick={() => setFilter(f)}
             style={{ padding:"5px 12px", borderRadius:20,
               border:`1px solid ${filter === f ? C.accent : C.border}`,
-              background: filter === f ? "rgba(46,125,82,0.15)" : "none",
+              background: filter === f ? "rgba(58,157,110,0.15)" : "none",
               color: filter === f ? C.accentL : C.muted,
               fontSize:11, fontWeight:600, cursor:"pointer" }}>
             {l}
@@ -106,7 +106,7 @@ export default function L3Tasks({ state, activities, milestones, member, raciDat
             <div key={item._id || i} style={{
               display:"grid", gridTemplateColumns:COLS,
               gap:8, padding:"9px 14px", borderBottom:`1px solid ${C.border}`,
-              background: mine ? "rgba(46,125,82,0.06)" : "transparent",
+              background: mine ? "rgba(58,157,110,0.06)" : "transparent",
               borderLeft: mine ? `3px solid ${C.accentL}` : "3px solid transparent",
               alignItems:"center",
             }}>

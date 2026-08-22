@@ -2,9 +2,9 @@ import { useState, useRef, useEffect } from "react"; // FIX 8: added useEffect
 import mammoth from "mammoth";
 
 const C = {
-  bg:"#0D2B1B", surface:"#122E1E", surface2:"#183D28", border:"#1F4D34",
-  accent:"#2E7D52", accentL:"#3a9962",
-  sage:"#E5F0E8", sageDim:"#b8d4c0", dim:"#8aac96", muted:"#5a7a66",
+  bg:"#0A1F14", surface:"#112B1C", surface2:"#1A3D28", border:"#23553A",
+  accent:"#3A9D6E", accentL:"#4DB882",
+  sage:"#E8F3EC", sageDim:"#C5DECE", dim:"#8FB3A0", muted:"#5a7a66",
   risk:"#e05c5c", milestone:"#e0a23a", deliverable:"#3a9ce0",
   stakeholder:"#9c6ee0", activity:"#3ae0a2", issue:"#e06e3a",
 };
@@ -106,7 +106,7 @@ function ElementCard({ el, onStateChange }){
           <span style={{ fontSize:9, fontWeight:700, color:C.muted, textTransform:"uppercase", letterSpacing:".4px", marginRight:2 }}>Gov</span>
           <Pill color={C.accentL}>Owner: {el._suggestedOwner||"TBC"}</Pill>
           <Pill color={C.sageDim}>Approver: {el._suggestedApprover||"TBC"}</Pill>
-          {el._governanceTier && <Pill color="#b8d4c0">{el._governanceTier}</Pill>}
+          {el._governanceTier && <Pill color="#C5DECE">{el._governanceTier}</Pill>}
           {el.priority  && <Pill color={priorityColor(el.priority)}>{el.priority}</Pill>}
           {el.category  && <Pill>{el.category}</Pill>}
           {el.likelihood && <Pill>L: {el.likelihood}</Pill>}
@@ -677,7 +677,7 @@ DOCUMENT:
               {i > 0 && <span style={{ color:C.border, fontSize:14, padding:"0 2px" }}>›</span>}
               <div style={{ display:"flex", alignItems:"center", gap:5, fontSize:10, fontWeight:700,
                 color: done ? C.sageDim : active ? C.accentL : C.muted,
-                background: active ? "rgba(46,125,82,0.15)" : "transparent",
+                background: active ? "rgba(58,157,110,0.15)" : "transparent",
                 padding:"3px 8px", borderRadius:4, whiteSpace:"nowrap", transition:"all .3s",
                 textTransform:"uppercase", letterSpacing:".5px" }}>
                 <div style={{ width:5, height:5, borderRadius:"50%", background:"currentColor" }}/>
@@ -705,8 +705,8 @@ DOCUMENT:
                     textTransform:"uppercase", letterSpacing:".5px", transition:"all .4s",
                     border:`1px solid ${stage===s ? C.accentL : C.border}`,
                     color: stage===s ? C.accentL : C.muted,
-                    background: stage===s ? "rgba(46,125,82,0.2)" : "transparent",
-                    boxShadow: stage===s ? "0 0 10px rgba(46,125,82,0.3)" : "none" }}>{s}</div>
+                    background: stage===s ? "rgba(58,157,110,0.2)" : "transparent",
+                    boxShadow: stage===s ? "0 0 10px rgba(58,157,110,0.3)" : "none" }}>{s}</div>
                 </div>
               ))}
             </div>
@@ -755,7 +755,7 @@ DOCUMENT:
                 <div style={{ border:`2px dashed ${dragover ? C.accent : C.border}`, borderRadius:7,
                   padding:"24px 12px", textAlign:"center", cursor:"pointer", display:"flex",
                   flexDirection:"column", alignItems:"center", gap:8,
-                  background: dragover ? "rgba(46,125,82,0.07)" : "transparent" }}
+                  background: dragover ? "rgba(58,157,110,0.07)" : "transparent" }}
                   onClick={() => fileRef.current?.click()}
                   onDragOver={e => { e.preventDefault(); setDragover(true); }}
                   onDragLeave={() => setDragover(false)}
@@ -816,7 +816,7 @@ DOCUMENT:
           )}
 
           <button onClick={runAnalysis} disabled={!isReady || loading}
-            style={{ margin:"12px 14px", padding:10, background: isReady ? C.accent : "#1F4D34",
+            style={{ margin:"12px 14px", padding:10, background: isReady ? C.accent : "#23553A",
               color:"#fff", border:"none", borderRadius:6, fontSize:12, fontWeight:700,
               cursor: isReady ? "pointer" : "not-allowed", opacity: isReady ? 1 : 0.5,
               display:"flex", alignItems:"center", justifyContent:"center", gap:7, flexShrink:0 }}>

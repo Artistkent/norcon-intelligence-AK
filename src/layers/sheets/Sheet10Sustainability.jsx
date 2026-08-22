@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const C = { surface:"#122E1E", surface2:"#183D28", border:"#1F4D34", accent:"#2E7D52", accentL:"#3a9962", sage:"#E5F0E8", dim:"#8aac96", muted:"#5a7a66", risk:"#e05c5c", milestone:"#e0a23a", activity:"#3ae0a2" };
+const C = { surface:"#112B1C", surface2:"#1A3D28", border:"#23553A", accent:"#3A9D6E", accentL:"#4DB882", sage:"#E8F3EC", dim:"#8FB3A0", muted:"#5a7a66", risk:"#e05c5c", milestone:"#e0a23a", activity:"#3ae0a2" };
 
 const DIMENSIONS = [
   {

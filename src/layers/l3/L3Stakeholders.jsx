@@ -1,9 +1,9 @@
 import { useState, useCallback } from "react";
 
 const C = {
-  surface:"#122E1E", surface2:"#183D28", border:"#1F4D34",
-  accent:"#2E7D52", accentL:"#3a9962",
-  sage:"#E5F0E8", dim:"#8aac96", muted:"#5a7a66",
+  surface:"#112B1C", surface2:"#1A3D28", border:"#23553A",
+  accent:"#3A9D6E", accentL:"#4DB882",
+  sage:"#E8F3EC", dim:"#8FB3A0", muted:"#5a7a66",
   risk:"#e05c5c", milestone:"#e0a23a", activity:"#3ae0a2",
   purple:"#9c6ee0",
 };
@@ -201,7 +201,7 @@ Return only the strategy text, no headers, no bullets.`;
           {/* Next contact */}
           {sh.commPlan && !sh.commPlan.suspended && (
             <div style={{ marginBottom:12, padding:"8px 10px",
-              background: isOverdue?"rgba(224,92,92,0.08)":"rgba(46,125,82,0.06)",
+              background: isOverdue?"rgba(224,92,92,0.08)":"rgba(58,157,110,0.06)",
               border:`1px solid ${isOverdue?C.risk:C.border}`, borderRadius:6 }}>
               <div style={{ display:"flex", gap:12, fontSize:11, alignItems:"center" }}>
                 <div><span style={{ color:C.muted }}>Channel: </span><span style={{ color:C.dim }}>{sh.commsFormat||sh.commPlan.channel||"—"}</span></div>
@@ -459,7 +459,7 @@ const EIGHT_SEGMENTS_L3 = [
   { power:"H", interest:"L", influence:"L", tag:"Gatekeeper",            apm:"Endorse / Follow",   color:"#5a7a66" },
   { power:"L", interest:"H", influence:"H", tag:"Amplifier",             apm:"Contribute",         color:"#3a9ce0" },
   { power:"L", interest:"H", influence:"L", tag:"Active Supporter",      apm:"Follow",             color:"#3ae0a2" },
-  { power:"L", interest:"L", influence:"H", tag:"Peripheral Influencer", apm:"Observe / Contribute", color:"#8aac96" },
+  { power:"L", interest:"L", influence:"H", tag:"Peripheral Influencer", apm:"Observe / Contribute", color:"#8FB3A0" },
   { power:"L", interest:"L", influence:"L", tag:"Monitor",               apm:"Observe",            color:"#5a7a66" },
 ];
 

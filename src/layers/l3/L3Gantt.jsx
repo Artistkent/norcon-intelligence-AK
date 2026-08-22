@@ -1,12 +1,12 @@
 import { useState } from "react";
 
-const C = { surface:"#122E1E", surface2:"#183D28", border:"#1F4D34", accent:"#2E7D52", accentL:"#3a9962", sage:"#E5F0E8", sageDim:"#b8d4c0", dim:"#8aac96", muted:"#5a7a66", risk:"#e05c5c", milestone:"#e0a23a", activity:"#3ae0a2" };
+const C = { surface:"#112B1C", surface2:"#1A3D28", border:"#23553A", accent:"#3A9D6E", accentL:"#4DB882", sage:"#E8F3EC", sageDim:"#C5DECE", dim:"#8FB3A0", muted:"#5a7a66", risk:"#e05c5c", milestone:"#e0a23a", activity:"#3ae0a2" };
 
 const PHASE_COLORS = {
   Concept:"#9c6ee0", Definition:"#3a9ce0", Development:"#3ae0a2",
   "Handover & Closeout":"#e0a23a", "Benefits Realisation":"#e05c5c",
   Planning:"#3a9ce0", Execution:"#3ae0a2", "Monitoring & Control":"#e0a23a",
-  Closure:"#8aac96", Initiation:"#9c6ee0",
+  Closure:"#8FB3A0", Initiation:"#9c6ee0",
 };
 
 // APM phase order for auto-sequencing
@@ -241,7 +241,7 @@ export default function L3Gantt({ activities, milestones, member, onStateChange 
 
                           {/* Inline editor */}
                           {isEdit&&(
-                            <div style={{display:"flex",alignItems:"center",gap:10,padding:"8px 14px 8px 20px",background:"rgba(46,125,82,0.1)",borderBottom:`1px solid ${C.border}`,flexWrap:"wrap"}}>
+                            <div style={{display:"flex",alignItems:"center",gap:10,padding:"8px 14px 8px 20px",background:"rgba(58,157,110,0.1)",borderBottom:`1px solid ${C.border}`,flexWrap:"wrap"}}>
                               <span style={{fontSize:11,color:C.dim,fontWeight:600}}>Edit: {item.name||item._id}</span>
                               <div>
                                 <div style={{fontSize:9,color:C.muted,marginBottom:2}}>Start Date</div>

@@ -2,9 +2,9 @@ import { useState } from "react";
 import { IMPACT_OPTIONS, PRIORITY_OPTIONS } from "../../store/changeControl.js";
 
 const C = {
-  bg:"#0D2B1B", surface:"#122E1E", surface2:"#183D28", border:"#1F4D34",
-  accent:"#2E7D52", accentL:"#3a9962",
-  sage:"#E5F0E8", dim:"#8aac96", muted:"#5a7a66",
+  bg:"#0A1F14", surface:"#112B1C", surface2:"#1A3D28", border:"#23553A",
+  accent:"#3A9D6E", accentL:"#4DB882",
+  sage:"#E8F3EC", dim:"#8FB3A0", muted:"#5a7a66",
   risk:"#e05c5c", milestone:"#e0a23a",
 };
 const inp = {
@@ -16,7 +16,7 @@ const inp = {
 // Impact colour map. "No Impact" uses a distinct muted-sage tone to signal
 // it is a positive explicit choice, not an unset state.
 const IMPACT_COLORS = {
-  Scope:     "#3a9962",
+  Scope:     "#4DB882",
   Time:      "#e0a23a",
   Cost:      "#e05c5c",
   Quality:   "#3a9ce0",

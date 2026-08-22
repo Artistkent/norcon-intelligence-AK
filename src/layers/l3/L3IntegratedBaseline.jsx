@@ -1,16 +1,16 @@
 import { useState, useCallback, useRef, useMemo } from "react";
 
 const C = {
-  surface:"#122E1E", surface2:"#183D28", border:"#1F4D34",
-  accent:"#2E7D52", accentL:"#3a9962",
-  sage:"#E5F0E8", dim:"#8aac96", muted:"#5a7a66",
+  surface:"#112B1C", surface2:"#1A3D28", border:"#23553A",
+  accent:"#3A9D6E", accentL:"#4DB882",
+  sage:"#E8F3EC", dim:"#8FB3A0", muted:"#5a7a66",
   risk:"#e05c5c", milestone:"#e0a23a", activity:"#3ae0a2",
 };
 
 const PHASE_ORDER  = ["Concept","Definition","Development","Execution","Handover & Closeout"];
 const PHASE_COLORS = {
-  Concept:"#5d8aff", Definition:"#3ae0a2", Development:"#2E7D52",
-  "Handover & Closeout":"#e0a23a", Execution:"#8aac96",
+  Concept:"#5d8aff", Definition:"#3ae0a2", Development:"#3A9D6E",
+  "Handover & Closeout":"#e0a23a", Execution:"#8FB3A0",
 };
 const ROW_H = 54;
 const DAY_W = 20;

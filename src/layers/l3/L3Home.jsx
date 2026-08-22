@@ -1,9 +1,9 @@
 import { useState } from "react";
 
 const C = {
-  bg:"#0D2B1B", surface:"#122E1E", surface2:"#183D28", border:"#1F4D34",
-  accent:"#2E7D52", accentL:"#3a9962",
-  sage:"#E5F0E8", sageDim:"#b8d4c0", dim:"#8aac96", muted:"#5a7a66",
+  bg:"#0A1F14", surface:"#112B1C", surface2:"#1A3D28", border:"#23553A",
+  accent:"#3A9D6E", accentL:"#4DB882",
+  sage:"#E8F3EC", sageDim:"#C5DECE", dim:"#8FB3A0", muted:"#5a7a66",
   risk:"#e05c5c", stakeholder:"#9c6ee0", milestone:"#e0a23a",
 };
 
@@ -200,14 +200,14 @@ export default function L3Home({ charter, stakeholders, teamMembers, isPM, onGoT
             {teamMembers.map((m,i) => (
               <Card key={i} style={{ borderLeft: i===0 ? `3px solid ${C.accentL}` : `1px solid ${C.border}` }}>
                 <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:10 }}>
-                  <div style={{ width:36, height:36, borderRadius:"50%", background:"rgba(46,125,82,0.15)",
+                  <div style={{ width:36, height:36, borderRadius:"50%", background:"rgba(58,157,110,0.15)",
                     border:`1px solid ${C.border}`, display:"flex", alignItems:"center", justifyContent:"center", fontSize:16 }}>👤</div>
                   <div>
                     <div style={{ fontSize:13, fontWeight:700, color:C.sage }}>{m.name||"—"}</div>
                     <div style={{ fontSize:10, color:C.muted }}>{m.role||"—"}</div>
                   </div>
                 </div>
-                <div style={{ fontFamily:"monospace", fontSize:12, color:C.accentL, background:"rgba(46,125,82,0.1)",
+                <div style={{ fontFamily:"monospace", fontSize:12, color:C.accentL, background:"rgba(58,157,110,0.1)",
                   padding:"4px 8px", borderRadius:5, display:"inline-block", marginBottom:6 }}>{m.loginCode}</div>
                 {m.deliveryRole  && <div style={{ fontSize:11, color:C.dim }}>Delivery: {m.deliveryRole}</div>}
                 {m.availability  && <div style={{ fontSize:11, color:C.muted }}>Availability: {m.availability}</div>}
@@ -224,8 +224,8 @@ export default function L3Home({ charter, stakeholders, teamMembers, isPM, onGoT
             {[
               ["Tier 1 — Sponsor",          "Final authority. Approves charter, scope changes, gate sign-offs.","#e0a23a"],
               ["Tier 2 — Mentor / Assessor", "Independent assurance. Reviews documents and deliverables.",       "#3a9ce0"],
-              ["Tier 3 — Project Manager",   "Day-to-day authority. Manages schedule, risk, communications.",   "#3a9962"],
-              ["Tier 4 — Project Team",      "Deliver agreed tasks within scope. Escalate issues to PM.",       "#8aac96"],
+              ["Tier 3 — Project Manager",   "Day-to-day authority. Manages schedule, risk, communications.",   "#4DB882"],
+              ["Tier 4 — Project Team",      "Deliver agreed tasks within scope. Escalate issues to PM.",       "#8FB3A0"],
             ].map(([tier,desc,col])=>(
               <Card key={tier} style={{ borderLeft:`3px solid ${col}` }}>
                 <div style={{ fontSize:12, fontWeight:700, color:col, marginBottom:4 }}>{tier}</div>

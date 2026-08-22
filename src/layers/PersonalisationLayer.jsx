@@ -11,14 +11,14 @@ import Sheet08Stakeholders from "./sheets/Sheet08Stakeholders.jsx";
 import Sheet10Sustainability from "./sheets/Sheet10Sustainability.jsx";
 
 const C = {
-  bg:"#0D2B1B", surface:"#122E1E", surface2:"#183D28", border:"#1F4D34",
-  accent:"#2E7D52", accentL:"#3a9962",
-  sage:"#E5F0E8", sageDim:"#b8d4c0", dim:"#8aac96", muted:"#5a7a66",
+  bg:"#0A1F14", surface:"#112B1C", surface2:"#1A3D28", border:"#23553A",
+  accent:"#3A9D6E", accentL:"#4DB882",
+  sage:"#E8F3EC", sageDim:"#C5DECE", dim:"#8FB3A0", muted:"#5a7a66",
   risk:"#e05c5c",
 };
 
 const STATUS_COLORS = {
-  empty:         { dot:"#1F4D34",  label:"Empty"        },
+  empty:         { dot:"#23553A",  label:"Empty"        },
   "ai-draft":    { dot:"#3a9ce0",  label:"AI Draft"     },
   "in-progress": { dot:"#e0a23a",  label:"In Progress"  },
   approved:      { dot:"#3ae0a2",  label:"Approved"     },
@@ -205,7 +205,7 @@ export default function PersonalisationLayer({ state, onSheetUpdate, onSheetAppr
               <span style={{ fontSize:11, color:C.muted }}>{currentIdx + 1} / {SHEETS.length}</span>
               {!nextSheet && onLaunch && (
                 <button onClick={onLaunch}
-                  style={{ padding:"8px 20px", background:"#2E7D52", border:"none", borderRadius:6,
+                  style={{ padding:"8px 20px", background:"#3A9D6E", border:"none", borderRadius:6,
                     color:"#fff", fontSize:12, fontWeight:700, cursor:"pointer",
                     display:"flex", alignItems:"center", gap:6 }}>
                   💾 Save &amp; Launch Project →

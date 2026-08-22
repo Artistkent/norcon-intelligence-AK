@@ -6,7 +6,7 @@ import { INITIAL_STATE }         from "./store/appStore.js";
 import { buildSnapshot }         from "./store/baselineUtils.js";
 import { useProjectPersistence } from "./store/useProjectPersistence.js";
 
-const C = { bg:"#0D2B1B", surface:"#122E1E", border:"#1F4D34", accent:"#2E7D52", accentL:"#3a9962", sage:"#E5F0E8", dim:"#8aac96", muted:"#5a7a66", risk:"#e05c5c" };
+const C = { bg:"#0A1F14", surface:"#112B1C", border:"#23553A", accent:"#3A9D6E", accentL:"#4DB882", sage:"#E8F3EC", dim:"#8FB3A0", muted:"#5a7a66", risk:"#e05c5c" };
 
 const SESSION_KEY    = "norcon_session_v1";
 const LAST_LOGIN_KEY = "norcon_last_login";
@@ -551,38 +551,42 @@ export default function App() {
       {/* ── Project Setup ── */}
       {state.activeLayer !== "L3" && (
         <>
-          <div style={{ background:C.surface, borderBottom:`1px solid ${C.border}`, padding:"0 20px",
-            display:"flex", alignItems:"center", gap:12, height:48, flexShrink:0 }}>
+          <div style={{ background:C.surface, borderBottom:`1px solid ${C.border}`, padding:"0 24px",
+            display:"flex", alignItems:"center", gap:14, height:56, flexShrink:0,
+            boxShadow:"0 4px 16px rgba(0,0,0,0.25)", position:"relative", zIndex:2 }}>
             <img src="/norcon-logo.png" alt="NorCon Projects"
-              style={{ width:112, height:36, objectFit:"contain", background:"#fff", borderRadius:6,
+              style={{ width:104, height:34, objectFit:"contain", background:"#fff", borderRadius:8,
                 padding:"2px 6px", flexShrink:0, boxSizing:"border-box" }}/>
             {state.project?.name && (
               <>
                 <div style={{ color:C.border, fontSize:16 }}>·</div>
                 <div style={{ fontSize:12, color:C.dim }}>
-                  <span style={{ color:C.accentL, fontFamily:"monospace", marginRight:6 }}>{state.project.code}</span>
+                  <span style={{ color:C.accentL, fontFamily:"monospace", marginRight:6, fontWeight:700 }}>{state.project.code}</span>
                   {state.project.name}
                 </div>
               </>
             )}
-            <div style={{ marginLeft:"auto", display:"flex", gap:8, alignItems:"center" }}>
+            <div style={{ marginLeft:"auto", display:"flex", gap:10, alignItems:"center" }}>
               {/* Save status badge */}
               {saveStatus === "saved" && (
-                <span style={{ fontSize:10, color:"#3ae0a2" }}>✓ Saved</span>
+                <span style={{ fontSize:11, color:C.accentL, display:"flex", alignItems:"center", gap:4 }}>✓ Saved</span>
               )}
               {saveStatus === "error" && (
-                <span style={{ fontSize:10, color:C.risk }}>⚠ Save failed — {saveError || "check connection"}</span>
+                <span style={{ fontSize:11, color:C.risk }}>⚠ Save failed — {saveError || "check connection"}</span>
               )}
               {l3Unlocked && projectActive && (
                 <button onClick={() => handleGoToL3()}
-                  style={{ padding:"5px 12px", fontSize:11, fontWeight:700, borderRadius:5,
-                    border:"none", background:C.accent, color:"#fff", cursor:"pointer" }}>
+                  style={{ padding:"7px 16px", fontSize:12, fontWeight:700, borderRadius:8,
+                    border:"none", background:"linear-gradient(135deg, #3A9D6E, #2E7D52)", color:"#fff",
+                    cursor:"pointer", boxShadow:"0 4px 12px rgba(58,157,110,0.35)", transition:"transform .15s, box-shadow .15s" }}
+                  onMouseEnter={e=>{ e.currentTarget.style.transform="translateY(-1px)"; e.currentTarget.style.boxShadow="0 6px 16px rgba(58,157,110,0.45)"; }}
+                  onMouseLeave={e=>{ e.currentTarget.style.transform="translateY(0)"; e.currentTarget.style.boxShadow="0 4px 12px rgba(58,157,110,0.35)"; }}>
                   Open Active Project
                 </button>
               )}
               {state.projectTier && (
-                <div style={{ fontSize:10, color:C.muted, padding:"3px 9px", borderRadius:5,
-                  border:`1px solid ${C.border}` }}>
+                <div style={{ fontSize:11, color:C.muted, padding:"4px 11px", borderRadius:20,
+                  border:`1px solid ${C.border}`, background:C.surface2 }}>
                   {state.projectTier === "light" ? "🌱 Light" : "🏗️ Full"}
                 </div>
               )}
