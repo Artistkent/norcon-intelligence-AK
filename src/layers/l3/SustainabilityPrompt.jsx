@@ -194,7 +194,8 @@ function SustainabilityModal({ activity, enabledDims, onRecord, onSkip }) {
               </div>
 
               {/* Column headers */}
-              <div style={{ display:"grid", gridTemplateColumns:"1fr 90px 90px 90px",
+              <div style={{ overflowX:"auto" }}>
+              <div style={{ minWidth:400, display:"grid", gridTemplateColumns:"1fr 90px 90px 90px",
                 gap:4, marginBottom:6, padding:"0 4px" }}>
                 <div style={{ fontSize:9, fontWeight:700, color:C.muted, textTransform:"uppercase", letterSpacing:".4px" }}>
                   Dimension & Question
@@ -214,7 +215,7 @@ function SustainabilityModal({ activity, enabledDims, onRecord, onSkip }) {
                 const answered = answers[d.id];
                 return (
                   <div key={d.id} style={{
-                    display:"grid", gridTemplateColumns:"1fr 90px 90px 90px",
+                    minWidth:400, display:"grid", gridTemplateColumns:"1fr 90px 90px 90px",
                     gap:4, marginBottom:8, padding:"10px 12px",
                     background: answered ? `${d.color}08` : C.surface2,
                     border:`1px solid ${answered ? d.color + "44" : C.border}`,
@@ -257,6 +258,7 @@ function SustainabilityModal({ activity, enabledDims, onRecord, onSkip }) {
                   </div>
                 );
               })}
+              </div>
 
               {/* Progress indicator */}
               <div style={{ fontSize:11, color:C.muted, marginBottom:14, textAlign:"right" }}>

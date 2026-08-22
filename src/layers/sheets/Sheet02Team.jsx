@@ -146,7 +146,7 @@ export default function Sheet02Team({ data, locked, loginCodes, project, onUpdat
       {/* Governance hierarchy */}
       <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:10, padding:"14px 16px", marginBottom:20, boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
         <div style={{ fontSize:11, fontWeight:700, color:C.muted, textTransform:"uppercase", letterSpacing:".5px", marginBottom:10 }}>Governance Hierarchy</div>
-        <div style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:8 }}>
+        <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit, minmax(130px, 1fr))", gap:8 }}>
           {[
             ["Tier 1","Sponsor","Final authority — approves charter, scope changes, gate sign-offs"],
             ["Tier 2","Mentor / Assessor","Independent assurance — reviews documents"],
@@ -180,7 +180,7 @@ export default function Sheet02Team({ data, locked, loginCodes, project, onUpdat
               <button onClick={()=>removeMember(i)} style={{ marginLeft:"auto", background:"none", border:"none", color:C.muted, cursor:"pointer", fontSize:13 }}>✕</button>
             )}
           </div>
-          <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr 1fr", gap:10 }}>
+          <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit, minmax(150px, 1fr))", gap:10 }}>
             <div>
               <Lbl>Full Name</Lbl>
               <input style={inp} value={m.name||""} disabled={i===0||locked}
@@ -278,7 +278,7 @@ export default function Sheet02Team({ data, locked, loginCodes, project, onUpdat
                   style={{ marginLeft:"auto", background:"none", border:"none", color:C.muted, cursor:"pointer", fontSize:13 }}>✕</button>
               </div>
 
-              <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:10, marginBottom:10 }}>
+              <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit, minmax(180px, 1fr))", gap:10, marginBottom:10 }}>
                 <div><Lbl>Name</Lbl>
                   <input style={inp} value={u.name||""} onChange={e=>updateExternal(i,"name",e.target.value)}
                     placeholder={`${typeInfo.label} name`}/>

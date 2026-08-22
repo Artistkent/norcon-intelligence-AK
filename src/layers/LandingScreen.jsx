@@ -69,7 +69,7 @@ export default function LandingScreen({ onCreateNew, onLogin, lastLogin }) {
   return (
     <div style={{
       background: C.gradient,
-      minHeight: "100vh",
+      minHeight: "100dvh",
       display: "flex",
       flexDirection: "column",
       alignItems: "center",
@@ -110,21 +110,14 @@ export default function LandingScreen({ onCreateNew, onLogin, lastLogin }) {
         zIndex: 1,
       }}>
         <div style={{
-          width: 80,
-          height: 80,
-          margin: "0 auto 48px",
-          background: "linear-gradient(135deg, #3A9D6E, #3A9D6E)",
-          borderRadius: 20,
+          margin: "0 auto 32px",
           display: "flex",
-          alignItems: "center",
           justifyContent: "center",
-          boxShadow: "0 20px 40px -12px rgba(0,0,0,0.5)",
-          
         }}>
           <img src="/norcon-logo.png" alt="NorCon Projects"
-          style={{ width:180, height:168, objectFit:"contain", background:"#fff",
-            borderRadius:10, padding:8, margin:"0 auto 16px", display:"block",
-            boxSizing:"border-box" }}/>
+          style={{ width:"100%", maxWidth:180, height:"auto", aspectRatio:"180 / 168", objectFit:"contain", background:"#fff",
+            borderRadius:16, padding:8, display:"block", boxSizing:"border-box",
+            boxShadow:"0 20px 40px -12px rgba(0,0,0,0.5)" }}/>
         </div>
 
         <p style={{

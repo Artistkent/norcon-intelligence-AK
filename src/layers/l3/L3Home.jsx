@@ -82,7 +82,7 @@ export default function L3Home({ charter, stakeholders, teamMembers, isPM, onGoT
 
       {sub === "Project Brief" && (
         <div style={{ maxWidth:800 }}>
-          <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:12, marginBottom:12 }}>
+          <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit, minmax(180px, 1fr))", gap:12, marginBottom:12 }}>
             <Card>
               <SectionTitle>General</SectionTitle>
               <Field label="Project Name"    value={charter.projectName}/>
@@ -135,7 +135,7 @@ export default function L3Home({ charter, stakeholders, teamMembers, isPM, onGoT
 
           {/* Scope — baseline fields */}
           {((charter.withinScope||[]).length > 0 || (charter.outOfScope||[]).length > 0) && (
-            <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:12 }}>
+            <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit, minmax(180px, 1fr))", gap:12 }}>
               <Card>
                 <SectionTitle>Within Scope</SectionTitle>
                 {handleDirty ? (
@@ -220,7 +220,7 @@ export default function L3Home({ charter, stakeholders, teamMembers, isPM, onGoT
 
       {sub === "Governance" && (
         <div style={{ maxWidth:800 }}>
-          <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:12, marginBottom:12 }}>
+          <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit, minmax(180px, 1fr))", gap:12, marginBottom:12 }}>
             {[
               ["Tier 1 — Sponsor",          "Final authority. Approves charter, scope changes, gate sign-offs.","#e0a23a"],
               ["Tier 2 — Mentor / Assessor", "Independent assurance. Reviews documents and deliverables.",       "#3a9ce0"],

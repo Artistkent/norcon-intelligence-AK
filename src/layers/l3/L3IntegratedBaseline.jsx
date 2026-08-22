@@ -681,7 +681,8 @@ export default function L3IntegratedBaseline({ state, activities, milestones, me
           <div style={{ fontSize:11, fontWeight:700, color:C.muted, textTransform:"uppercase", letterSpacing:".5px", marginBottom:10 }}>
             Log New Expenditure
           </div>
-          <div style={{ display:"grid", gridTemplateColumns:"1.4fr 110px 100px 1.6fr 100px auto", gap:8, alignItems:"end" }}>
+          <div style={{ overflowX:"auto" }}>
+          <div style={{ minWidth:640, display:"grid", gridTemplateColumns:"1.4fr 110px 100px 1.6fr 100px auto", gap:8, alignItems:"end" }}>
             {[
               ["ACTIVITY",
                 <select style={inp} value={newExp.activityId} onChange={e => setNewExp(p=>({...p,activityId:e.target.value}))}>
@@ -703,6 +704,7 @@ export default function L3IntegratedBaseline({ state, activities, milestones, me
               style={{ padding:"6px 16px", background:"linear-gradient(135deg, #3A9D6E, #2E7D52)", border:"none", borderRadius:8, color:"#fff", fontSize:11, fontWeight:700, cursor:"pointer", alignSelf:"end", whiteSpace:"nowrap", boxShadow:"0 4px 12px rgba(58,157,110,0.3)" }}>
               + Log
             </button>
+          </div>
           </div>
           {(!newExp.activityId || !newExp.amount) && (
             <div style={{ fontSize:9, color:C.muted, marginTop:6, fontStyle:"italic" }}>

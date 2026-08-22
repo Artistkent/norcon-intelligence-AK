@@ -103,7 +103,7 @@ export default function CCRPopup({ change, existingCCRs, onSubmit, onAddToExisti
             <div style={{ fontSize:10, fontWeight:700, color:C.muted, textTransform:"uppercase", letterSpacing:".5px", marginBottom:8 }}>
               Change Details (Auto-generated)
             </div>
-            <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:8, fontSize:12, marginBottom:8 }}>
+            <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit, minmax(180px, 1fr))", gap:8, fontSize:12, marginBottom:8 }}>
               <div><span style={{ color:C.muted }}>Date: </span><span style={{ color:C.sage }}>{change.date}</span></div>
               <div><span style={{ color:C.muted }}>Requested by: </span><span style={{ color:C.sage }}>{change.requestedBy}</span></div>
             </div>

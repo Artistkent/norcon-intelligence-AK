@@ -166,10 +166,10 @@ export default function L3ChangeControl({ changes, approvers, member }) {
           )}
 
           {minorChanges.length > 0 && (
-            <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:12, overflow:"hidden",
+            <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:12, overflow:"hidden", overflowX:"auto",
               boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
               {/* Header */}
-              <div style={{ display:"grid", gridTemplateColumns:"100px 150px 1fr 130px", gap:8,
+              <div style={{ minWidth:520, display:"grid", gridTemplateColumns:"100px 150px 1fr 130px", gap:8,
                 padding:"7px 14px", background:C.surface2, borderBottom:`1px solid ${C.border}` }}>
                 {["ID","Date / By","Description","Element"].map(h => (
                   <div key={h} style={{ fontSize:9, fontWeight:700, color:C.muted,
@@ -179,7 +179,7 @@ export default function L3ChangeControl({ changes, approvers, member }) {
 
               {/* Rows */}
               {minorChanges.map((m, i) => (
-                <div key={m.id||i} style={{ display:"grid", gridTemplateColumns:"100px 150px 1fr 130px",
+                <div key={m.id||i} style={{ minWidth:520, display:"grid", gridTemplateColumns:"100px 150px 1fr 130px",
                   gap:8, padding:"8px 14px", borderBottom:`1px solid ${C.border}22`,
                   background: i%2===0 ? C.surface : "transparent" }}>
                   <div style={{ fontFamily:"monospace", fontSize:10, color:C.muted }}>{m.id||"—"}</div>

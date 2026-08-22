@@ -2,9 +2,31 @@
    Applies hover/focus/scrollbar polish app-wide without touching per-screen
    inline styles. Colors mirror the palette defined locally in each screen. */
 
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
 * {
   scrollbar-width: thin;
   scrollbar-color: #23553A transparent;
+}
+
+/* Prevent iOS Safari from auto-zooming the page when a small-font input
+   receives focus — this app uses 11-14px inputs throughout for density. */
+@media (max-width: 640px) {
+  input, textarea, select {
+    font-size: 16px !important;
+  }
 }
 
 ::-webkit-scrollbar {

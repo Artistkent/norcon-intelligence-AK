@@ -230,13 +230,13 @@ function TierSelect({ onSelect, onBack }) {
           ))}
         </div>
       </div>
-      <div style={{ flex:1, display:"flex", alignItems:"center", justifyContent:"center", padding:32 }}>
+      <div style={{ flex:1, display:"flex", alignItems:"center", justifyContent:"center", padding:32, overflowY:"auto" }}>
         <div style={{ maxWidth:560, width:"100%" }}>
           <div style={{ fontSize:22, fontWeight:700, color:C.sage, marginBottom:6, textAlign:"center" }}>🏗️ NorCon Project Setup</div>
           <div style={{ fontSize:13, color:C.muted, marginBottom:32, textAlign:"center", lineHeight:1.6 }}>
             Choose the governance level that fits your project. This determines which tools and modules are available.
           </div>
-          <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:16 }}>
+          <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit, minmax(220px, 1fr))", gap:16 }}>
             {Object.entries(TIERS).map(([key,t]) => (
               <button key={key} onClick={()=>onSelect(key)}
                 style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:12,
@@ -607,7 +607,7 @@ function ReviewModal({ sheets, tier, intermediateDoc, onUpdate, onClose }) {
           {reviewTab === "structured" && (<>
 
           <Section title="Project Overview" count={overviewFields.filter(([k])=>charter[k]).length+"/"+overviewFields.length}>
-            <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:1, background:C.border, borderRadius:9, overflow:"hidden" }}>
+            <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit, minmax(280px, 1fr))", gap:1, background:C.border, borderRadius:9, overflow:"hidden" }}>
               {overviewFields.map(([key,label]) => (
                 <div key={key} style={{ background:C.surface, display:"flex", alignItems:"center" }}>
                   <div style={{ width:140, flexShrink:0, fontSize:10, color:C.muted, padding:"8px 10px", borderRight:`1px solid ${C.border}` }}>{label}</div>

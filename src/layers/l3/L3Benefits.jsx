@@ -258,9 +258,9 @@ function KDTracker({ deliverables, benefits, canEdit, onUpdateActual }) {
             {!kpis.length
               ? <div style={{ fontSize:11, color:C.muted, fontStyle:"italic" }}>No KPIs defined. Add them in L2 → Sheet 07.</div>
               : (
-                <div style={{ background:C.surface, borderRadius:12, border:`1px solid ${C.border}`, overflow:"hidden" }}>
+                <div style={{ background:C.surface, borderRadius:12, border:`1px solid ${C.border}`, overflow:"hidden", overflowX:"auto" }}>
                   {/* Header row */}
-                  <div style={{ display:"grid", gridTemplateColumns:"1.8fr 90px 90px 110px 90px 110px 100px",
+                  <div style={{ minWidth:760, display:"grid", gridTemplateColumns:"1.8fr 90px 90px 110px 90px 110px 100px",
                     padding:"6px 12px", borderBottom:`1px solid ${C.border}`, background:C.surface2 }}>
                     {["KPI","Baseline","Target","Actual","Achievement","Frequency","Owner"].map(h => (
                       <div key={h} style={{ fontSize:9, fontWeight:700, color:C.muted, textTransform:"uppercase", letterSpacing:".4px" }}>{h}</div>
@@ -271,7 +271,7 @@ function KDTracker({ deliverables, benefits, canEdit, onUpdateActual }) {
                     const pct = kpiPct(k);
                     const col = ragColor(pct);
                     return (
-                      <div key={k._id} style={{ display:"grid", gridTemplateColumns:"1.8fr 90px 90px 110px 90px 110px 100px",
+                      <div key={k._id} style={{ minWidth:760, display:"grid", gridTemplateColumns:"1.8fr 90px 90px 110px 90px 110px 100px",
                         padding:"8px 12px", borderBottom:`1px solid ${C.border}22`, alignItems:"center" }}>
                         <div>
                           <div style={{ fontSize:11, color:C.sage }}>{k.name || "—"}</div>

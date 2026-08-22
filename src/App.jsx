@@ -511,7 +511,7 @@ export default function App() {
   // ── Restoring splash ───────────────────────────────────────────────────────
   if (restoring) {
     return (
-      <div style={{ background:C.bg, color:C.sage, minHeight:"100vh", display:"flex", alignItems:"center", justifyContent:"center" }}>
+      <div style={{ background:C.bg, color:C.sage, minHeight:"100dvh", display:"flex", alignItems:"center", justifyContent:"center" }}>
         <div style={{ fontSize:13, color:C.muted }}>Loading…</div>
       </div>
     );
@@ -526,7 +526,7 @@ export default function App() {
   const projectActive = state.project?.status === "active";
 
   return (
-    <div style={{ background:C.bg, color:C.sage, height:"100vh", display:"flex", flexDirection:"column",
+    <div style={{ background:C.bg, color:C.sage, height:"100dvh", display:"flex", flexDirection:"column",
       fontFamily:"-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif", fontSize:13, overflow:"hidden" }}>
 
       {/* ── L3 — full screen ── */}
@@ -551,8 +551,9 @@ export default function App() {
       {/* ── Project Setup ── */}
       {state.activeLayer !== "L3" && (
         <>
-          <div style={{ background:C.surface, borderBottom:`1px solid ${C.border}`, padding:"0 24px",
-            display:"flex", alignItems:"center", gap:14, height:56, flexShrink:0,
+          <div style={{ background:C.surface, borderBottom:`1px solid ${C.border}`, padding:"8px 24px",
+            display:"flex", alignItems:"center", gap:14, minHeight:56, flexShrink:0,
+            flexWrap:"wrap", rowGap:8,
             boxShadow:"0 4px 16px rgba(0,0,0,0.25)", position:"relative", zIndex:2 }}>
             <img src="/norcon-logo.png" alt="NorCon Projects"
               style={{ width:104, height:34, objectFit:"contain", background:"#fff", borderRadius:8,
@@ -560,13 +561,13 @@ export default function App() {
             {state.project?.name && (
               <>
                 <div style={{ color:C.border, fontSize:16 }}>·</div>
-                <div style={{ fontSize:12, color:C.dim }}>
+                <div style={{ fontSize:12, color:C.dim, minWidth:0, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>
                   <span style={{ color:C.accentL, fontFamily:"monospace", marginRight:6, fontWeight:700 }}>{state.project.code}</span>
                   {state.project.name}
                 </div>
               </>
             )}
-            <div style={{ marginLeft:"auto", display:"flex", gap:10, alignItems:"center" }}>
+            <div style={{ marginLeft:"auto", display:"flex", gap:10, alignItems:"center", flexWrap:"wrap", rowGap:6 }}>
               {/* Save status badge */}
               {saveStatus === "saved" && (
                 <span style={{ fontSize:11, color:C.accentL, display:"flex", alignItems:"center", gap:4 }}>✓ Saved</span>

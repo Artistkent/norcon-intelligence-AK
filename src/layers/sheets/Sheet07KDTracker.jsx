@@ -118,7 +118,7 @@ export default function Sheet07KDTracker({ data, locked, allSheets, onUpdate }) 
             )}
           </div>
 
-          <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:10, marginBottom:12 }}>
+          <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit, minmax(180px, 1fr))", gap:10, marginBottom:12 }}>
             <div style={{ gridColumn:"1/-1" }}>
               <Lbl c="Deliverable Name"/>
               <input style={inp} value={d.name||""} disabled={locked} onChange={e => updateDeliverable(di, "name", e.target.value)} placeholder="What will be produced?"/>

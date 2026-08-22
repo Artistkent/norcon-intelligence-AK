@@ -158,7 +158,7 @@ function CharterPanel({ charter }){
   };
   return (
     <div>
-      <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:10, marginBottom:10 }}>
+      <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit, minmax(180px, 1fr))", gap:10, marginBottom:10 }}>
         <F label="Project Name"       value={c.projectName}/>
         <F label="Project Code"       value={c.projectCode}/>
         <F label="Project Manager"    value={c.projectManager}/>
@@ -651,7 +651,7 @@ DOCUMENT:
   // ── Render ──────────────────────────────────────────────────────────────────────────────────
   return (
     <div style={{ background:C.bg, color:C.sage, fontFamily:"-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif",
-      fontSize:13, minHeight:"100vh", display:"flex", flexDirection:"column", overflow:"hidden" }}>
+      fontSize:13, minHeight:"100dvh", display:"flex", flexDirection:"column", overflow:"hidden" }}>
 
       {/* Header */}
       <div style={{ background:C.surface, borderBottom:`1px solid ${C.border}`, padding:"10px 20px",

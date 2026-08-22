@@ -116,7 +116,7 @@ function ProposeModal({ type, targetId, targetType, member, onSubmit, onClose })
           Linked to <span style={{ fontFamily:"monospace", color:C.accentL }}>{targetId}</span>. Your proposal will be sent to the PM for approval.
         </div>
         {type === "review" && (
-          <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:8, marginBottom:12 }}>
+          <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit, minmax(180px, 1fr))", gap:8, marginBottom:12 }}>
             <div><Lbl c="Proposed Likelihood"/>
               <select style={inp} value={likelihood} onChange={e=>setLikelihood(e.target.value)}>
                 {["1 - Low","2 - Medium","3 - High"].map(l=><option key={l} value={l} style={{background:C.surface2}}>{l}</option>)}
@@ -273,7 +273,7 @@ function RiskCard({ risk, idx, canEdit, canPropose, onUpdate, onRaiseCCR, onClos
         <div style={{ borderTop:`1px solid ${C.border}`, padding:"12px 14px" }}>
 
           {/* Details */}
-          <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:8, marginBottom:12, fontSize:11 }}>
+          <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit, minmax(180px, 1fr))", gap:8, marginBottom:12, fontSize:11 }}>
             <div><span style={{ color:C.muted }}>Inherent: </span><span style={{ color:C.dim }}>{risk.likelihood||"—"} × {risk.impact||"—"}</span><span style={{ marginLeft:6 }}><Badge label={`${score}`} color={rag} small/></span></div>
             {residScore!==null && <div><span style={{ color:C.muted }}>Residual: </span><span style={{ color:C.dim }}>{risk.residualLikelihood} × {risk.residualImpact}</span><span style={{ marginLeft:6 }}><Badge label={`${residScore}`} color={residRag} small/></span></div>}
             <div><span style={{ color:C.muted }}>Response: </span>{risk.response&&<Badge label={risk.response} color={C.accentL} small/>}</div>
@@ -360,7 +360,7 @@ function RiskCard({ risk, idx, canEdit, canPropose, onUpdate, onRaiseCCR, onClos
             </div>
             {showReview && (
               <div style={{ background:C.surface2, borderRadius:9, padding:"10px 12px", marginBottom:10, border:`1px solid ${C.border}` }}>
-                <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:8, marginBottom:8 }}>
+                <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit, minmax(180px, 1fr))", gap:8, marginBottom:8 }}>
                   <div><Lbl c="Revised Likelihood"/>
                     <select style={inp} value={reviewL} onChange={e=>setReviewL(e.target.value)}>
                       {["1 - Low","2 - Medium","3 - High"].map(l=><option key={l} value={l} style={{background:C.surface2}}>{l}</option>)}
@@ -535,7 +535,7 @@ function IssueCard({ iss, idx, canEdit, canPropose, onUpdate, onRaiseCCR, onDele
             </div>
           )}
 
-          <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:8, marginBottom:12, fontSize:11 }}>
+          <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit, minmax(180px, 1fr))", gap:8, marginBottom:12, fontSize:11 }}>
             {iss.cause  && <div><span style={{ color:C.muted }}>Cause: </span><span style={{ color:C.dim }}>{iss.cause}</span></div>}
             {iss.impact && <div><span style={{ color:C.muted }}>Impact: </span><span style={{ color:C.dim }}>{iss.impact}</span></div>}
             <div style={{ display:"flex", flexDirection:"column", gap:2 }}>
@@ -557,7 +557,7 @@ function IssueCard({ iss, idx, canEdit, canPropose, onUpdate, onRaiseCCR, onDele
 
           {/* Status — PM can always change status (to reopen resolved issues) */}
           {canEdit && (
-            <div style={{ display:"grid", gridTemplateColumns:"1fr 2fr", gap:8, marginBottom:12 }}>
+            <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit, minmax(180px, 1fr))", gap:8, marginBottom:12 }}>
               <div><Lbl c="Status"/>
                 <select style={inp} value={iss.status||"Open"} onChange={e=>onUpdate(idx,"status",e.target.value)}>
                   {["Open","In Progress","Resolved","Escalated"].map(s=><option key={s} value={s} style={{background:C.surface2}}>{s}</option>)}

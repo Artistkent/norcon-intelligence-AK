@@ -354,7 +354,7 @@ Write these sections in full:
   // RENDER — 2 × 2 grid
   // ─────────────────────────────────────────────────────────────────────────
   return (
-    <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gridTemplateRows:"75% 25%", gap:12, padding:"12px 16px", overflow:"hidden", height:"100%", boxSizing:"border-box" }}>
+    <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gridTemplateRows:"75% 25%", gap:12, padding:"12px 16px", overflow:"auto", height:"100%", boxSizing:"border-box" }}>
 
       {/* ══ TOP-LEFT: CHANGE CONTROL ══ */}
       <GridCard title="Change Control" icon="🔄">
@@ -559,7 +559,7 @@ Write these sections in full:
         <div style={{ fontSize:11, color:C.muted, marginBottom:10, lineHeight:1.5 }}>
           A comprehensive narrative report written by Claude, covering all nine sections. Downloads as a properly formatted Word document (.docx) suitable for steering committees and project closure.
         </div>
-        <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:3, marginBottom:12 }}>
+        <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit, minmax(180px, 1fr))", gap:3, marginBottom:12 }}>
           {["1. Executive Summary","2. Project Overview","3. Progress Against Baseline","4. Benefits Realisation","5. Risks and Issues","6. Change History","7. Sustainability Performance","8. Lessons Learned","9. Recommendations & Next Steps"].map(s=>(
             <div key={s} style={{ display:"flex", alignItems:"center", gap:5, fontSize:10 }}>
               <span style={{ color:C.activity, fontSize:9 }}>✓</span>

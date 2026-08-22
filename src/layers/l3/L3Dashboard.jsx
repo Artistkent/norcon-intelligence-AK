@@ -215,14 +215,14 @@ export default function L3Dashboard({ state, activities, milestones, risks, issu
       {activeTab === "overview" && (
         <div style={{ padding:20, overflowY:"auto", flex:1 }}>
       {/* Metric cards */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 10, marginBottom: 14 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(130px, 1fr))", gap: 10, marginBottom: 14 }}>
         <MetricCard label="Overall Progress" value={`${pct}%`}          sub={`${doneTasks} of ${allTasks.length} tasks`} color={pct >= 70 ? C.activity : pct >= 40 ? C.milestone : C.risk} />
         <MetricCard label="Overdue Tasks"    value={overdue}             sub="need attention"                              color={overdue > 0 ? C.risk : C.activity} />
         <MetricCard label="Risks & Issues"   value={`${risks.length} / ${openIssues}`} sub={`${redRisks} red · ${ambRisks} amber · ${openIssues} open issues`} color={redRisks > 0 ? C.risk : openIssues > 0 ? C.milestone : C.activity} />
         <MetricCard label="Next Milestone"   value={nextMs?.name || "None"} sub={nextMs?.targetDate || "No date set"}      color={C.milestone} />
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 12 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 12, marginBottom: 12 }}>
 
         {/* RAG */}
         <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius:12, padding: "12px 14px", boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
@@ -255,7 +255,7 @@ export default function L3Dashboard({ state, activities, milestones, risks, issu
         </div>
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 12 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 12, marginBottom: 12 }}>
 
         {/* Change log */}
         <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius:12, padding: "12px 14px", boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
@@ -430,7 +430,7 @@ export default function L3Dashboard({ state, activities, milestones, risks, issu
                 return (
                   <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:12, padding:"14px 16px", marginBottom:12, boxShadow:"0 2px 10px rgba(0,0,0,0.18)" }}>
                     <div style={{ fontSize:10, fontWeight:700, color:C.muted, textTransform:"uppercase", letterSpacing:".5px", marginBottom:10 }}>Charter Baseline</div>
-                    <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:8, fontSize:11 }}>
+                    <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit, minmax(180px, 1fr))", gap:8, fontSize:11 }}>
                       {[["Project","projectName"],["Budget","budget"],["Start","startDate"],["End","endDate"]].map(([lbl,key]) => {
                         const changed = bc[key] !== lc[key];
                         return (

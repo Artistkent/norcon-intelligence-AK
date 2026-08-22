@@ -428,21 +428,22 @@ export default function OperatingLayer({ state, member, onGoToL2, onMarkComplete
   const pct        = totalTasks > 0 ? Math.round((doneTasks/totalTasks)*100) : 0;
 
   return (
-    <div style={{ background:C.bg, color:C.sage, height:"100vh", display:"flex", flexDirection:"column",
+    <div style={{ background:C.bg, color:C.sage, height:"100dvh", display:"flex", flexDirection:"column",
       fontFamily:"-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif", fontSize:13, overflow:"hidden" }}>
 
       {/* Top bar */}
-      <div style={{ background:C.surface, borderBottom:`1px solid ${C.border}`, padding:"0 24px",
-        display:"flex", alignItems:"center", gap:14, height:52, flexShrink:0,
+      <div style={{ background:C.surface, borderBottom:`1px solid ${C.border}`, padding:"8px 24px",
+        display:"flex", alignItems:"center", gap:14, minHeight:52, flexShrink:0,
+        flexWrap:"wrap", rowGap:8,
         boxShadow:"0 4px 16px rgba(0,0,0,0.25)", position:"relative", zIndex:2 }}>
         <div style={{ width:30, height:30, background:"linear-gradient(135deg, #3A9D6E, #2E7D52)", borderRadius:8,
           display:"flex", alignItems:"center", justifyContent:"center", fontSize:14, flexShrink:0,
           boxShadow:"0 2px 8px rgba(58,157,110,0.35)" }}>🏗️</div>
-        <div style={{ fontSize:14, fontWeight:700, color:C.sage }}>NorCon Projects</div>
+        <div style={{ fontSize:14, fontWeight:700, color:C.sage, flexShrink:0 }}>NorCon Projects</div>
         {project?.name && (
           <>
             <div style={{ color:C.border, fontSize:16 }}>·</div>
-            <div style={{ fontSize:12, color:C.dim }}>
+            <div style={{ fontSize:12, color:C.dim, minWidth:0, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>
               <span style={{ color:C.accentL, fontFamily:"monospace", marginRight:6, fontWeight:700 }}>{project.code}</span>
               {project.name}
             </div>
@@ -450,11 +451,11 @@ export default function OperatingLayer({ state, member, onGoToL2, onMarkComplete
         )}
         {totalTasks > 0 && (
           <div style={{ background:"rgba(58,157,110,0.15)", border:`1px solid ${C.border}`, borderRadius:20,
-            padding:"3px 10px", fontSize:11, color:C.accentL }}>
+            padding:"3px 10px", fontSize:11, color:C.accentL, flexShrink:0 }}>
             {pct}% complete
           </div>
         )}
-        <div style={{ marginLeft:"auto", display:"flex", alignItems:"center", gap:10 }}>
+        <div style={{ marginLeft:"auto", display:"flex", alignItems:"center", gap:10, flexWrap:"wrap", rowGap:6 }}>
           <div style={{ fontFamily:"monospace", fontSize:11, color:C.accentL, background:"rgba(58,157,110,0.15)",
             padding:"3px 9px", borderRadius:20, border:`1px solid ${C.border}` }}>
             {member?.loginCode}

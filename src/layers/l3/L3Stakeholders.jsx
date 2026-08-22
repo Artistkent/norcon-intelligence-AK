@@ -172,7 +172,7 @@ Return only the strategy text, no headers, no bullets.`;
         <div style={{ borderTop:`1px solid ${C.border}`, padding:"12px 14px" }}>
 
           {/* Stakeholder profile */}
-          <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr 1fr 1fr", gap:8, marginBottom:12, fontSize:11 }}>
+          <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit, minmax(130px, 1fr))", gap:8, marginBottom:12, fontSize:11 }}>
             <div><span style={{ color:C.muted }}>Contact: </span><span style={{ color:C.dim }}>{sh.contact||"—"}</span></div>
             <div><span style={{ color:C.muted }}>Priority: </span><span style={{ color:tagColor, fontWeight:700 }}>{sh.priorityScore||"—"}</span></div>
             <div><span style={{ color:C.muted }}>Power/Int/Inf: </span><span style={{ color:C.dim }}>{sh.power||5}/{sh.interest||5}/{sh.influence||5}</span></div>
@@ -309,7 +309,7 @@ Return only the strategy text, no headers, no bullets.`;
             {showLogForm && (
               <div style={{ background:C.surface2, borderRadius:9, padding:"10px 12px", marginBottom:10,
                 border:`1px solid ${C.border}` }}>
-                <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr 1fr", gap:8, marginBottom:8 }}>
+                <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit, minmax(150px, 1fr))", gap:8, marginBottom:8 }}>
                   <div><Lbl c="Date"/>
                     <input type="date" style={inp} value={logForm.date}
                       onChange={e=>setLogForm(f=>({...f,date:e.target.value}))}/>

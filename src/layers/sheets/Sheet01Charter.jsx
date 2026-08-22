@@ -148,7 +148,7 @@ export default function Sheet01Charter({ data, locked, onUpdate }) {
 
       {/* ── General Information ── */}
       <Section title="General Information" />
-      <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:12, marginBottom:12 }}>
+      <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit, minmax(180px, 1fr))", gap:12, marginBottom:12 }}>
         {[
           ["projectName","Project Name"],["projectCode","Project Code"],
           ["projectManager","Project Manager"],["projectSponsor","Project Sponsor"],
@@ -184,7 +184,7 @@ export default function Sheet01Charter({ data, locked, onUpdate }) {
 
       {/* ── Scope ── */}
       <Section title="Scope" />
-      <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:12, marginBottom:12 }}>
+      <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit, minmax(180px, 1fr))", gap:12, marginBottom:12 }}>
         <div>
           <Lbl>Within Scope (one per line)</Lbl>
           <textarea style={{ ...inp, resize:"vertical", minHeight:80, lineHeight:1.6 }} value={form.withinScope} disabled={locked} onChange={e => setField("withinScope", e.target.value)} placeholder="1. Item one&#10;2. Item two"/>
@@ -222,7 +222,7 @@ export default function Sheet01Charter({ data, locked, onUpdate }) {
           </div>
 
           {/* Benefit fields */}
-          <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:10, marginBottom:12 }}>
+          <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit, minmax(180px, 1fr))", gap:10, marginBottom:12 }}>
             <div style={{ gridColumn:"1/-1" }}>
               <Lbl>Benefit Name</Lbl>
               <input style={inp} value={b.name} disabled={locked} onChange={e => updateBenefit(bi, "name", e.target.value)} placeholder="e.g. Improve student employability"/>
@@ -269,7 +269,7 @@ export default function Sheet01Charter({ data, locked, onUpdate }) {
                     <button onClick={() => removeObjective(bi, oi)} style={{ marginLeft:"auto", background:"none", border:"none", color:C.risk, cursor:"pointer", fontSize:12 }}>✕</button>
                   )}
                 </div>
-                <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:8 }}>
+                <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit, minmax(180px, 1fr))", gap:8 }}>
                   <div style={{ gridColumn:"1/-1" }}>
                     <Lbl>Objective</Lbl>
                     <input style={inp} value={o.objective} disabled={locked} onChange={e => updateObjective(bi, oi, "objective", e.target.value)} placeholder="State the objective clearly"/>

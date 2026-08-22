@@ -79,7 +79,7 @@ export default function Sheet10Sustainability({ data, locked, onUpdate }) {
       </div>
 
       {/* Dimension cards */}
-      <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:12 }}>
+      <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit, minmax(180px, 1fr))", gap:12 }}>
         {DIMENSIONS.map(dim => {
           const isOn = !!enabled[dim.id];
           const sel  = selected[dim.id] || [];

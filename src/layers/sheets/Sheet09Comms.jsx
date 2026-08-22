@@ -63,7 +63,7 @@ export default function Sheet09Comms({ data, locked, allSheets, onUpdate }) {
             {c.priorityScore>0&&<span style={{fontSize:10,color:C.accentL,marginLeft:"auto"}}>★ {parseFloat(c.priorityScore).toFixed(1)}</span>}
             {!locked&&<button onClick={()=>removeComm(i)} style={{background:"none",border:"none",color:C.risk,cursor:"pointer",fontSize:13,marginLeft:c.priorityScore>0?"0":"auto"}}>✕</button>}
           </div>
-          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:10}}>
+          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit, minmax(150px, 1fr))",gap:10}}>
             <div><Lbl c="Stakeholder Name"/><input style={inp} value={c.stakeholderName||""} disabled={locked} onChange={e=>update(i,"stakeholderName",e.target.value)} placeholder="Name"/></div>
             <div><Lbl c="Contact"/><input style={inp} value={c.contact||""} disabled={locked} onChange={e=>update(i,"contact",e.target.value)} placeholder="Contact route"/></div>
             <div><Lbl c="Status"/>

@@ -356,7 +356,7 @@ export default function Sheet05Risks({ data, locked, loginCodes, onUpdate }) {
                   )}
                 </div>
 
-                <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:10 }}>
+                <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit, minmax(180px, 1fr))", gap:10 }}>
                   {/* Type */}
                   <div>
                     <Lbl c="Risk Type"/>
@@ -471,7 +471,7 @@ export default function Sheet05Risks({ data, locked, loginCodes, onUpdate }) {
                       : <button onClick={()=>removeIssue(i)} style={{ marginLeft:"auto", background:"none", border:"none", color:C.risk, cursor:"pointer", fontSize:13 }}>✕</button>
                   )}
                 </div>
-                <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:10 }}>
+                <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit, minmax(180px, 1fr))", gap:10 }}>
                   <div style={{ gridColumn:"1/-1" }}><Lbl c="Issue Name"/><input style={inp} value={iss.name||""} disabled={issueReadOnly} onChange={e=>updateIssue(i,"name",e.target.value)} placeholder="Short issue name"/></div>
                   <div style={{ gridColumn:"1/-1" }}><Lbl c="Description"/><input style={inp} value={iss.description||""} disabled={issueReadOnly} onChange={e=>updateIssue(i,"description",e.target.value)} placeholder="What is happening?"/></div>
                   <div><Lbl c="Cause"/><input style={inp} value={iss.cause||""} disabled={issueReadOnly} onChange={e=>updateIssue(i,"cause",e.target.value)} placeholder="What triggered this issue?"/></div>

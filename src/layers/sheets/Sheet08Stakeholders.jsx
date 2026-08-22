@@ -327,7 +327,7 @@ export default function Sheet08Stakeholders({ data, locked, loginCodes, onUpdate
               <div style={{ borderTop:`1px solid ${C.border}`, padding:"12px 14px" }}>
 
                 {/* Basic details */}
-                <div style={{ display:"grid", gridTemplateColumns:"2fr 1fr 2fr", gap:10, marginBottom:12 }}>
+                <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit, minmax(150px, 1fr))", gap:10, marginBottom:12 }}>
                   <div><Lbl c="Name"/><input style={inp} value={s.name||""} disabled={locked} onChange={e=>updateSH(idx,"name",e.target.value)} placeholder="Stakeholder or organisation name"/></div>
                   <div><Lbl c="Category"/>
                     <select style={inp} value={s.category||""} disabled={locked} onChange={e=>updateSH(idx,"category",e.target.value)}>
@@ -375,7 +375,7 @@ export default function Sheet08Stakeholders({ data, locked, loginCodes, onUpdate
                     letterSpacing:".5px", marginBottom:10 }}>
                     PIIE Identification Scoring — click ? for guidance
                   </div>
-                  <div style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:16 }}>
+                  <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit, minmax(130px, 1fr))", gap:16 }}>
                     <PIIESlider dim="power"     label="Power"     value={s.power||5}    onChange={v=>updateSH(idx,"power",v)}    disabled={locked}/>
                     <PIIESlider dim="interest"  label="Interest"  value={s.interest||5} onChange={v=>updateSH(idx,"interest",v)} disabled={locked}/>
                     <PIIESlider dim="influence" label="Influence" value={s.influence||5} onChange={v=>updateSH(idx,"influence",v)} disabled={locked}/>
@@ -417,7 +417,7 @@ export default function Sheet08Stakeholders({ data, locked, loginCodes, onUpdate
                       letterSpacing:".5px", marginBottom:10 }}>
                       Communication Plan Setup
                     </div>
-                    <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr 1fr 1fr", gap:8, marginBottom:8 }}>
+                    <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit, minmax(130px, 1fr))", gap:8, marginBottom:8 }}>
                       <div><Lbl c="Channel / Format"/>
                         <select style={inp} value={s.commsFormat||""} disabled={locked} onChange={e=>updateSH(idx,"commsFormat",e.target.value)}>
                           <option value="">Select…</option>
@@ -522,7 +522,7 @@ export default function Sheet08Stakeholders({ data, locked, loginCodes, onUpdate
           <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:12,
             padding:"20px 24px", width:"100%", maxWidth:520, boxShadow:"0 24px 48px -12px rgba(0,0,0,0.6)" }}>
             <div style={{ fontSize:13, fontWeight:700, color:C.sage, marginBottom:12 }}>Log Score Review</div>
-            <div style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:12, marginBottom:12 }}>
+            <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit, minmax(130px, 1fr))", gap:12, marginBottom:12 }}>
               {[["power","Power",C.risk],["i","Interest",C.milestone],["inf","Influence",C.purple],["e","Ease",C.accentL]].map(([key,label,col])=>(
                 <div key={key}>
                   <div style={{ fontSize:9, fontWeight:700, color:C.muted, textTransform:"uppercase", marginBottom:3 }}>

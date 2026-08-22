@@ -154,7 +154,7 @@ export default function Sheet06Change({ data, locked, loginCodes, allSheets, onU
                 {c.rejectionReason&&<span style={{fontSize:10,color:C.risk}}>Rejected: {c.rejectionReason}</span>}
                 {!locked&&<button onClick={()=>removeChange(changes.indexOf(c))} style={{marginLeft:"auto",background:"none",border:"none",color:C.muted,cursor:"pointer",fontSize:13}}>✕</button>}
               </div>
-              <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8}}>
+              <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit, minmax(180px, 1fr))",gap:8}}>
                 <div style={{fontSize:11,color:C.dim}}><span style={{color:C.muted,fontSize:9}}>FROM: </span>{c.requestedBy||"—"}</div>
                 <div style={{fontSize:11,color:C.dim}}><span style={{color:C.muted,fontSize:9}}>TYPE: </span>{c.changeType||c.type||"—"}</div>
                 <div style={{gridColumn:"1/-1",fontSize:11,color:C.sage}}>{c.description||"—"}</div>
@@ -168,14 +168,14 @@ export default function Sheet06Change({ data, locked, loginCodes, allSheets, onU
           {minorChanges.length > 0 && (
             <div style={{marginTop:20}}>
               <div style={{fontSize:10,fontWeight:700,color:C.muted,textTransform:"uppercase",letterSpacing:".5px",marginBottom:8}}>Minor Updates ({minorChanges.length})</div>
-              <div style={{background:C.surface,border:`1px solid ${C.border}`,borderRadius:12,overflow:"hidden",boxShadow:"0 2px 10px rgba(0,0,0,0.18)"}}>
-                <div style={{display:"grid",gridTemplateColumns:"90px 130px 1fr",padding:"6px 12px",background:C.surface2,borderBottom:`1px solid ${C.border}`}}>
+              <div style={{background:C.surface,border:`1px solid ${C.border}`,borderRadius:12,overflow:"hidden",overflowX:"auto",boxShadow:"0 2px 10px rgba(0,0,0,0.18)"}}>
+                <div style={{minWidth:420,display:"grid",gridTemplateColumns:"90px 130px 1fr",padding:"6px 12px",background:C.surface2,borderBottom:`1px solid ${C.border}`}}>
                   {["ID","Date / By","Description"].map(h=>(
                     <div key={h} style={{fontSize:9,fontWeight:700,color:C.muted,textTransform:"uppercase",letterSpacing:".4px"}}>{h}</div>
                   ))}
                 </div>
                 {minorChanges.map((m,i)=>(
-                  <div key={m.id||i} style={{display:"grid",gridTemplateColumns:"90px 130px 1fr",padding:"7px 12px",borderBottom:`1px solid ${C.border}22`,background:i%2===0?C.surface:"transparent"}}>
+                  <div key={m.id||i} style={{minWidth:420,display:"grid",gridTemplateColumns:"90px 130px 1fr",padding:"7px 12px",borderBottom:`1px solid ${C.border}22`,background:i%2===0?C.surface:"transparent"}}>
                     <div style={{fontFamily:"monospace",fontSize:10,color:C.muted}}>{m.id||"—"}</div>
                     <div>
                       <div style={{fontSize:11,color:C.dim}}>{m.date}</div>
