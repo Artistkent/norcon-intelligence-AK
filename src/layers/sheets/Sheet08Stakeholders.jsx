@@ -1,16 +1,17 @@
 import { useEffect, useMemo, useState } from "react";
 
-const C = {
-  surface:"#122E1E", surface2:"#183D28", border:"#1F4D34",
-  accent:"#2E7D52", accentL:"#3a9962",
-  sage:"#E5F0E8", dim:"#8aac96", muted:"#5a7a66",
-  risk:"#e05c5c", milestone:"#e0a23a", activity:"#3ae0a2",
-  purple:"#9c6ee0",
-};
+import { C } from "../../theme.js";
 const inp = {
-  background:C.surface2, border:`1px solid ${C.border}`, borderRadius:5,
-  color:C.sage, fontSize:11, padding:"5px 8px", outline:"none",
-  boxSizing:"border-box", fontFamily:"inherit", width:"100%",
+  get background() { return C.surface2; },
+  get border() { return `1px solid ${C.border}`; },
+  borderRadius: 5,
+  get color() { return C.sage; },
+  fontSize: 11,
+  padding: "5px 8px",
+  outline: "none",
+  boxSizing: "border-box",
+  fontFamily: "inherit",
+  width: "100%",
 };
 const Lbl = ({ c, hint }) => (
   <div style={{ marginBottom:3 }}>
@@ -57,7 +58,12 @@ const APM_FREQ = {
 };
 
 const STATUSES = ["Identified","Engaged","Not Engaging","Disengaged"];
-const STATUS_COLORS = { Identified:C.muted, Engaged:C.activity, "Not Engaging":C.milestone, Disengaged:C.risk };
+const STATUS_COLORS = {
+  get Identified() { return C.muted; },
+  get Engaged() { return C.activity; },
+  get "Not Engaging"() { return C.milestone; },
+  get Disengaged() { return C.risk; },
+};
 const CATEGORIES = ["Professional Body","Education","Industry Partner","Community","Funder","Regulator","Media","End User","Government","Other"];
 const FORMATS    = ["Email","Meeting","Video Call","Presentation","Report","Newsletter","Social Media","Letter","Site Visit"];
 

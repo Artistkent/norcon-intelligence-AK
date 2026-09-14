@@ -1,5 +1,10 @@
-const C = { surface:"#122E1E", surface2:"#183D28", border:"#1F4D34", accent:"#2E7D52", accentL:"#3a9962", sage:"#E5F0E8", dim:"#8aac96", muted:"#5a7a66", risk:"#e05c5c", milestone:"#e0a23a", activity:"#3ae0a2" };
-const RACI_COLORS = { R:C.risk, A:C.milestone, C:"#3a9ce0", I:"#9c6ee0" };
+import { C } from "../../theme.js";
+const RACI_COLORS = {
+  get R() { return C.risk; },
+  get A() { return C.milestone; },
+  C: "#3a9ce0",
+  I: "#9c6ee0",
+};
 
 function fmtDate(d) {
   if (!d) return "—";

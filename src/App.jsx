@@ -6,7 +6,8 @@ import { INITIAL_STATE }         from "./store/appStore.js";
 import { buildSnapshot }         from "./store/baselineUtils.js";
 import { useProjectPersistence } from "./store/useProjectPersistence.js";
 
-const C = { bg:"#0D2B1B", surface:"#122E1E", border:"#1F4D34", accent:"#2E7D52", accentL:"#3a9962", sage:"#E5F0E8", dim:"#8aac96", muted:"#5a7a66", risk:"#e05c5c" };
+import { C } from "./theme.js";
+import { useThemeMode } from "./components/ThemeToggle.jsx";
 
 const SESSION_KEY    = "norcon_session_v1";
 const LAST_LOGIN_KEY = "norcon_last_login";
@@ -150,6 +151,7 @@ function buildLaunchedState(state, loginCode) {
 }
 
 export default function App() {
+  useThemeMode();
   const [screen,     setScreen]     = useState("landing");
   const [state,      setState]      = useState(createInitialState);
   const [member,     setMember]     = useState(null);

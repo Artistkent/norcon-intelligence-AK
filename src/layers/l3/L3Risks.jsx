@@ -1,12 +1,18 @@
 import { useState, useCallback, useMemo } from "react";
 
-const C = {
-  surface:"#122E1E", surface2:"#183D28", border:"#1F4D34",
-  accent:"#2E7D52", accentL:"#3a9962",
-  sage:"#E5F0E8", dim:"#8aac96", muted:"#5a7a66",
-  risk:"#e05c5c", milestone:"#e0a23a", activity:"#3ae0a2", opp:"#9c6ee0",
+import { C } from "../../theme.js";
+const inp = {
+  get background() { return C.surface2; },
+  get border() { return `1px solid ${C.border}`; },
+  borderRadius: 4,
+  get color() { return C.sage; },
+  fontSize: 11,
+  padding: "5px 8px",
+  outline: "none",
+  fontFamily: "inherit",
+  width: "100%",
+  boxSizing: "border-box",
 };
-const inp = { background:C.surface2, border:`1px solid ${C.border}`, borderRadius:4, color:C.sage, fontSize:11, padding:"5px 8px", outline:"none", fontFamily:"inherit", width:"100%", boxSizing:"border-box" };
 
 // RAG is inverted for Opportunities: high score = good (green), low = warning
 function ragColor(type, l, i) {

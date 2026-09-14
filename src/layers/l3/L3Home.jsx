@@ -1,11 +1,6 @@
 import { useState } from "react";
 
-const C = {
-  bg:"#0D2B1B", surface:"#122E1E", surface2:"#183D28", border:"#1F4D34",
-  accent:"#2E7D52", accentL:"#3a9962",
-  sage:"#E5F0E8", sageDim:"#b8d4c0", dim:"#8aac96", muted:"#5a7a66",
-  risk:"#e05c5c", stakeholder:"#9c6ee0", milestone:"#e0a23a",
-};
+import { C } from "../../theme.js";
 
 const SUB_PAGES = ["Project Brief","Project Team","Governance"];
 

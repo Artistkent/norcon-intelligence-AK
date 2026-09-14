@@ -1,16 +1,18 @@
 import { useState } from "react";
 import { IMPACT_OPTIONS, PRIORITY_OPTIONS } from "../../store/changeControl.js";
 
-const C = {
-  bg:"#0D2B1B", surface:"#122E1E", surface2:"#183D28", border:"#1F4D34",
-  accent:"#2E7D52", accentL:"#3a9962",
-  sage:"#E5F0E8", dim:"#8aac96", muted:"#5a7a66",
-  risk:"#e05c5c", milestone:"#e0a23a",
-};
+import { C } from "../../theme.js";
 const inp = {
-  width:"100%", background:C.surface2, border:`1px solid ${C.border}`,
-  borderRadius:5, color:C.sage, fontSize:12, padding:"8px 10px",
-  outline:"none", boxSizing:"border-box", fontFamily:"inherit",
+  width: "100%",
+  get background() { return C.surface2; },
+  get border() { return `1px solid ${C.border}`; },
+  borderRadius: 5,
+  get color() { return C.sage; },
+  fontSize: 12,
+  padding: "8px 10px",
+  outline: "none",
+  boxSizing: "border-box",
+  fontFamily: "inherit",
 };
 
 // Impact colour map. "No Impact" uses a distinct muted-sage tone to signal

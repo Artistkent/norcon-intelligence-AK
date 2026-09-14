@@ -1,0 +1,41 @@
+/* Global chrome for the app.
+   Component colours live in src/theme.js (inline styles); this file only covers
+   page-level chrome that React does not paint, and keeps both modes in sync via
+   the data-theme attribute set by the theme module. */
+
+:root {
+  color-scheme: dark;
+  --scrollbar-track: #101418;
+  --scrollbar-thumb: #2B3A45;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --scrollbar-track: #EEF2F5;
+  --scrollbar-thumb: #C2CED8;
+}
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color .2s ease, color .2s ease;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 6px; }
+
+::placeholder { color: currentColor; opacity: .45; }
+
+button { font-family: inherit; }
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid rgba(24, 195, 126, .55);
+  outline-offset: 2px;
+}

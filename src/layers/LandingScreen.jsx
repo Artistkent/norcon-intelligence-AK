@@ -1,17 +1,21 @@
 import { useState, useEffect } from "react";
 
-const C = {
-  bg:"#0D2B1B", surface:"#122E1E", surface2:"#183D28", border:"#1F4D34",
-  accent:"#2E7D52", accentL:"#3a9962",
-  sage:"#E5F0E8", sageDim:"#b8d4c0", dim:"#8aac96", muted:"#5a7a66",
-  risk:"#e05c5c",
-};
+import { C } from "../theme.js";
+import ThemeToggle, { useThemeMode } from "../components/ThemeToggle.jsx";
 
 const inp = {
-  width:"100%", background:C.surface2, border:`1px solid ${C.border}`,
-  borderRadius:6, color:C.sage, fontSize:14, padding:"11px 14px",
-  outline:"none", boxSizing:"border-box", fontFamily:"inherit",
-  textTransform:"uppercase", letterSpacing:".1em",
+  width: "100%",
+  get background() { return C.surface2; },
+  get border() { return `1px solid ${C.border}`; },
+  borderRadius: 6,
+  get color() { return C.sage; },
+  fontSize: 14,
+  padding: "11px 14px",
+  outline: "none",
+  boxSizing: "border-box",
+  fontFamily: "inherit",
+  textTransform: "uppercase",
+  letterSpacing: ".1em",
 };
 
 export default function LandingScreen({ onCreateNew, onLogin, lastLogin }) {
@@ -20,6 +24,7 @@ export default function LandingScreen({ onCreateNew, onLogin, lastLogin }) {
   const [memberCode,  setMemberCode]  = useState('');
   const [loading,     setLoading]     = useState(false);
   const [error,       setError]       = useState('');
+  useThemeMode();
 
   // Pre-fill fields from last login
   useEffect(() => {
@@ -51,17 +56,22 @@ export default function LandingScreen({ onCreateNew, onLogin, lastLogin }) {
 
   return (
     <div style={{
-      background: C.bg, minHeight:"100vh", display:"flex",
+      background: C.appBg, minHeight:"100vh", display:"flex",
       flexDirection:"column", alignItems:"center", justifyContent:"center",
       padding:24, fontFamily:"-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif",
+      position:"relative",
     }}>
+
+      <div style={{ position:"absolute", top:20, right:20 }}>
+        <ThemeToggle/>
+      </div>
 
       {/* Logo + title */}
       <div style={{ textAlign:"center", marginBottom:40 }}>
         <img src="/norcon-logo.png" alt="NorCon Projects"
           style={{ width:180, height:168, objectFit:"contain", background:"#fff",
             borderRadius:10, padding:8, margin:"0 auto 16px", display:"block",
-            boxSizing:"border-box" }}/>
+            boxSizing:"border-box", boxShadow:C.cardShadow }}/>
         <div style={{ fontSize:14, color:C.muted }}>
           AI-driven project management for teams that deliver
         </div>
@@ -72,6 +82,7 @@ export default function LandingScreen({ onCreateNew, onLogin, lastLogin }) {
         width:"100%", maxWidth:420,
         background:C.surface, border:`1px solid ${C.border}`,
         borderRadius:12, overflow:"hidden",
+        boxShadow:C.cardShadow,
       }}>
 
         {mode === null && (
@@ -86,14 +97,16 @@ export default function LandingScreen({ onCreateNew, onLogin, lastLogin }) {
             <div onClick={onCreateNew} style={{
               border:`1px solid ${C.accent}`, borderRadius:8, padding:"16px 20px",
               marginBottom:12, cursor:"pointer", transition:"all .2s",
-              background:"rgba(46,125,82,0.06)",
+              background:C.accentSoft,
+              boxShadow:C.accentGlow,
             }}
-              onMouseEnter={e=>e.currentTarget.style.background="rgba(46,125,82,0.12)"}
-              onMouseLeave={e=>e.currentTarget.style.background="rgba(46,125,82,0.06)"}>
+              onMouseEnter={e=>e.currentTarget.style.background=C.accentSoftHover}
+              onMouseLeave={e=>e.currentTarget.style.background=C.accentSoft}>
               <div style={{ display:"flex", alignItems:"center", gap:12 }}>
                 <div style={{
                   width:36, height:36, background:C.accent, borderRadius:7,
                   display:"flex", alignItems:"center", justifyContent:"center", fontSize:18, flexShrink:0,
+                  boxShadow:C.accentGlow,
                 }}>✨</div>
                 <div>
                   <div style={{ fontSize:14, fontWeight:700, color:C.sage, marginBottom:2 }}>
@@ -109,6 +122,7 @@ export default function LandingScreen({ onCreateNew, onLogin, lastLogin }) {
             <div onClick={()=>setMode('login')} style={{
               border:`1px solid ${C.border}`, borderRadius:8, padding:"16px 20px",
               cursor:"pointer", transition:"all .2s",
+              background:C.surface2,
             }}
               onMouseEnter={e=>e.currentTarget.style.borderColor=C.accentL}
               onMouseLeave={e=>e.currentTarget.style.borderColor=C.border}>
@@ -134,7 +148,7 @@ export default function LandingScreen({ onCreateNew, onLogin, lastLogin }) {
         {mode === 'login' && (
           <div>
             <div style={{
-              background:C.surface2, borderBottom:`1px solid ${C.border}`,
+              background:`linear-gradient(180deg, ${C.surface2}, ${C.surface})`, borderBottom:`1px solid ${C.border}`,
               padding:"14px 20px", display:"flex", alignItems:"center", gap:10,
             }}>
               <button onClick={()=>{setMode(null);setError('');}} style={{
@@ -198,7 +212,7 @@ export default function LandingScreen({ onCreateNew, onLogin, lastLogin }) {
               {error && (
                 <div style={{
                   background:"rgba(224,92,92,0.1)", border:`1px solid ${C.risk}`,
-                  borderRadius:6, padding:"10px 14px", fontSize:12, color:"#ff9e9e",
+                  borderRadius:6, padding:"10px 14px", fontSize:12, color:C.risk,
                 }}>
                   {error}
                 </div>
@@ -209,13 +223,14 @@ export default function LandingScreen({ onCreateNew, onLogin, lastLogin }) {
                 disabled={loading}
                 style={{
                   padding:"12px", background: loading ? C.surface2 : C.accent,
-                  color:"#fff", border:"none", borderRadius:7, fontSize:14,
+                  color: loading ? C.muted : C.onAccent, border:"none", borderRadius:7, fontSize:14,
                   fontWeight:700, cursor: loading ? "not-allowed" : "pointer",
                   display:"flex", alignItems:"center", justifyContent:"center", gap:8,
+                  boxShadow: loading ? "none" : C.accentGlow,
                 }}>
                 {loading ? (
                   <>
-                    <div style={{ width:14, height:14, border:"2px solid rgba(255,255,255,0.3)", borderTopColor:"#fff", borderRadius:"50%", animation:"spin .8s linear infinite" }}/>
+                    <div style={{ width:14, height:14, border:`2px solid ${C.border}`, borderTopColor:C.accent, borderRadius:"50%", animation:"spin .8s linear infinite" }}/>
                     Signing in...
                   </>
                 ) : "Enter Project →"}

@@ -1,11 +1,6 @@
 import { useState, useCallback, useRef, useMemo } from "react";
 
-const C = {
-  surface:"#122E1E", surface2:"#183D28", border:"#1F4D34",
-  accent:"#2E7D52", accentL:"#3a9962",
-  sage:"#E5F0E8", dim:"#8aac96", muted:"#5a7a66",
-  risk:"#e05c5c", milestone:"#e0a23a", activity:"#3ae0a2",
-};
+import { C } from "../../theme.js";
 
 const PHASE_ORDER  = ["Concept","Definition","Development","Execution","Handover & Closeout"];
 const PHASE_COLORS = {

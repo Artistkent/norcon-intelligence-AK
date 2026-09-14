@@ -10,12 +10,7 @@ import Sheet07KDTracker from "./sheets/Sheet07KDTracker.jsx";
 import Sheet08Stakeholders from "./sheets/Sheet08Stakeholders.jsx";
 import Sheet10Sustainability from "./sheets/Sheet10Sustainability.jsx";
 
-const C = {
-  bg:"#0D2B1B", surface:"#122E1E", surface2:"#183D28", border:"#1F4D34",
-  accent:"#2E7D52", accentL:"#3a9962",
-  sage:"#E5F0E8", sageDim:"#b8d4c0", dim:"#8aac96", muted:"#5a7a66",
-  risk:"#e05c5c",
-};
+import { C } from "../theme.js";
 
 const STATUS_COLORS = {
   empty:         { dot:"#1F4D34",  label:"Empty"        },

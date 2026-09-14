@@ -7,10 +7,23 @@
     <title>NorCon Projects</title>
     <style>
       * { margin: 0; padding: 0; box-sizing: border-box; }
-      body { background: #0D2B1B; }
+      body { background: #0A0C0E; }
+      html[data-theme="light"] body { background: #F5F7F9; }
     </style>
   </head>
   <body>
+    <script>
+      // Paint the correct background before React mounts to avoid a theme flash.
+      (function () {
+        try {
+          var saved = localStorage.getItem("norcon_theme");
+          var mode = saved === "light" || saved === "dark"
+            ? saved
+            : (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+          document.documentElement.dataset.theme = mode;
+        } catch (e) { /* ignore */ }
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

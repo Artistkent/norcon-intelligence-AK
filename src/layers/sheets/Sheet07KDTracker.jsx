@@ -1,7 +1,18 @@
 import { useEffect, useMemo, useState } from "react";
 
-const C = { surface:"#122E1E", surface2:"#183D28", border:"#1F4D34", accent:"#2E7D52", accentL:"#3a9962", sage:"#E5F0E8", dim:"#8aac96", muted:"#5a7a66", risk:"#e05c5c", milestone:"#e0a23a", activity:"#3ae0a2" };
-const inp = { background:C.surface2, border:`1px solid ${C.border}`, borderRadius:5, color:C.sage, fontSize:12, padding:"6px 9px", outline:"none", boxSizing:"border-box", fontFamily:"inherit", width:"100%" };
+import { C } from "../../theme.js";
+const inp = {
+  get background() { return C.surface2; },
+  get border() { return `1px solid ${C.border}`; },
+  borderRadius: 5,
+  get color() { return C.sage; },
+  fontSize: 12,
+  padding: "6px 9px",
+  outline: "none",
+  boxSizing: "border-box",
+  fontFamily: "inherit",
+  width: "100%",
+};
 const Lbl = ({ c }) => <div style={{ fontSize:9, fontWeight:700, color:C.muted, textTransform:"uppercase", letterSpacing:".4px", marginBottom:3 }}>{c}</div>;
 
 function nextNumberedId(arr, prefix, width = 3) {

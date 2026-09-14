@@ -12,12 +12,8 @@ import Sheet08Stakeholders from "./sheets/Sheet08Stakeholders.jsx";
 import Sheet10Sustainability from "./sheets/Sheet10Sustainability.jsx";
 import DragAndDropFile from "../components/dragAndDropFile.jsx";
 
-const C = {
-  bg:"#0D2B1B", surface:"#122E1E", surface2:"#183D28", border:"#1F4D34",
-  accent:"#2E7D52", accentL:"#3a9962",
-  sage:"#E5F0E8", sageDim:"#b8d4c0", dim:"#8aac96", muted:"#5a7a66",
-  risk:"#e05c5c", milestone:"#e0a23a", activity:"#3ae0a2",
-};
+import { C } from "../theme.js";
+import ThemeToggle, { useThemeMode } from "../components/ThemeToggle.jsx";
 
 const TIERS = {
   light: {
@@ -206,10 +202,11 @@ const readExcelAsText = async (file) => {
 };
 
 function TierSelect({ onSelect, onBack }) {
+  useThemeMode();
   return (
-    <div style={{ flex:1, display:"flex", flexDirection:"column", background:C.bg }}>
+    <div style={{ flex:1, display:"flex", flexDirection:"column", background:C.appBg }}>
       <div style={{ display:"flex", alignItems:"center", gap:12, padding:"14px 24px",
-        borderBottom:`1px solid ${C.border}`, background:C.surface, flexShrink:0 }}>
+        borderBottom:`1px solid ${C.border}`, background:C.topbarBg, flexShrink:0, boxShadow:C.topbarShadow, backdropFilter:"blur(6px)" }}>
         <button onClick={onBack}
           style={{ display:"flex", alignItems:"center", gap:6, padding:"6px 12px",
             background:"none", border:`1px solid ${C.border}`, borderRadius:6,
@@ -221,7 +218,7 @@ function TierSelect({ onSelect, onBack }) {
                 <div style={{ width:22, height:22, borderRadius:"50%", fontSize:10, fontWeight:700,
                   display:"flex", alignItems:"center", justifyContent:"center",
                   background: i===1?C.accent:i<1?C.accentL+"33":C.surface2,
-                  color: i===1?"#fff":i<1?C.accentL:C.muted,
+                  color: i===1?C.onAccent:i<1?C.accentL:C.muted,
                   border:`1px solid ${i===1?C.accent:i<1?C.accentL:C.border}` }}>{i<1?"✓":i+1}</div>
                 <span style={{ fontSize:11, color:i===1?C.sage:i<1?C.accentL:C.muted, fontWeight:i===1?700:400 }}>{label}</span>
               </div>
@@ -229,6 +226,7 @@ function TierSelect({ onSelect, onBack }) {
             </div>
           ))}
         </div>
+        <div style={{ marginLeft:"auto" }}><ThemeToggle/></div>
       </div>
       <div style={{ flex:1, display:"flex", alignItems:"center", justifyContent:"center", padding:32 }}>
         <div style={{ maxWidth:560, width:"100%" }}>
@@ -263,6 +261,7 @@ function TierSelect({ onSelect, onBack }) {
 }
 
 function PMSetup({ tier, onConfirm, onBack }) {
+  useThemeMode();
   const [projectName, setProjectName] = useState("");
   const [projectCode, setProjectCode] = useState("");
   const [pmName,      setPmName]      = useState("");
@@ -304,9 +303,9 @@ function PMSetup({ tier, onConfirm, onBack }) {
   const fieldErr = (k) => errors[k] ? <div style={{ fontSize:10, color:C.risk, marginTop:4 }}>{errors[k]}</div> : null;
 
   return (
-    <div style={{ flex:1, display:"flex", flexDirection:"column", background:C.bg, overflowY:"auto" }}>
+    <div style={{ flex:1, display:"flex", flexDirection:"column", background:C.appBg, overflowY:"auto" }}>
       <div style={{ display:"flex", alignItems:"center", gap:12, padding:"14px 24px",
-        borderBottom:`1px solid ${C.border}`, background:C.surface, flexShrink:0 }}>
+        borderBottom:`1px solid ${C.border}`, background:C.topbarBg, flexShrink:0, boxShadow:C.topbarShadow, backdropFilter:"blur(6px)" }}>
         <button onClick={onBack}
           style={{ display:"flex", alignItems:"center", gap:6, padding:"6px 12px",
             background:"none", border:`1px solid ${C.border}`, borderRadius:6,
@@ -317,7 +316,7 @@ function PMSetup({ tier, onConfirm, onBack }) {
               <div style={{ display:"flex", alignItems:"center", gap:5 }}>
                 <div style={{ width:22, height:22, borderRadius:"50%", fontSize:10, fontWeight:700,
                   display:"flex", alignItems:"center", justifyContent:"center",
-                  background:i===2?C.accent:C.accentL+"33", color:i===2?"#fff":C.accentL,
+                  background:i===2?C.accent:C.accentL+"33", color:i===2?C.onAccent:C.accentL,
                   border:`1px solid ${i===2?C.accent:C.accentL}` }}>{i<2?"✓":3}</div>
                 <span style={{ fontSize:11, color:i===2?C.sage:C.accentL, fontWeight:i===2?700:400 }}>{label}</span>
               </div>
@@ -325,6 +324,7 @@ function PMSetup({ tier, onConfirm, onBack }) {
             </div>
           ))}
         </div>
+        <div style={{ marginLeft:"auto" }}><ThemeToggle/></div>
       </div>
       <div style={{ flex:1, display:"flex", alignItems:"center", justifyContent:"center", padding:32 }}>
       <div style={{ maxWidth:480, width:"100%" }}>
@@ -333,7 +333,7 @@ function PMSetup({ tier, onConfirm, onBack }) {
           <div style={{ fontSize:18, fontWeight:700, color:C.sage, marginBottom:6 }}>{tierCfg.label} Project Setup</div>
           <div style={{ fontSize:12, color:C.muted, lineHeight:1.6 }}>Give your project a name and code, then register the Project Manager.</div>
         </div>
-        <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:10, padding:"24px 28px" }}>
+        <div style={{ background:C.surface, border:`1px solid ${C.border}`, borderRadius:10, padding:"24px 28px", boxShadow:C.cardShadow }}>
           <div style={{ fontSize:10, fontWeight:700, color:C.accentL, textTransform:"uppercase", letterSpacing:".6px", marginBottom:12 }}>Project Details</div>
           <div style={{ marginBottom:16 }}>
             <label style={{ display:"block", fontSize:11, fontWeight:700, color:C.dim, textTransform:"uppercase", letterSpacing:".5px", marginBottom:7 }}>Project Name</label>
@@ -374,14 +374,14 @@ function PMSetup({ tier, onConfirm, onBack }) {
                 <div style={{ fontSize:10, color:C.muted, marginTop:6 }}>Share this code with the Project Manager to log in later.</div>
               </div>
             ) : (
-              <button onClick={generateCode} style={{ width:"100%", padding:"10px", background:C.surface2, border:`1px solid ${C.accentL}55`,
-                borderRadius:6, color:C.accentL, fontSize:12, fontWeight:700, cursor:"pointer" }}>Generate Login Code</button>
+              <button onClick={generateCode} style={{ width:"100%", padding:"10px", background:C.accentSoft, border:`1px solid ${C.accentL}55`,
+                borderRadius:6, color:C.accentL, fontSize:12, fontWeight:700, cursor:"pointer", boxShadow:C.accentGlow }}>Generate Login Code</button>
             )}
           </div>
           <button onClick={handleConfirm} disabled={!codeReady}
-            style={{ width:"100%", padding:"12px", background:codeReady?C.accent:"#1F4D34", border:"none", borderRadius:7,
-              color:"#fff", fontSize:13, fontWeight:700, cursor:codeReady?"pointer":"not-allowed",
-              boxShadow:codeReady?`0 4px 16px ${C.accent}44`:"none", transition:"all .2s" }}>Enter Project Setup →</button>
+            style={{ width:"100%", padding:"12px", background:codeReady?C.accent:C.surface2, border:"none", borderRadius:7,
+              color:codeReady?C.onAccent:C.muted, fontSize:13, fontWeight:700, cursor:codeReady?"pointer":"not-allowed",
+              boxShadow:codeReady?C.accentGlow:"none", transition:"all .2s" }}>Enter Project Setup →</button>
         </div>
         <div style={{ textAlign:"center", marginTop:14, fontSize:11, color:C.muted }}>
           <span style={{ color:C.dim }}>{tierCfg.label} tier</span>{" · "}{tierCfg.sheets.length} sheets active{" · "}<span style={{ color:C.accentL }}>PM · Full Access</span>
@@ -731,6 +731,7 @@ function EmptyNote() {
 }
 
 export default function ProjectSetup({ state, onSheetUpdate, onSheetApprove, onSheetUnlock, onSheetNav, onLaunch, onLogout }) {
+  useThemeMode();
   const [showLaunchConfirm, setShowLaunchConfirm] = useState(false);
   const { l2, project } = state;
   const tier    = state.projectTier;
@@ -1761,6 +1762,7 @@ Return ONLY JSON, no markdown: {"suggestions":["item1","item2","item3","item4","
               <button onClick={()=>setShowReview(true)}
                 style={{ padding:"4px 10px", background:"none", border:`1px solid ${C.accentL}55`, borderRadius:5,
                   color:C.accentL, fontSize:10, fontWeight:600, cursor:"pointer" }}>📋 Review Data</button>
+              <ThemeToggle compact/>
               {onLogout && (
                 <button onClick={onLogout}
                   style={{ padding:"4px 10px", background:"none", border:`1px solid ${C.border}`, borderRadius:5,
@@ -2028,6 +2030,7 @@ Return ONLY JSON, no markdown: {"suggestions":["item1","item2","item3","item4","
             <button onClick={()=>setShowReview(true)}
               style={{ padding:"4px 10px", background:"none", border:`1px solid ${C.accentL}55`, borderRadius:5,
                 color:C.accentL, fontSize:10, fontWeight:600, cursor:"pointer" }}>📋 Review Data</button>
+            <ThemeToggle compact/>
             {onLogout && (
               <button onClick={onLogout}
                 style={{ padding:"4px 10px", background:"none", border:`1px solid ${C.border}`, borderRadius:5,

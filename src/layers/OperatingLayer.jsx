@@ -16,12 +16,8 @@ import {
   getApproverForChange, getReviewerForChange,
 } from "../store/changeControl.js";
 
-const C = {
-  bg:"#0D2B1B", surface:"#122E1E", surface2:"#183D28", border:"#1F4D34",
-  accent:"#2E7D52", accentL:"#3a9962",
-  sage:"#E5F0E8", sageDim:"#b8d4c0", dim:"#8aac96", muted:"#5a7a66",
-  risk:"#e05c5c", milestone:"#e0a23a", activity:"#3ae0a2",
-};
+import { C } from "../theme.js";
+import ThemeToggle, { useThemeMode } from "../components/ThemeToggle.jsx";
 
 const ALL_TABS = [
   { id:"home",         label:"Home",               icon:"🏠" },
@@ -75,6 +71,7 @@ export default function OperatingLayer({ state, member, onGoToL2, onMarkComplete
   const [sustainPrompt, setSustainPrompt] = useState(null);
   // Leave-page detection
   const [leavePopup,   setLeavePopup]   = useState(null); // { toTab, dirtyDesc }
+  useThemeMode();
   const dirtyRef = useRef(false); // tracks whether current tab has unsaved non-click changes
   const dirtyDescRef = useRef([]); // accumulated list of human-readable change descriptions
 
@@ -428,14 +425,14 @@ export default function OperatingLayer({ state, member, onGoToL2, onMarkComplete
   const pct        = totalTasks > 0 ? Math.round((doneTasks/totalTasks)*100) : 0;
 
   return (
-    <div style={{ background:C.bg, color:C.sage, height:"100vh", display:"flex", flexDirection:"column",
+    <div style={{ background:C.appBg, color:C.sage, height:"100vh", display:"flex", flexDirection:"column",
       fontFamily:"-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif", fontSize:13, overflow:"hidden" }}>
 
       {/* Top bar */}
-      <div style={{ background:C.surface, borderBottom:`1px solid ${C.border}`, padding:"0 20px",
-        display:"flex", alignItems:"center", gap:12, height:48, flexShrink:0 }}>
+      <div style={{ background:C.topbarBg, borderBottom:`1px solid ${C.border}`, padding:"0 20px",
+        display:"flex", alignItems:"center", gap:12, height:48, flexShrink:0, boxShadow:C.topbarShadow, backdropFilter:"blur(6px)" }}>
         <div style={{ width:28, height:28, background:C.accent, borderRadius:6,
-          display:"flex", alignItems:"center", justifyContent:"center", fontSize:14, flexShrink:0 }}>🏗️</div>
+          display:"flex", alignItems:"center", justifyContent:"center", fontSize:14, flexShrink:0, boxShadow:C.accentGlow }}>🏗️</div>
         <div style={{ fontSize:14, fontWeight:700, color:C.sage }}>NorCon Projects</div>
         {project?.name && (
           <>
@@ -447,25 +444,26 @@ export default function OperatingLayer({ state, member, onGoToL2, onMarkComplete
           </>
         )}
         {totalTasks > 0 && (
-          <div style={{ background:"rgba(46,125,82,0.15)", border:`1px solid ${C.border}`, borderRadius:20,
+          <div style={{ background:C.accentSoft, border:`1px solid ${C.accentL}55`, borderRadius:20,
             padding:"3px 10px", fontSize:11, color:C.accentL }}>
             {pct}% complete
           </div>
         )}
         <div style={{ marginLeft:"auto", display:"flex", alignItems:"center", gap:10 }}>
-          <div style={{ fontFamily:"monospace", fontSize:11, color:C.accentL, background:"rgba(46,125,82,0.15)",
-            padding:"3px 9px", borderRadius:5, border:`1px solid ${C.border}` }}>
+          <div style={{ fontFamily:"monospace", fontSize:11, color:C.accentL, background:C.accentSoft,
+            padding:"3px 9px", borderRadius:5, border:`1px solid ${C.accentL}55` }}>
             {member?.loginCode}
           </div>
           <div style={{ fontSize:11, color:C.muted }}>{member?.role}</div>
+          <ThemeToggle compact/>
           {isPM && (
             <div style={{ display:"flex", gap:3, marginLeft:8 }}>
               {["L1","L2","L3"].map(l=>(
                 <button key={l} onClick={()=>l==="L2"&&onGoToL2()}
                   style={{ padding:"3px 9px", fontSize:10, fontWeight:700, borderRadius:4,
                     border:`1px solid ${l==="L3"?C.accent:C.border}`,
-                    background:l==="L3"?C.accent:"none",
-                    color:l==="L3"?"#fff":C.muted,
+                    background:l==="L3"?`linear-gradient(180deg, ${C.accentL}, ${C.accent})`:"none",
+                    color:l==="L3"?C.onAccent:C.muted,
                     cursor:l==="L2"?"pointer":"default" }}>
                   {l}
                 </button>
@@ -484,7 +482,7 @@ export default function OperatingLayer({ state, member, onGoToL2, onMarkComplete
 
       {/* Notification banner */}
       {notification && (
-        <div style={{ padding:"8px 20px", background:"rgba(46,125,82,0.12)", borderBottom:`1px solid ${C.accent}`,
+        <div style={{ padding:"8px 20px", background:C.accentSoft, borderBottom:`1px solid ${C.accent}`,
           fontSize:12, color:C.accentL, display:"flex", alignItems:"center", gap:10, flexShrink:0 }}>
           {notification}
           <button onClick={()=>setNotification(null)}
@@ -493,7 +491,7 @@ export default function OperatingLayer({ state, member, onGoToL2, onMarkComplete
       )}
 
       {/* Nav tabs */}
-      <div style={{ background:C.surface, borderBottom:`1px solid ${C.border}`, display:"flex",
+      <div style={{ background:C.topbarBg, borderBottom:`1px solid ${C.border}`, display:"flex",
         padding:"0 20px", flexShrink:0, overflowX:"auto" }}>
         {TABS.map(tab => (
           <button key={tab.id} onClick={()=>requestTabChange(tab.id)}
